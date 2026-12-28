@@ -14,7 +14,7 @@
 
 ## A ogni modifica
 - Provare il gioco su schermo da telefono (360x640 e 390x740).
-- Alzare di uno il numero in VERSIONE (2.0, 2.1...).
+- Alzare di uno il numero in VERSIONE (2.0, 2.1... 2.99, 2.100, 2.101...).
   La 3.0 è riservata a qualcosa di grosso.
 - Modifiche piccole: caricarle direttamente.
 - Modifiche grandi: prima l'anteprima, poi aspettare il mio ok.
@@ -84,5 +84,6 @@
 
 ## Icona e anteprima
 icona-*.png e manifest.webmanifest servono a "Aggiungi a schermata Home"; icona-android-*.png hanno più margine perché Android le ritaglia in tondo;
-se si cambia l'icona, alzare il ?2 nei link; anteprima.jpg è l'immagine che appare
+se si cambia l'icona, alzare il ?3 nei link (index.html e manifest);
+sull'icona c'è scritto TCHOUK?! (non nella 32, troppo piccola); anteprima.jpg è l'immagine che appare
 mandando il link. Il gioco resta tutto in index.html e funziona anche senza questi file.
