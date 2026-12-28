@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.69"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.70"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1001,7 +1001,7 @@ const VALE=5; // punti in classifica per ogni tiro segnato (x2 dal terzo di fila
 let filaMax=0,recordMare=0;
 // a Rimini la sbornia passa: ogni PASSO_TIRI tiri si vede meglio e la mira ondeggia meno, ma si svegliano anche i difensori
 let annuncio=null,tiriMare=0,sbornia=1; // 1: appena svegli, 0: del tutto lucidi
-const SVEGLIA=["Primo caffè!","Secondo caffè!","Piadina!","Mente lucida!"],VEL_LUCIDI=1.8,PASSO_TIRI=5;
+const SVEGLIA=["Per riprenderti, ecco un caffè!","Per migliorare, un altro caffè!","Per lo stomaco, ecco una piadina!","Ecco, adesso hai la mente lucida!"],VEL_LUCIDI=1.8,PASSO_TIRI=5;
 function smaltisci(dt){const m=Math.max(0,1-Math.floor(tiriMare/PASSO_TIRI)*.25);sbornia=Math.max(m,sbornia-dt*.25)}
 const barcolla=()=>L.segreto?sbornia*(Math.sin(clock*1.5)*.13+Math.sin(clock*2.7)*.04):0; // al mare la mira ondeggia: chi ha pazienza aspetta il momento giusto
 let evento=null,eventoA=Infinity; // evento in corso; istante in cui parte il prossimo
