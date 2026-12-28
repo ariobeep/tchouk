@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.49"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.50"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -80,8 +80,15 @@ li.me{background:#8fb8e040}li.me .nm{color:var(--blu)}
 .strada canvas{position:static;display:block;width:52px;height:52px}.strada b,.strada small{display:block;line-height:1.22}.strada b{font-size:18.5px;font-weight:800}.strada small{white-space:pre-line;font-size:14.5px;font-weight:600;margin-top:2px}
 #card .strada.mare{background:#ffe7a3}#card .strada.serio{background:var(--blu)}
 @media(max-width:480px){#card .strada{grid-template-columns:44px 1fr;column-gap:10px;padding:9px 6px 9px 9px}.strada canvas{width:44px;height:44px}.strada small{font-size:14px;letter-spacing:-.1px}}
+.regola{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;text-align:left;margin-bottom:8px}
+.regola canvas{position:static;display:block;width:92px;height:68px;border:2px solid var(--ink);border-radius:16px 9px 18px 10px/10px 16px 9px 18px}
+.regola b{display:block;font:400 21px/1.05 var(--pennello);color:var(--blu);margin-bottom:2px}body:has(#card .versione) #top{display:none}.regola span{text-wrap:pretty;display:block;font-size:14.5px;line-height:1.24;color:var(--dim)}
+.valori{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:11px 0 9px}
+.valori div{border:2px solid var(--ink);border-radius:var(--storto);background:#ffe7a3;padding:4px 3px 5px}
+.valori b{display:block;font:800 20px/1.1 var(--testo)}.valori span{display:block;font-size:12px;line-height:1.1;letter-spacing:-.1px;text-wrap:balance}
+#card:has(.versione) p:not(.versione){font-size:14.5px;line-height:1.28;margin-bottom:0}
 #card p.versione{font-size:12.5px;line-height:1;margin:9px 0 -5px}
-@media(max-height:680px){#card:has(.versione) p:not(.versione){margin-bottom:5px;line-height:1.29}}
+@media(max-height:680px){.regola{margin-bottom:5px}.regola canvas{width:84px;height:62px}.regola{grid-template-columns:84px 1fr;gap:10px}.regola span{font-size:14px;line-height:1.18}#over:has(.versione){padding-top:12px;padding-bottom:10px}#card:has(.versione){padding:11px 18px 13px}.valori{margin:7px 0 6px}#card:has(.versione) h2{font-size:29px;margin-bottom:5px}#card:has(.versione) .btn{margin-top:7px;min-height:44px}}
 .btn.dillo{margin:4px 0 11px}.dillo+p{margin-top:0}
 textarea.copia{width:100%;min-height:90px;margin-top:10px;font:600 15px var(--testo);color:var(--ink);background:#fffdf6;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;user-select:text;-webkit-user-select:text}
 .due .btn{padding:0 4px}
@@ -1943,15 +1950,31 @@ function storia(){
 }
 const affianca=(...b)=>{const d=el("div","due");d.append(...b)}; // due pulsanti sulla stessa riga
 const regolePoi=f=>{tries=0;mem.get("sbam-regole",0)?f():istruzioni(f)}; // la primissima volta si passa dalle istruzioni
+// un quadretto per ogni regola: un pezzo di campo con pannello, e sopra quello che succede
+function quadretto(tipo){
+ const c=document.createElement("canvas"),vero=cx;c.width=276;c.height=204;c.setAttribute("aria-hidden","true");cx=c.getContext("2d");
+ const freccia=(col,...q)=>{for(const [k,w] of[["#fffdf6",6],[col,3]]){cx.strokeStyle=cx.fillStyle=k;cx.lineWidth=w;cx.beginPath();cx.moveTo(q[0],q[1]);q.length>4?cx.quadraticCurveTo(q[2],q[3],q[4],q[5]):cx.lineTo(q[2],q[3]);cx.stroke();
+  const n=q.length,x=q[n-2],y=q[n-1],a=Math.atan2(y-q[n-3],x-q[n-4]);cx.beginPath();cx.moveTo(x+Math.cos(a)*5,y+Math.sin(a)*5);for(const d of[2.5,-2.5])cx.lineTo(x+Math.cos(a+d)*7,y+Math.sin(a+d)*7);cx.closePath();cx.lineJoin="round";cx.stroke();cx.fill()}};
+ try{
+  cx.scale(3,3);cx.lineCap=cx.lineJoin="round";cx.fillStyle="#efe4cf";cx.fillRect(0,0,92,68);cx.fillStyle="#dcc096";cx.fillRect(0,25,92,43);
+  poly(cx,[[22,25],[70,25],[98,70],[-6,70]]);cx.fillStyle="#9dbfe0";cx.fill();cx.save();cx.clip();cx.fillStyle="#e07a6c";cx.beginPath();cx.ellipse(46,25,31,13,0,0,7);cx.fill();cx.strokeStyle="#fffdf6";cx.lineWidth=1.6;cx.stroke();cx.restore();
+  cx.strokeStyle=INK;cx.lineWidth=1.2;seg(cx,[0,25],[92,25]);cx.strokeStyle="#fffdf6";cx.lineWidth=1.8;seg(cx,[22,25],[-6,70]);seg(cx,[70,25],[98,70]);
+  cx.fillStyle="#fffdf6";cx.beginPath();cx.roundRect(34,4,24,23,4);cx.fill();cx.strokeStyle="#7b8494";cx.lineWidth=.7;cx.beginPath();for(let k=1;k<6;k++){cx.moveTo(34+k*4,6);cx.lineTo(34+k*4,25);cx.moveTo(36,4+k*3.8);cx.lineTo(56,4+k*3.8)}cx.stroke();
+  for(const [k,w] of[[INK,5],["#4f86d9",2.8]]){cx.strokeStyle=k;cx.lineWidth=w;cx.beginPath();cx.roundRect(34,4,24,23,4);cx.stroke()}
+  if(tipo===0){freccia("#ee8440",46,46,46,25);pallina(46,56,8.5)}
+  if(tipo===1){cx.setLineDash([3,4]);cx.strokeStyle=INK;cx.lineWidth=1.6;seg(cx,[17,52],[45,18]);cx.setLineDash([]);freccia("#ee8440",47,16,74,20,77,40);pallina(77,54,7);cx.globalAlpha=.45;pallina(14,56,7)}
+  if(tipo===2){const q=P(0,0,3),k=.36;cx.save();cx.translate(66,62);cx.scale(k,k);cx.translate(-q[0],-q[1]);difensore({x:0,z:3,vx:0,vz:0,passo:0,f:0,i:0,presa:0});cx.restore();cx.strokeStyle="#2f8a4a";cx.lineWidth=2.2;for(const g of[11,16]){cx.beginPath();cx.ellipse(25,56,g,g*.42,0,0,7);cx.stroke()}pallina(25,50,7)}
+  if(tipo===3){pallina(33,34,6.5);for(const [k,w] of[["#fffdf6",7],["#c4352d",4]]){cx.strokeStyle=k;cx.lineWidth=w;seg(cx,[52,29],[62,39]);seg(cx,[62,29],[52,39])}cx.font="400 21px "+LOGO;cx.textAlign="center";cx.lineWidth=5;cx.strokeStyle="#fffdf6";cx.strokeText("-2 secondi",46,59);cx.fillStyle="#c4352d";cx.fillText("-2 secondi",46,59)}
+ }finally{cx=vero}
+ return c;
+}
 function istruzioni(poi){
  mode="menu";sw=null;$("hud").hidden=true;schermo();mem.set("sbam-regole",1);
  el("h2","","Come si gioca");
- el("p","","Fai uno swipe verso il pannello: la palla rimbalza e deve cadere in campo, lontano da chi difende. Nei primi livelli si fa altro: leggi l'obiettivo.");
- el("p","","Più forte tiri, più lontano torna. Se colpisci un lato del pannello, la palla va da quella parte.");
- el("p","","Pannello mancato, bordo del pannello, palla fuori o punto regalato (sotto al pannello): perdi 2 secondi.");
- el("p","","Segnare vale 5 punti, dal terzo di fila 10, dal quinto 15. Cambia mira: se ripeti il tiro, lo capiscono.");
- el("p","","A Rimini il tempo non conta. Conta quanti ne segni di fila, se riesci a contarli.");
- el("p","","Per sport sono 6 livelli. Sul serio 10, e più difficili.");
+ [["Tira","Fai uno swipe verso il pannello. Più forte tiri, più lontano torna la palla."],["Scegli da che parte","La palla rimbalza come in uno specchio: se arriva da sinistra, esce a destra."],["Trova il vuoto","Falla cadere lontano da chi difende. Se ripeti il tiro, lo capiscono."],["Non sbagliare","Pannello mancato, cattivo rimbalzo, palla fuori o dentro l'area: perdi tempo."]].forEach(([t,x],i)=>{
+  const d=el("div","regola"),q=document.createElement("div"),b=document.createElement("b"),f=document.createElement("span");b.textContent=t;f.textContent=x;q.append(b,f);d.append(quadretto(i),q)});
+ const g=el("div","valori");for(const [n,x] of[["5","ogni tiro"],["10","dal terzo di fila"],["15","dal quinto di fila"],["+1","ogni secondo avanzato"]]){const d=document.createElement("div"),b=document.createElement("b"),f=document.createElement("span");b.textContent=n;f.textContent=x;d.append(b,f);g.append(d)}
+ el("p","","Leggi sempre l'obiettivo del livello. A Rimini conta quanti ne segni di fila, se riesci a contarli.");
  (poi?btn("Comincia",poi,true):btn("Menu",menu,true)).focus();el("p","versione","Versione "+VERSIONE);
 }
 // i due modi di giocare, con il disegno e una riga che spiega la differenza
