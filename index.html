@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.52"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.53"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1982,7 +1982,7 @@ function strada(t,sotto,f,tipo){
  const mare=tipo==="mare",b=btn("",f,!mare),c=document.createElement("canvas"),d=document.createElement("span"),n=document.createElement("b"),q=document.createElement("small"),vero=cx;
  b.classList.add("strada");if(tipo)b.classList.add(tipo);n.textContent=t;q.textContent=sotto;c.width=c.height=156;c.setAttribute("aria-hidden","true");cx=c.getContext("2d");
  try{cx.scale(3,3);cx.lineCap=cx.lineJoin="round";
-  if(!tipo){cx.fillStyle="#bfe0f5";cx.beginPath();cx.arc(26,26,24.5,0,7);chinaFill(cx,1.5);dischetto(26,42,.62,TINTE[0],2);pallina(26,24,13)}
+  if(!tipo){cx.fillStyle="#bfe0f5";cx.beginPath();cx.arc(26,26,24.5,0,7);chinaFill(cx,1.5);for(let i=0;i<3;i++)dischetto(16.5,38.5-i*5.5,.44,TINTE[i%2],2);pallina(34,27.5,11.5)}
   else if(!mare){const k=document.createElement("canvas");k.width=240;k.height=220;coppa(k);cx.fillStyle="#fffdf6";cx.beginPath();cx.arc(26,26,24.5,0,7);chinaFill(cx,1.5);cx.drawImage(k,1,3.5,50,46)}
   else{cx.fillStyle="#bfe0f5";cx.beginPath();cx.arc(26,26,24.5,0,7);chinaFill(cx,1.5);cx.save();cx.beginPath();cx.arc(26,26,24.5,0,7);cx.clip();cx.fillStyle="#ecd2a0";cx.fillRect(0,37,52,15);cx.strokeStyle=INK;cx.lineWidth=1.1;seg(cx,[0,37],[52,37]);cx.restore();
    cx.save();cx.translate(23,24);cx.rotate(-.16);cx.strokeStyle=INK;cx.lineWidth=3.6;seg(cx,[0,-2],[0,19]);cx.strokeStyle="#c98a4a";cx.lineWidth=1.8;seg(cx,[0,-2],[0,19]);
