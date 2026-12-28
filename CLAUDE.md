@@ -36,6 +36,10 @@
   e lo stesso stile.
 - Luoghi: nel titolo la gara, sotto il posto e poi la città.
 - Tre classifiche separate: Per sport, Sul serio, Rimini.
+- La classifica online è attiva (URL_CLASSIFICA). Prima di cambiare la difficoltà di un livello, avvisare:
+  i punteggi vecchi non sarebbero più confrontabili. L'anteprima di prova invece tiene i punteggi solo sul dispositivo.
+- Se cambia classifica.gs va ricopiato in Apps Script e ripubblicato: Gestisci deployment, matita, Nuova versione
+  (così l'indirizzo resta lo stesso).
 - Non si raccolgono tempo di gioco e numero di partite: nel foglio solo nome, punti, livello, data e codice.
 
 ## Testi
@@ -88,8 +92,6 @@
   in Italia. Solo in "Sul serio", con battute leggere e poche.
 
 ## Da fare
-- Creare la classifica online e mettere l'indirizzo /exec
-  in URL_CLASSIFICA.
 - La condivisione è spenta: si riaccende con CONDIVIDI = true.
 
 ## Icona e anteprima
