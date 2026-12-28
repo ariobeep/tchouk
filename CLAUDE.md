@@ -74,8 +74,8 @@
 - Fabrizio: capelli e barba neri (barba normale, non lunga), occhiali, vestito da Babbo Natale,
   molto spiritoso. Solo ad Asti (Winy Christmas), dove le battute
   dalla tribuna sono tutte sue.
-- Chris: persona asiatica, capelli neri, un po' polemica: ha da ridire su arbitro, pannello, righe e biglietto.
-  In tribuna ai Mondiali, sia "Per sport" sia "Sul serio"; metà delle battute sono sue.
+- Chris: persona asiatica, pelle olivastra, occhiali, capelli neri, un po' polemica: ha da ridire su arbitro,
+  pannello, righe e biglietto. Nel disegno e in tribuna ai Mondiali, sia "Per sport" sia "Sul serio"; metà delle battute sono sue.
 - Chiara: bionda con i capelli lisci, ha portato il tchoukball
   in Italia. Solo in "Sul serio", con battute leggere e poche.
 
