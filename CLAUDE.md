@@ -37,6 +37,8 @@
 - Corti e ironici, da sport minore.
 - Per chi gioca, parole che vadano bene per tutti
   (non "bravo" o "campionessa").
+- Nelle battute gli altri sport sono calcio, judo e ping pong:
+  nessun altro.
 - "Bordo del pannello", mai "telaio".
 - "Cinesini" sono i dischetti da allenamento.
 

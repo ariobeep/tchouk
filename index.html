@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.1"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.2"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@ const LIVELLI=[
  {n:"Serie A",posto:"Palasport \"Roberto Banfi\"\nPalamadonna, Rovello Porro",amb:"banfi",maglia:"stelle",pub:3,f:"Campioni d'Italia! In tribuna qualche persona c'è: metà tifa, metà aspetta che finisca questa agonia.",d:"Serie A! Lo dici in ufficio e ti chiedono quanto guadagni. In realtà paghi tu. Si tira una volta da sinistra e una da destra, e c'è anche uno che sembra saper arbitrare.",chi:["tu", "arbitro"],t:7,lato:1,dif:[[0,3.1,.4]],vel:1.4},
  {n:"EWC",posto:"Schlossgymnasium Benrath\nDüsseldorf",amb:"benrath",maglia:"draghi",pub:6,f:"Avete vinto in Europa! In ufficio ti chiedono: «Cosa hai visitato?». Niente. Palestre. Poi chiama la nazionale: sei il 12, anche perché ci sono due infortunati.",d:"Si va in Europa! Dieci ore di pulmino e un solo autogrill. Di là quelli che sanno difendere sono due, e si tira ancora dai lati.",chi:["amica", "tu", "amico"],t:6,lato:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.1},
  {n:"Torneo di Ginevra",naz:1,posto:"Centre sportif de la Queue-d'Arve\nGinevra",amb:"arve",maglia:"svizzera",pub:12,f:"Avete vinto a Ginevra! In ufficio ti chiedono se hai visto il lago. Dal pulmino, sì.",d:"Sei in nazionale! A Ginevra il tchoukball l'hanno inventato, e un panino costa come la trasferta. Zia Erika fa da guida: si è persa due volte. Quelli che sanno difendere sono tre.",chi:["tu", "zia", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:.9},
- {n:"Mondiali",naz:1,posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il basket nemmeno. Adesso sei campione del mondo, e in ufficio ti chiedono: «Di cosa? Adesso ti pagano?».",d:"Finale mondiale: Italia con Chinese Taipei. Pensare che volevi solo provare. Qui sanno difendere tutti, e a ogni tiro si scambiano di posto.",chi:["mister", "amica", "tu", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
+ {n:"Mondiali",naz:1,posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il judo nemmeno. Adesso sei campione del mondo, e in ufficio ti chiedono: «Di cosa? Adesso ti pagano?».",d:"Finale mondiale: Italia con Chinese Taipei. Pensare che volevi solo provare. Qui sanno difendere tutti, e a ogni tiro si scambiano di posto.",chi:["mister", "amica", "tu", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
 ];
 // "Sul serio": i livelli difficili, numerati da DURO in poi
 const DURO=20,num=i=>i%DURO+1,DURI={
@@ -1079,7 +1079,7 @@ function avviso(){ // unico spazio per le scritte: in alto, sopra il tabellone
 
 /* ---------- Voci dalla tribuna ---------- */
 const VOCI={
- si:["Ma il 12 non giocava a calcio?", "Bravi tutti!", "Bello! Ma il canestro dov'è?", "Punto! Credo. Le regole le sa qualcuno?", "Domani lo dice in ufficio. Nessuno capirà.", "In nazionale! Tanto c'è posto!", "Tira al muro e si prende pure gli applausi!", "Mia madre pensa ancora che faccia judo.", "Segna, segna! Come si scrive tchoukball?", "Che tiro! In Svizzera sarebbero in piedi.", "Che gol! Non si dice gol?", "Lo sapevo! Ho letto il regolamento in auto.", "Bel gol! Viva la pallamano!", "È mio nipote? No? Bravi lo stesso!", "Mai visto in Svizzera! E neanche a Forlì!"],
+ si:["Ma il 12 non giocava a calcio?", "Bravi tutti!", "Bello! Ma la porta dov'è?", "Punto! Credo. Le regole le sa qualcuno?", "Domani lo dice in ufficio. Nessuno capirà.", "In nazionale! Tanto c'è posto!", "Tira al muro e si prende pure gli applausi!", "Mia madre pensa ancora che faccia judo.", "Segna, segna! Come si scrive tchoukball?", "Che tiro! In Svizzera sarebbero in piedi.", "Che gol! Non si dice gol?", "Lo sapevo! Ho letto il regolamento in auto.", "Bel gol! Viva la pallamano!", "È mio nipote? No? Bravi lo stesso!", "Mai visto in Svizzera! E neanche a Forlì!"],
  zona:["La zona vietata è quella rossa. ROSSA!", "Più forte! Quello è un tappeto elastico!", "È vietata, non consigliata!", "Punto regalato! Vuoi anche il fiocco?"],
  presa:["Gliel'hai tirata in mano, che gentile!", "Quello prende tutto, tranne il pulmino.", "Tira dove non ci sono, non dove ci sono!", "Bella presa! Ah, è degli altri."],
  cinesino:["I cinesini sono della scuola, piano!","Quello era fermo. L'ho messo io!","Preso! E adesso lo raccolgo io?","Ne ho altri venti in magazzino!"],
@@ -1101,7 +1101,7 @@ const VOCI={
  paloB:["SBOOONG! Si è svegliata mezza spiaggia.","Bel rumore. Peccato per il resto."],
  mancaB:["Il pannello è quello che non si muove!","Mancato! E non c'era nemmeno vento!"],
  fine:["Dai che finisce l'agonia!", "Il custode sta già spegnendo le luci!", "Muoviti, che domani si lavora!"],
- persa:["Il calcio, il basket… resta sempre il ping pong.", "Il mister dice che in Svizzera sarebbe stato punto.", "Almeno hai fatto movimento. Lo dice anche il medico.", "Zia Erika ti ha portato la piadina da Forlì. Ne hai bisogno.", "Zia Erika ha lasciato la Svizzera per Forlì. Adesso ci ripensa.", "In ufficio dirai che avete vinto. Tanto nessuno controlla.", "La doccia è fredda e il pannello non entra nel pulmino.", "Era fallo. Di chi, lo decidiamo in pizzeria."]
+ persa:["Il calcio, il judo… resta sempre il ping pong.", "Il mister dice che in Svizzera sarebbe stato punto.", "Almeno hai fatto movimento. Lo dice anche il medico.", "Zia Erika ti ha portato la piadina da Forlì. Ne hai bisogno.", "Zia Erika ha lasciato la Svizzera per Forlì. Adesso ci ripensa.", "In ufficio dirai che avete vinto. Tanto nessuno controlla.", "La doccia è fredda e il pannello non entra nel pulmino.", "Era fallo. Di chi, lo decidiamo in pizzeria."]
 };
 const MOTIVI={fuoriB:"Fuori dalle righe blu: tira più dritto",zona:"Palla dentro l'area, punto regalato",presa:"Presa! Quello sa difendere: evitalo",vuoto:"Nel nulla: devi colpire un cinesino",fuori:"Fuori dal campo azzurro: tira più dritto",palo:"Hai preso il bordo del pannello: mira al centro",manca:"Pannello mancato: mira più al centro"};
 const sacco={},spiegati={};let voce=null,muta=0;
@@ -1109,7 +1109,7 @@ const sacco={},spiegati={};let voce=null,muta=0;
 const DI_CHIARA={
  si:["E pensare che in Italia l'ho portato io!","All'inizio eravamo in due. Contando me."],zona:["Le regole le ho portate io. Invano."],manca:["Potevo portare il badminton. Potevo."],
  persa:["Chiara ha portato il tchoukball in Italia. Stasera valuta se riportarlo indietro."]},
- NON_LO_DIREBBE=/regole le sa|canestro dov|Come si scrive|dice gol|judo|regolamento/;
+ NON_LO_DIREBBE=/regole le sa|porta dov|Come si scrive|dice gol|judo|regolamento/;
 for(const k of["si","palo","persa","zona","manca"]){VOCI[k+"S"]=VOCI[k].filter(v=>!/Svizzera|Zia Erika|pallamano|nipote/.test(v));VOCI[k+"C"]=[...VOCI[k+"S"],...DI_CHIARA[k]||[]]}
 function caso(k){ if(L.mario&&VOCI[k+"M"])k+="M";else if(L.passa&&VOCI[k+"B"])k+="B";else if(li>=DURO&&VOCI[k+"S"])k+=L.chiara?"C":"S";
  // pesca senza ripetere finché non sono uscite tutte
@@ -1879,7 +1879,7 @@ function vignetta(chi,festa,naz){ // disegno per le schermate della storia
 function storia(){
  mode="menu";sw=null;$("hud").hidden=true;schermo();mem.set("sbam-storia-2",1);
  el("h2","","Terzo tentativo");vignetta(["mister","tu"]);
- el("p","","Il calcio non fa per te. Il basket nemmeno: l'ha detto anche il canestro. Così hai deciso di provare con il tchoukball.");
+ el("p","","Il calcio non fa per te. Il judo nemmeno: l'ha detto anche il tatami. Così hai deciso di provare con il tchoukball.");
  el("p","","Il mister ti chiede se hai esperienza. Dici di no. «Perfetto, neanche noi».");
  btn("Tocca a me",()=>regolePoi(()=>daCapo(MODI.sport)),true).focus();btn("Menu",menu);
 }
