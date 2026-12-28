@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.0"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.1"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1888,7 +1888,7 @@ const regolePoi=f=>{tries=0;mem.get("sbam-regole",0)?f():istruzioni(f)}; // la p
 function istruzioni(poi){
  mode="menu";sw=null;$("hud").hidden=true;schermo();mem.set("sbam-regole",1);
  el("h2","","Come si gioca");
- el("p","","Fai uno swipe verso il pannello: la palla rimbalza e deve cadere in campo, lontano da chi difende. Al primo livello colpisci i cinesini.");
+ el("p","","Fai uno swipe verso il pannello: la palla rimbalza e deve cadere in campo, lontano da chi difende. Nei primi livelli si fa altro: leggi l'obiettivo.");
  el("p","","Più forte tiri, più lontano torna. Se colpisci un lato del pannello, la palla va da quella parte.");
  el("p","","Pannello mancato, bordo del pannello, palla fuori o punto regalato (sotto al pannello): perdi 2 secondi.");
  el("p","","Segnare vale 5 punti, dal terzo di fila 10, dal quinto 15. Cambia mira: se ripeti il tiro, lo capiscono.");
