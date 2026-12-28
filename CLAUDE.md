@@ -59,6 +59,8 @@
 - Chi gioca ha il numero 12.
 - Zia Erika: svizzera, sta a Forlì, bionda con i capelli
   mossi, crede che sia pallamano. Solo in "Per sport".
+- Fabrizio: barba lunga e occhiali, molto spiritoso. Solo ad Asti (Winy Christmas), dove le battute
+  dalla tribuna sono tutte sue.
 - Chiara: bionda con i capelli lisci, ha portato il tchoukball
   in Italia. Solo in "Sul serio", con battute leggere e poche.
 
