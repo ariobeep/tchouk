@@ -26,7 +26,7 @@
   tempi supplementari o pannello che gira.
 - Niente scritte sulle maglie, tranne quelle già presenti.
 - Chi difende ha il numero, ma non in spiaggia e nei tornei (restano il 15 di Saronno e il 892).
-- Rimini: fuori carriera, senza pubblico.
+- Rimini: fuori carriera, tre persone nel pubblico. La difesa migliora ogni 5 punti e a 15 entra il terzo difensore.
 - PROVA = true apre tutti i livelli: solo per le prove,
   online resta false.
 - Le schermate prima e dopo il livello hanno lo stesso ordine

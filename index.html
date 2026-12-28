@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.71"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.72"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -161,7 +161,7 @@ const DURO=20,num=i=>i%DURO+1,DURI={
  29:{n:"Mondiali",naz:1,posto:"Kaohsiung",amb:"kaohsiung",chiara:1,maglia:"taipei",arbitro:true,pub:18,f:"E pensare che volevi solo prendere il sole. A Kaohsiung ti chiedono l'autografo, in ufficio ti chiedono dov'eri lunedì. Chiara dice solo: «Finalmente».",d:"Mondiali a Kaohsiung: Italia con Chinese Taipei, in casa dei più forti. Il palazzetto è pieno, e sono venuti tutti apposta per il tchoukball. In campo difendono in tre, e a ogni tiro si scambiano di posto.",chi:["mister","amica","tu","amico"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.45],[0,2.2,.65],[.7,4.6,.45]],vel:.8,scambio:1}
 };
 // Rimini, alternativa alla carriera: un passatempo, senza tempo, senza obiettivo e fuori classifica
-const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:0,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1,
+const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:3,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1,
  d:"Ieri sera hai bevuto, hai un livido e non sai perché. Vedi tutto un po' sfocato. Ogni tanto i compagni ti offrono un caffè e vedi meglio. Purtroppo lo bevono anche quelli che difendono."};
 // le due carriere: "da" è il numero interno del primo livello, il resto dice dove si salva
 const PROVA=false; // true solo per le prove: tutti i livelli aperti. Online resta false
@@ -901,8 +901,9 @@ const GENTE=[
  {x:234,p:"#e2ab84",c:"#8d8d92",m:"#93a58a",t:"custode"},{x:284,p:"#8a5a3c",c:"#17110e",m:"#dd7a62",t:"giornale"},{x:332,p:"#e9b48c",c:"#6b3a1f",m:"#8a78c0",t:""}
 ];
 // Mario, educatore e professore: all'oratorio prende il posto del custode
+const BAGNANTI={1:{x:140,p:"#c98d63",c:"#241a16",m:"#6fb0a5",t:"",mare:"#d9692c"},4:{x:284,p:"#8a5a3c",c:"#17110e",m:"#dd7a62",t:"giornale",mare:"#2f7fd0"},5:{x:332,p:"#e9b48c",c:"#6b3a1f",m:"#8a78c0",t:"",mare:"#e0a92e"}}; // i tre che guardano a Rimini: costume e piedi nudi
 const MARIO={x:234,p:"#e9b48c",c:"#3a2417",m:"#5b8fc9",t:"mario"},CHIARA={x:92,p:"#f0c6a4",c:"#f0cd68",m:"#2f7fd0",t:"chiara"}, // in "Sul serio" prende il posto di zia Erika: il tchoukball in Italia arriva da qui
- BAGNINO={x:234,p:"#c98d63",c:"#3a2417",m:"#d8402c",t:"bagnino",mare:"#d8402c"},gente=i=>L.passa&&i===3?BAGNINO:L.mario&&i===3?MARIO:i===0&&li>=DURO?CHIARA:GENTE[i];
+ BAGNINO={x:234,p:"#c98d63",c:"#3a2417",m:"#d8402c",t:"bagnino",mare:"#d8402c"},gente=i=>L.segreto?BAGNANTI[i]:L.passa&&i===3?BAGNINO:L.mario&&i===3?MARIO:i===0&&li>=DURO?CHIARA:GENTE[i];
 function persona(s,i,l=1.3,seduto=false){
   const t=calm?0:clock;
   const su=tifo>0?tifo:0,giu=tifo<0?-tifo:0,parla=voce&&voce.i===i,k=s.t==="bimbo"?.8:1;
@@ -1002,12 +1003,15 @@ let filaMax=0,recordMare=0;
 // a Rimini la sbornia passa: ogni PASSO_TIRI tiri si vede meglio e la mira ondeggia meno.
 // La difesa invece migliora con i punti: ogni 5 corre di più, fino a VEL_MAX, e a 15 entra in campo il terzo difensore
 let annuncio=null,tiriMare=0,sbornia=1; // 1: appena svegli, 0: del tutto lucidi
-const SVEGLIA=["Per riprenderti, ecco un caffè!","Per migliorare, un altro caffè!","Per lo stomaco, ecco una piadina!","Ecco, adesso hai la mente lucida!"],PASSO_TIRI=5,PASSO_PUNTI=5,PUNTI_TERZO=15,VEL_PASSO=.2,VEL_MAX=2.4;
-const velMare=()=>Math.min(VEL_MAX,L.vel+VEL_PASSO*Math.floor(pts/PASSO_PUNTI));
-function rinforzo(){ // entra di corsa da sinistra
- const [x,z]=limitaDif(-9,4.3),[hx,hz]=limitaDif(-.5,4.4);
- dif.push({x,z,bx:hx,bz:hz,hx,hz,a:.5,f:4.2,vx:0,vz:0,passo:2,presa:0,tuffo:0,tuffoDir:1,cambio:1.6,i:2});
- annuncio={s:"Attenzione, arriva The Zeroes!",t:.3};
+const SVEGLIA=["Per riprenderti, ecco un caffè!","Per migliorare, un altro caffè!","Per lo stomaco, ecco una piadina!","Ecco, adesso hai la mente lucida!"],PASSO_TIRI=5,PASSO_PUNTI=5,PUNTI_TERZO=15,VEL_PASSO=.2,VEL_MAX=2.8,VEL_TERZO=.5;
+const inTre=()=>L.segreto&&dif.length>2,velMare=()=>Math.min(VEL_MAX,L.vel+VEL_PASSO*Math.floor(pts/PASSO_PUNTI)+(inTre()?VEL_TERZO:0));
+const IN_TRE=[[-.95,4,.3],[.95,4,.3],[0,2.4,.4]]; // in tre ognuno copre la sua parte: uno a sinistra, uno a destra, uno in mezzo
+function rinforzo(){ // entra di corsa da sinistra, e gli altri due si spostano per fare posto
+ const [x,z]=limitaDif(-9,2.4);
+ dif.push({x,z,f:4.2,vx:0,vz:0,passo:2,presa:0,tuffo:0,tuffoDir:1,i:2});
+ const liberi=[...IN_TRE.slice(0,2)];if(dif[0].x>dif[1].x)liberi.reverse();
+ dif.forEach((d,i)=>{const [hx,hz,a]=i<2?liberi[i]:IN_TRE[2],[X,Z]=limitaDif(hx,hz);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a,cambio:1.6})});
+ annuncio={s:"Arriva un altro compagno per difendere!",t:.3};
 }
 function smaltisci(dt){const m=Math.max(0,1-Math.floor(tiriMare/PASSO_TIRI)*.25);sbornia=Math.max(m,sbornia-dt*.25)}
 const barcolla=()=>L.segreto?sbornia*(Math.sin(clock*1.5)*.13+Math.sin(clock*2.7)*.04):0; // al mare la mira ondeggia: chi ha pazienza aspetta il momento giusto
@@ -1149,7 +1153,7 @@ function caso(k){ if(L.mario&&VOCI[k+"M"])k+="M";else if(L.passa&&VOCI[k+"B"])k+
  return sacco[k].pop();
 }
 const solo=()=>L.passa||L.coni.length; // si tira a un bersaglio: parla una persona sola, il custode, Mario o il bagnino
-const presenti=()=>L.pub>=6?[0,1,2,3,4,5]:L.pub===3?[0,1,3]:L.pub?[0]:solo()?[3]:[]; // nel primo allenamento c'è solo il custode
+const presenti=()=>L.segreto?[1,4,5]:L.pub>=6?[0,1,2,3,4,5]:L.pub===3?[0,1,3]:L.pub?[0]:solo()?[3]:[]; // nel primo allenamento c'è solo il custode
 const chi=()=>{const p=presenti();return p.length?p[Math.floor(Math.random()*p.length)]:-1}; // -1: nessuno in tribuna
 const VOCE_CUSTODE=["cinesino","vuoto","zona","fuori","palo","manca"],DELLA_ZIA=["Bel gol! Viva la pallamano!","È mio nipote? No? Bravi lo stesso!","Mai visto in Svizzera! E neanche a Forlì!"];
 function dice(t,k){ // zia Erika (0) ha le sue frasi e non parla di sé; nel primo allenamento parla il custode (3)
@@ -1316,8 +1320,8 @@ function impara(x,z){
   for(let n=0;n<60;n++){const X=(Math.random()*2-1)*1.2,Z=1.5+Math.random()*3.1;if(Math.hypot(X-x,Z-z)>.9&&coni.every(q=>q===c||Math.hypot(q.tx-X,q.tz-Z)>.75)){c.tx=X;c.tz=Z;break}}
  }
  if(!dif.length||L.passa)return;
- const d=dif.reduce((a,q)=>!a||Math.hypot(q.bx-x,q.bz-z)<Math.hypot(a.bx-x,a.bz-z)?q:a,null);
- [d.bx,d.bz]=limitaDif(d.bx+(x-d.bx)*.8,d.bz+(z-d.bz)*.8);
+ const k=inTre()?.35:.8,d=dif.reduce((a,q)=>!a||Math.hypot(q.bx-x,q.bz-z)<Math.hypot(a.bx-x,a.bz-z)?q:a,null);
+ [d.bx,d.bz]=limitaDif(d.bx+(x-d.bx)*k,d.bz+(z-d.bz)*k);
 }
 // ai Mondiali, a ogni palla nuova, ogni difensore prende il posto di quello dopo
 function scambia(){
@@ -1327,10 +1331,10 @@ function scambia(){
 function difendi(dt){
  for(const c of coni){c.giu+=dt;const dx=c.tx-c.x,dz=c.tz-c.z,l=Math.hypot(dx,dz);c.va=l>.01&&c.giu>.6;if(c.va){const k=Math.min(1,3*dt/l);c.x+=dx*k;c.z+=dz*k}}
  const b=balls.find(q=>q.fase==="rimbalzo"),val=b&&!inZona(b.cx,b.cz)&&!fuoriCampo(b.cx,b.cz);
- let vicino=null;if(val&&b.t>(L.passa?.05:.22))vicino=dif.reduce((a,d)=>!a||Math.hypot(d.x-b.cx,d.z-b.cz)<Math.hypot(a.x-b.cx,a.z-b.cz)?d:a,null);
+ let vicino=null;if(val&&b.t>(L.passa?.05:inTre()?.12:.22))vicino=dif.reduce((a,d)=>!a||Math.hypot(d.x-b.cx,d.z-b.cz)<Math.hypot(a.x-b.cx,a.z-b.cz)?d:a,null);
  for(const d of dif){
   d.presa=Math.max(0,d.presa-dt);d.cambio=Math.max(0,(d.cambio||0)-dt);
-  [d.bx,d.bz]=limitaDif(d.bx+(d.hx-d.bx)*dt*.035,d.bz+(d.hz-d.bz)*dt*.035);
+  const torna=dt*(inTre()?.2:.035);[d.bx,d.bz]=limitaDif(d.bx+(d.hx-d.bx)*torna,d.bz+(d.hz-d.bz)*torna);
   const corre=d===vicino;
   const [tx,tz]=limitaDif(corre?b.cx:d.bx+Math.sin(clock*.8+d.f)*d.a,corre?b.cz:d.bz);
   const v=d.presa?0:corre?(L.segreto?velMare():L.vel)*(b.letto?SCATTO:1):d.cambio?1.9:L.passa?1.8:.75,dx=tx-d.x,dz=tz-d.z,l=Math.hypot(dx,dz),k=l>1e-3?Math.min(v,l/dt)/l:0;
@@ -1867,7 +1871,7 @@ function disegna(){
  cx.setTransform(S*dpr,0,0,S*dpr,OX*dpr,OY*dpr);
  const base=P(0,0,FONDO)[1]-26;
  imprevistoDietro(base);tribuna(base);const ci=presenti(),t0=tifo;
- GENTE.forEach((_,i)=>{if(!ci.includes(i))return;const p=gente(i),fermo=p.t==="custode"||p.t==="mario";const X=(L.arbitro?[20,57,92,296,340,388]:[30,76,120,296,340,388])[i],k=.92,o=ola(X);tifo=o>.15?Math.max(t0,o):t0;const salta=calm||tifo<=0||fermo?0:Math.abs(Math.sin(clock*11+i*1.3))*tifo*9;cx.save();cx.translate(X-p.x*k,base-580*k-salta);cx.scale(k,k);persona(p,i,1.3,fermo);cx.restore()});tifo=t0;imprevistoDavanti(base);
+ GENTE.forEach((_,i)=>{if(!ci.includes(i))return;const p=gente(i),fermo=p.t==="custode"||p.t==="mario";const X=(L.segreto?[0,28,0,0,72,116]:L.arbitro?[20,57,92,296,340,388]:[30,76,120,296,340,388])[i],k=.92,o=ola(X);tifo=o>.15?Math.max(t0,o):t0;const salta=calm||tifo<=0||fermo?0:Math.abs(Math.sin(clock*11+i*1.3))*tifo*9;brillo(()=>{cx.save();cx.translate(X-p.x*k,base-580*k-salta);cx.scale(k,k);persona(p,i,1.3,fermo);cx.restore()},X,base-20,70,8,.36)});tifo=t0;imprevistoDavanti(base);
  avviso();
  for(const s of segni){ // segno di dove è caduta: verde punto, rosso no
   const p=P(s.x,0,s.z),r=(.12+Math.min(1,s.t*4)*.26)*p[2];cx.globalAlpha=1-s.t/1.4;cx.strokeStyle=s.k==="si"?C.lime:"#b3241b";cx.lineCap="round";for(const [d,w] of[[0,4],[2.4,1.6]]){cx.lineWidth=w;cx.beginPath();cx.ellipse(p[0]+d*.5,p[1],r+d,r*.42+d*.6,.03*d,.3+d*.2,6.4+d*.2);cx.stroke()}cx.lineWidth=4;
