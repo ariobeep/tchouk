@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.83"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.84"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2086,7 +2086,7 @@ function menu(){
  el("h1","","TCHOUK");el("p","sotto","Ma si beve in questo sport?");el("p","","Tira la palla al pannello: se rimbalza e nessuno la prende, è punto. Si inizia facile, poi si arriva ai veri campioni.");
  strada("Per sport",FRASI.sport,()=>scegli(MODI.sport));
  strada("Sul serio",FRASI.serio,()=>scegli(MODI.serio),"serio");
- strada("Vai a Rimini","Quello che succede a Viserba\nresta a Viserba.",apriMare,"mare");affianca(btn("Come si gioca",()=>istruzioni()),btn("Classifica",()=>classifica()));el("p","firma","Pensato troppo e male da Ario");
+ strada("Vai a Rimini","Quello che succede a Viserba\nresta a Viserba.",apriMare,"mare");affianca(btn("Come si gioca",()=>istruzioni()),btn("Classifica",()=>classifica()));el("p","firma","Gioco pensato e realizzato da AI(Ario)");
 }
 // chi non ha ancora niente parte subito; altrimenti sceglie se riprendere, ricominciare o rigiocare un livello
 function scegli(m){
