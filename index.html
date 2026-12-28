@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.90"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.91"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -995,21 +995,26 @@ function persona(s,i,l=1.3,seduto=false){
   if(s.mare){ // in spiaggia: costume e piedi nudi
    for(const d of[-1,1]){cx.strokeStyle=s.p;cx.lineWidth=5.6;cx.beginPath();cx.moveTo(d*6,2);cx.lineTo(d*7,21/k);chinaStroke(cx,l);cx.fillStyle=s.p;cx.beginPath();cx.ellipse(d*8.4,24/k,5.6,2.8,0,0,7);chinaFill(cx,l)}
    cx.strokeStyle=s.mare;cx.lineWidth=9.5;for(const d of[-1,1]){cx.beginPath();cx.moveTo(d*5.5,0);cx.lineTo(d*7,8);chinaStroke(cx,l)}
+  }else if(s.italia){ // divisa della nazionale: calzettoni blu, pantaloncini blu scuro
+   for(const d of[-1,1]){cx.strokeStyle=s.p;cx.lineWidth=6.6;cx.beginPath();cx.moveTo(d*6,2);cx.lineTo(d*7,20);chinaStroke(cx,l);cx.strokeStyle="#1f55d0";cx.lineWidth=7;cx.beginPath();cx.moveTo(d*7,12);cx.lineTo(d*7,20);chinaStroke(cx,l);cx.strokeStyle="#1a2140";cx.lineWidth=9.5;cx.beginPath();cx.moveTo(d*5,-3);cx.lineTo(d*6.6,4);chinaStroke(cx,l);cx.fillStyle="#fdfcf7";cx.beginPath();cx.ellipse(d*8,24,6,3.2,0,0,7);chinaFill(cx,l)}
   }else if(!seduto){cx.strokeStyle=babbo?"#b52a24":"#5a6b8c";cx.lineWidth=7.5;for(const d of[-1,1]){cx.beginPath();cx.moveTo(d*5,-3);cx.lineTo(d*7,5);cx.lineTo(d*7,20/k);chinaStroke(cx,l)}cx.fillStyle=babbo?"#24232a":"#efe9dd";for(const d of[-1,1]){cx.beginPath();cx.ellipse(d*8,24/k,6,3.2,0,0,7);chinaFill(cx,l)}}
   const gambe=()=>{ // da seduto: cosce verso chi guarda, stinchi dritti fino a terra
    for(const d of[-1,1]){cx.strokeStyle=babbo?"#b52a24":"#5a6b8c";cx.lineWidth=7.5;cx.beginPath();cx.moveTo(d*11,2);cx.lineTo(d*11,20/k);chinaStroke(cx,l);cx.fillStyle=babbo?"#24232a":"#efe9dd";cx.beginPath();cx.ellipse(d*12,24/k,6,3.2,0,0,7);chinaFill(cx,l);cx.fillStyle=babbo?"#c8332b":"#6b7da0";cx.beginPath();cx.ellipse(d*9.5,-2,7.5,6.5,d*.25,0,7);chinaFill(cx,l)}};
   // busto
   cx.fillStyle=s.m;cx.beginPath();cx.roundRect(-13,-33,26,35,10);chinaFill(cx,l);cx.fillStyle="#ffffff40";cx.beginPath();cx.ellipse(-6,-19,4,10,.15,0,7);cx.fill();cx.strokeStyle="#20242f80";cx.lineWidth=1;for(let h=0;h<4;h++)seg(cx,[5+h*1.6,-3-h],[9+h*.8,-15-h*2]);
   if(s.t==="mario"){cx.fillStyle="#fdfcf7";poly(cx,[[-7,-33],[0,-25],[-9,-26]]);chinaFill(cx,1);poly(cx,[[7,-33],[0,-25],[9,-26]]);chinaFill(cx,1);cx.strokeStyle="#d8402c";cx.lineWidth=2;seg(cx,[7,-20],[7,-13])}
+  if(s.italia){ // la riga verticale: verde, trattini bianchi, rosso
+   cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();cx.strokeStyle="#12389c70";cx.lineWidth=1.2;for(let h=0;h<5;h++){cx.beginPath();cx.moveTo(-3,-29+h*7);cx.quadraticCurveTo(4,-33+h*7,13,-27+h*7);cx.stroke()}
+   cx.lineCap="butt";cx.fillStyle="#14275e";cx.fillRect(-10.6,-33,5.4,36);for(const [x,c] of[[-10.6,"#2f9a55"],[-5.2,"#d8343a"]]){cx.strokeStyle=c;cx.lineWidth=1.5;seg(cx,[x,-33],[x,3])}cx.fillStyle="#fdfcf7";for(let y=-32;y<2;y+=2.6)cx.fillRect(-9.7,y,3.6,1.4);cx.restore()}
   if(babbo){ // bordo bianco davanti e in fondo, cintura nera con la fibbia
    cx.fillStyle="#fdfcf7";cx.beginPath();cx.roundRect(-2.6,-32,5.2,32,2);chinaFill(cx,1);cx.beginPath();cx.roundRect(-13.2,-3.5,26.4,6,3);chinaFill(cx,1);
    cx.fillStyle="#24232a";cx.beginPath();cx.rect(-12.6,-12.5,25.2,5);chinaFill(cx,1);cx.fillStyle="#f3cf4a";cx.beginPath();cx.roundRect(-4,-13.7,8,7.4,1.5);chinaFill(cx,1);cx.fillStyle="#24232a";cx.fillRect(-1.7,-11.6,3.4,3.2)}
   if(s.t==="custode"){cx.fillStyle="#d9b23a";cx.beginPath();cx.arc(8,-4,3,0,7);chinaFill(cx,l);cx.beginPath();cx.rect(7,-2,2,7);chinaFill(cx,l)}
   if(seduto)gambe();
   // braccia
-  cx.strokeStyle=s.t==="bagnino"?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(su){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="giornale"){mx=d*13;my=-20}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
+  cx.strokeStyle=s.t==="bagnino"||s.italia?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(su){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="giornale"){mx=d*13;my=-20}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
    if(seduto&&d>0&&su<=0&&guarda()){ex=18;ey=-19;mx=5;my=-27}
-   cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
+   cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(s.italia){cx.save();cx.strokeStyle=s.m;cx.lineWidth=7.6;cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(d*11+(ex-d*11)*.8,-27+(ey+27)*.8);chinaStroke(cx,l);cx.restore()}if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
   // testa
   if(s.t==="zia"){ // chioma bionda e mossa, dietro al viso e giù fino alle spalle
    cx.fillStyle=s.c;cx.beginPath();cx.moveTo(0,testa-14);
@@ -2130,7 +2135,7 @@ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=
 function schermo(){card.textContent="";$("over").hidden=false;$("over").classList.remove("festa","persa");aggiornaControlli()}
 function btn(t,f,go){const b=el("button","btn"+(go?" go":""),t);b.type="button";b.onclick=()=>{audio();f()};return b}
 // i personaggi della storia; quelli senza nome sono i compagni di squadra
-const ARANCIO="#ee8a3a",AZZURRO="#2f7fd0", // da Ginevra in poi (naz) si gioca con la nazionale
+const ARANCIO="#ee8a3a",AZZURRO="#1f55d0", // da Ginevra in poi (naz) si gioca con la nazionale
  SQUADRA={
  mister:{n:"L'allenatore",p:"#e2ab84",c:"#8d8d92",m:"#4f8f88",t:"custode"},amica:{n:"",p:"#c98d63",c:"#3a2417",m:ARANCIO,t:"",num:4},tu:{n:"Tu",p:"#f0c3a0",c:"#8d5a2b",m:ARANCIO,t:"",num:12},
  amico:{n:"",p:"#8a5a3c",c:"#17110e",m:ARANCIO,t:"giornale",num:7},chiara:{n:"Chiara",p:CHIARA.p,c:CHIARA.c,m:CHIARA.m,t:"chiara"},zia:{n:"Zia Erika",p:"#f3c9a6",c:"#ecc355",m:"#c9709a",t:"zia"},arbitro:{n:"L'arbitro",p:"#e0a87f",c:"#7a7a80",m:"#f4c93c",t:""},bagnino:{n:"Il bagnino",...BAGNINO},giacomo:{n:"Giacomo",p:"#e9b48c",c:"#3a2417",m:ARANCIO,t:"rasato",num:15},fabrizio:{n:"Fabrizio",p:FABRIZIO.p,c:FABRIZIO.c,m:FABRIZIO.m,t:"fabrizio"},mario:{n:"Mario",p:MARIO.p,c:MARIO.c,m:MARIO.m,t:"mario"},custode:{n:"Il custode",p:"#e2ab84",c:"#8d8d92",m:"#93a58a",t:"custode"}};
@@ -2142,17 +2147,17 @@ function vignetta(chi,festa,naz){ // disegno per le schermate della storia
   cx.fillStyle="#8fb8e055";cx.beginPath();cx.ellipse(163,terra-1,Math.min(158,n*passo*.5+12),7,0,0,7);cx.fill();
   let i=0;for(const k of chi){
    if(festa&&i===chi.length/2){const q=document.createElement("canvas");q.width=240;q.height=220;coppa(q);cx.drawImage(q,163-58,terra-104,116,106);i++}
-   const s={...SQUADRA[k],x:0,mare:(L.segreto||L.sabbia)&&(k==="tu"?"#2f7fd0":k==="bagnino"?BAGNINO.mare:"#1fa39a")},x=163+(i-(n-1)/2)*passo;i++;if(naz&&s.m===ARANCIO)s.m=AZZURRO;if(L.over&&k!=="giacomo")s.c=k==="mister"?"#f1efe8":k==="tu"?"#a7a39c":"#b9bcc2";
+   const s={...SQUADRA[k],x:0,mare:(L.segreto||L.sabbia)&&(k==="tu"?"#2f7fd0":k==="bagnino"?BAGNINO.mare:"#1fa39a")},x=163+(i-(n-1)/2)*passo;i++;if(naz&&s.m===ARANCIO){s.m=AZZURRO;s.italia=1}if(L.over&&k!=="giacomo")s.c=k==="mister"?"#f1efe8":k==="tu"?"#a7a39c":"#b9bcc2";
    cx.save();cx.translate(x,terra-604);cx.lineCap=cx.lineJoin="round";
    {
     if(k==="amica"){cx.fillStyle=s.c;cx.beginPath();cx.ellipse(10,543,4.5,10,-.35,0,7);chinaFill(cx,1.3)}
     persona(s,1,1.3);
     if(k==="giacomo"){cx.save();cx.translate(festa?14.6:13,festa?547:558.5);cx.rotate(festa?.55:-.35);cx.fillStyle="#f7cf3d";cx.beginPath();cx.rect(-4.4,-2.6,8.8,5.2);chinaFill(cx,1.2);cx.restore()} // la fascia da capitano
-    if(!s.mare&&(k==="amica"||k==="tu"||k==="giacomo"))for(const d of[-1,1]){cx.fillStyle="#2f3447";cx.beginPath();cx.roundRect(d*7-5,584,10,10,3);chinaFill(cx,1.3)}
+    if(!s.mare&&(s.italia||k==="amica"||k==="tu"))for(const d of[-1,1]){cx.fillStyle=s.italia?"#17181d":"#2f3447";cx.beginPath();cx.roundRect(d*7-5,584,10,10,3);chinaFill(cx,1.3)}
     if(k==="tu"){cx.fillStyle="#fffdf6";cx.beginPath();cx.roundRect(-10.4,528,20.8,4,1.5);chinaFill(cx,1.3)}
     if(k==="mister"){cx.fillStyle="#d9463c";cx.beginPath();cx.arc(0,532,10.8,Math.PI,0);chinaFill(cx,1.3);cx.beginPath();cx.roundRect(-3,530.5,17,3.4,1.5);chinaFill(cx,1.3)}
    }
-   if(s.num&&(festa||s.t!=="giornale")){cx.textAlign="center";cx.fillStyle="#fffdf6";cx.font="400 16px "+LOGO;cx.fillText(s.num,0,570)}
+   if(s.num&&(festa||s.t!=="giornale")){cx.textAlign="center";cx.fillStyle="#fffdf6";cx.font="400 16px "+LOGO;cx.fillText(s.num,s.italia?3.2:0,s.italia?568:570,s.italia?13:99)}
    cx.restore();
    if(k==="tu"&&!festa)pallina(x+17,terra-9,9);
    if(k==="custode"||k==="mario"){dischetto(x+31,terra-1,.62,TINTE[2],2);dischetto(x+31,terra-6,.62,TINTE[1],2);dischetto(x+31,terra-11,.62,TINTE[0],2)}

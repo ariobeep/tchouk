@@ -57,6 +57,8 @@
   Mondo gialla e blu ai Mondiali di Ferrara,
   blu a fiori gialli in tutti gli altri livelli.
 - Chi gioca ha il numero 12.
+- Con la nazionale (livelli con naz) la squadra ha la divisa della foto: blu, riga verticale con tricolore
+  e trattini bianchi, pantaloncini blu scuro, calzettoni blu.
 - Zia Erika: svizzera, sta a Forlì, bionda con i capelli
   mossi, crede che sia pallamano. Solo in "Per sport".
 - Ad Asti c'è lo striscione rovinato "Palahit", tra l'albero e le bottiglie.
