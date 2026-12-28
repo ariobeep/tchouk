@@ -9,7 +9,8 @@
   Rifiuta i nomi con parolacce; altre parole si aggiungono nella scheda "Parole vietate" del foglio.
   Nomi: almeno tre lettere o numeri, e ognuno è del primo telefono che lo usa ("tchouk-codice" nel gioco,
   colonna "Codice" nel foglio). Per liberare un nome si svuota quella casella.
-  La durata della partita (solo tempo giocato, tentativi ripetuti compresi) sta solo nel foglio, il gioco non la mostra.
+  Scheda "Quanto giocano": tempo totale e partite di ogni telefono ("tchouk-tempo"), mandati solo quando si salva
+  un punteggio. Il gioco non li mostra.
 - Il gioco è online su https://ariobeep.github.io/tchouk/ :
   quello che si carica su "main" lo vedono subito tutti.
 
