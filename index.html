@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.78"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.79"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2127,7 +2127,7 @@ function apriMare(){audio();runCompleta=false;ripresa=null;tot=0;tries=recordMar
 function fineMare(){
  mode="intro";balls=[];ready=null;voce=null;evento=null;$("hud").hidden=true;schermo();
  el("h2","","Tutti in acqua!");vignetta(["amico","tu","amica"]);preparaSfida("mare");if(pts)btnSfida();
- el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));el("p","",(difese>=DIFESE_MAX?"Cinque difese di fila: partita finita. ":"")+"Il tuo record è "+recordMare+".");btn("Spritz e un'altra partita?",apriMare,true).focus();if(pts)affianca(btn("Salva i punti",salvaMare),btn("Menu",menu));else btn("Menu",menu);
+ el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));el("p","",(difese>=DIFESE_MAX?"Cinque difese di fila: partita finita. ":"")+"Il tuo record è "+recordMare+".");btn("Spritz e un'altra partita?",apriMare,true).focus();btn("Siediti al bar e guarda la classifica",()=>pts?salvaMare():classifica(null,"mare"));btn("Menu",menu);
 }
 function apriPausa(){
  if(mode!=="play")return;
