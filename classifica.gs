@@ -1,7 +1,6 @@
 // Classifica di TCHOUK ("Per sport", "Sul serio" e Rimini). Incolla tutto in Estensioni > Apps Script del tuo foglio Google.
 const SCHEDE = { carriera: "Classifica", serio: "Sul serio", rimini: "Rimini" }; // le schede si creano da sole
 const QUANTI = 20;
-const TEMPO = "Quanto giocano"; // scheda che leggi solo tu: tempo totale e partite di ogni telefono
 const AGGIUNTE = "Parole vietate"; // scheda dove puoi aggiungere altre parole, una per riga
 // Nomi non ammessi, scritti senza accenti e senza lettere doppie
 const DENTRO = ["stronz", "merd", "coglion", "fancul", "putan", "froci", "richion", "culaton", "bastard", "pompin", "cazon", "cazat", "porcodio", "diocane", "dioporco", "porcamadon", "madonaput", "hitler", "musolini", "fuck", "bitch", "ashole"]; // anche in mezzo a una parola
@@ -44,7 +43,6 @@ function doPost(e) {
     } else if (!righe[r][4]) {
       f.getRange(r + 1, 5, 1, 1).setValues([[codice]]);
     }
-    segnaTempo(nome, codice, Number(d.secondi), Number(d.partite));
     SpreadsheetApp.flush();
     return rispondi({ ok: true, gara: gara, top: migliori(f) });
   } catch (err) {
@@ -66,23 +64,6 @@ function foglio(gara) {
     f.appendRow(gara === "rimini" ? ["Nome", "Punti", "", "Data", "Codice"] : ["Nome", "Punti", "Livello", "Data", "Codice"]);
   }
   return f;
-}
-
-// Una riga per telefono. Il gioco manda i totali da sempre, quindi qui si sostituiscono e non si sommano
-function segnaTempo(nome, codice, secondi, partite) {
-  if (!codice || !Number.isInteger(secondi) || !Number.isInteger(partite) || secondi < 1 || partite < 1 || secondi > 3e7 || partite > 1e6) return;
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let f = ss.getSheetByName(TEMPO);
-  if (!f) {
-    f = ss.insertSheet(TEMPO);
-    f.appendRow(["Nome", "Tempo totale", "Partite", "Ultimo salvataggio", "Codice"]);
-  }
-  const righe = f.getDataRange().getValues();
-  let n = righe.findIndex((r, i) => i > 0 && String(r[4]) === codice) + 1;
-  if (!n) n = righe.length + 1;
-  f.getRange(n, 1).setNumberFormat("@");
-  f.getRange(n, 2).setNumberFormat("[h]:mm:ss"); // ore:minuti:secondi
-  f.getRange(n, 1, 1, 5).setValues([[nome, secondi / 86400, partite, new Date(), codice]]);
 }
 
 // "Marco B", "marco b" e "MarcoB" sono lo stesso nome

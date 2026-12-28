@@ -9,8 +9,6 @@
   Rifiuta i nomi con parolacce; altre parole si aggiungono nella scheda "Parole vietate" del foglio.
   Nomi: almeno tre lettere o numeri, e ognuno è del primo telefono che lo usa ("tchouk-codice" nel gioco,
   colonna "Codice" nel foglio). Per liberare un nome si svuota quella casella.
-  Scheda "Quanto giocano": tempo totale e partite di ogni telefono ("tchouk-tempo"), mandati solo quando si salva
-  un punteggio. Il gioco non li mostra.
 - Il gioco è online su https://ariobeep.github.io/tchouk/ :
   quello che si carica su "main" lo vedono subito tutti.
 
@@ -38,6 +36,7 @@
   e lo stesso stile.
 - Luoghi: nel titolo la gara, sotto il posto e poi la città.
 - Tre classifiche separate: Per sport, Sul serio, Rimini.
+- Non si raccolgono tempo di gioco e numero di partite: nel foglio solo nome, punti, livello, data e codice.
 
 ## Testi
 - Corti e ironici, da sport minore.

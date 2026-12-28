@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.96"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.97"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1500,7 +1500,6 @@ function battito(s){ // il tempo pulsa, sempre più forte
 function tick(dt){
  if(mode==="pausa")return;
  if(L.segreto)smaltisci(dt);
- if(mode==="play"||mode==="vinto"||mode==="buzzer"){tempo.sec+=dt;if((tempo.da+=dt)>3)segnaTempo()}
  clock+=dt;for(const b of balls)passo(b,dt*1.15);balls=balls.filter(b=>!b.via);difendi(dt*1.15);
  if(mode==="play"&&!L.segreto){
   time-=dt;const s=Math.ceil(time);
@@ -2113,7 +2112,7 @@ $("mute").onclick=()=>{
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
 let nome=mem.get("sbam-nome",mem.get("ciuff-nome",""));
 let codice=mem.get("tchouk-codice","");if(!codice){codice="k"+[...crypto.getRandomValues(new Uint8Array(12))].map(n=>n.toString(16).padStart(2,"0")).join("");mem.set("tchouk-codice",codice)} // riconosce il telefono: il nome in classifica resta suo
-const tempo={sec:0,n:0,...mem.get("tchouk-tempo",{}),da:0},segnaTempo=()=>{tempo.da=0;mem.set("tchouk-tempo",{sec:Math.round(tempo.sec),n:tempo.n})}; // quanto si gioca in tutto su questo telefono, pause escluse: parte solo insieme a un punteggio
+try{localStorage.removeItem("tchouk-tempo")}catch(_){} // il tempo di gioco non si conta più
 const TOP={sport:mem.get("sbam-top",[]),serio:mem.get("tchouk-top-serio",[]),mare:mem.get("tchouk-mare-top",[])}; // punteggi di questo dispositivo
 recordMare=Number(mem.get("tchouk-mare",0))||0;
 for(const m of Object.values(MODI))m.aperti=PROVA?m.liv.length:Math.max(1,Math.min(m.liv.length,Number(mem.get(m.max,1))||1));
@@ -2131,7 +2130,7 @@ async function chiama(dati,g){
  }finally{clearTimeout(to)}
 }
 async function salva(d,g){
- if(online())return chiama({...d,codice,secondi:Math.round(tempo.sec),partite:tempo.n,gara:GARA(g)},g);
+ if(online())return chiama({...d,codice,gara:GARA(g)},g);
  const top=TOP[g],i=top.findIndex(r=>r.nome.toLowerCase()===d.nome.toLowerCase()),v={nome:d.nome,punti:d.punti,...(g==="mare"?{}:{livello:d.livello})};
  if(i<0)top.push(v);else if(d.punti>top[i].punti)top[i]=v;
  TOP[g]=top.sort((a,b)=>b.punti-a.punti).slice(0,20);mem.set(g==="mare"?"tchouk-mare-top":MODI[g].top,TOP[g]);return TOP[g];
@@ -2266,7 +2265,7 @@ function intro(i){
  difese=0;
  if(L.segreto){el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
  else{el("p","",titolo(i)+(runCompleta?"":" · Fuori classifica"));el("h2","",L.n);if(L.posto)el("p","posto",L.posto);vignetta(L.chi,false,L.naz);el("p","",L.d);el("p","compito",(L.passa?"Falla prendere "+L.t+" volte":L.coni.length?"Colpisci "+L.t+" cinesini":"Segna "+L.t+" tiri")+" in 60 secondi");if(L.passa)el("p","","Ogni tiro preso vale 5 punti. Il tempo che avanza non conta.");else if(L.coni.length)el("p","","Ogni tiro segnato vale 5 punti, ogni secondo che avanza ne vale 1.")}
- btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";tempo.n++;segnaTempo();lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
+ btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
 }
 function apriMare(){audio();runCompleta=false;ripresa=null;tot=0;tries=recordMare?5:0;intro(MARE)}
 function fineMare(){ // prima "Tutti in acqua!" con i punti e il nome, poi solo la scelta
