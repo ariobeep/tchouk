@@ -51,7 +51,8 @@
   Torneo sotto le Stelle, Mondiali.
 - Da Ginevra in poi si gioca con la nazionale, in azzurro.
 - Palle: rossa e blu a Ginevra, nera e verde in Serie A e B,
-  blu e gialla in tutti gli altri livelli.
+  Mondo gialla e blu ai Mondiali di Ferrara,
+  blu a fiori gialli in tutti gli altri livelli.
 - Chi gioca ha il numero 12.
 - Zia Erika: svizzera, sta a Forlì, bionda con i capelli
   mossi, crede che sia pallamano. Solo in "Per sport".

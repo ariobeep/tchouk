@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.4"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.5"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@ const LIVELLI=[
  {n:"Serie A",palla:"verde",posto:"Palasport \"Roberto Banfi\"\nPalamadonna, Rovello Porro",amb:"banfi",maglia:"stelle",pub:3,f:"Campioni d'Italia! In tribuna qualche persona c'è: metà tifa, metà aspetta che finisca questa agonia.",d:"Serie A! Lo dici in ufficio e ti chiedono quanto guadagni. In realtà paghi tu. Si tira una volta da sinistra e una da destra, e c'è anche uno che sembra saper arbitrare.",chi:["tu", "arbitro"],t:7,lato:1,dif:[[0,3.1,.4]],vel:1.4},
  {n:"EWC",posto:"Schlossgymnasium Benrath\nDüsseldorf",amb:"benrath",maglia:"draghi",pub:6,f:"Avete vinto in Europa! In ufficio ti chiedono: «Cosa hai visitato?». Niente. Palestre. Poi chiama la nazionale: sei il 12, anche perché ci sono due infortunati.",d:"Si va in Europa! Dieci ore di pulmino e un solo autogrill. Di là quelli che sanno difendere sono due, e si tira ancora dai lati.",chi:["amica", "tu", "amico"],t:6,lato:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.1},
  {n:"Torneo di Ginevra",naz:1,palla:"rossa",posto:"Centre sportif de la Queue-d'Arve\nGinevra",amb:"arve",maglia:"svizzera",pub:12,f:"Avete vinto a Ginevra! In ufficio ti chiedono se hai visto il lago. Dal pulmino, sì.",d:"Sei in nazionale! A Ginevra il tchoukball l'hanno inventato, e un panino costa come la trasferta. Zia Erika fa da guida: si è persa due volte. Quelli che sanno difendere sono tre.",chi:["tu", "zia", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:.9},
- {n:"Mondiali",naz:1,posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il judo nemmeno. Adesso sei campione del mondo, e in ufficio ti chiedono: «Di cosa? Adesso ti pagano?».",d:"Finale mondiale: Italia con Chinese Taipei. Pensare che volevi solo provare. Qui sanno difendere tutti, e a ogni tiro si scambiano di posto.",chi:["mister", "amica", "tu", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
+ {n:"Mondiali",naz:1,palla:"mondo",posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il judo nemmeno. Adesso sei campione del mondo, e in ufficio ti chiedono: «Di cosa? Adesso ti pagano?».",d:"Finale mondiale: Italia con Chinese Taipei. Pensare che volevi solo provare. Qui sanno difendere tutti, e a ogni tiro si scambiano di posto.",chi:["mister", "amica", "tu", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
 ];
 // "Sul serio": i livelli difficili, numerati da DURO in poi
 const DURO=20,num=i=>i%DURO+1,DURI={
@@ -1395,6 +1395,24 @@ function pallaVerde(r,dove,z){
   if(z(f.c)<0){poly(cx,f.p.map(q=>dove(q.map((k,i)=>f.c[i]+(k-f.c[i])*.55))));cx.fillStyle="#1c5a2255";cx.fill()}}
  cx.strokeStyle="#fdfcf7";cx.lineWidth=Math.max(.7,r*.034);for(const l of NERA.segni){if(l.some(q=>z(q)>-.05))continue;cx.beginPath();l.forEach((q,i)=>i?cx.lineTo(...dove(q)):cx.moveTo(...dove(q)));cx.stroke()}
 }
+// la palla dei Mondiali di Ferrara: blu, con un nastro di spicchi gialli, la marca e cinque fusi neri
+const MONDO=(()=>{
+ const gira=([x,y,z])=>[x,y*.9-z*.435,y*.435+z*.9],n=v=>{const l=Math.hypot(...v);return v.map(q=>q/l)},C=FIORI.map(f=>f.c),pt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],terzo=(a,b)=>n(a.map((q,i)=>q*2+b[i]));
+ const facce=[];C.forEach((c,i)=>{if(Math.abs(c[0])<.01){const v=C.filter(b=>b!==c&&pt(b,c)>.4),o=[v[0]];while(o.length<5)o.push(v.find(b=>!o.includes(b)&&pt(b,o[o.length-1])>.4));facce.push({c,p:o.map(b=>terzo(c,b))})}
+  C.forEach((d,j)=>j>i&&pt(c,d)>.4&&C.forEach((e,k)=>{if(k<=j||pt(c,e)<.4||pt(d,e)<.4)return;const m=n([0,1,2].map(q=>c[q]+d[q]+e[q]));if(Math.abs(m[0])<.01||Math.abs(m[1])<.01)facce.push({c:m,p:[terzo(c,d),terzo(d,c),terzo(d,e),terzo(e,d),terzo(e,c),terzo(c,e)]})}))});
+ const su=(a,b)=>gira([a,b,-Math.sqrt(1-a*a-b*b)]),o=(x,k)=>Array.from({length:17},(_,i)=>{const a=i/8*Math.PI,q=v=>Math.sign(v)*Math.abs(v)**.6;return[x+q(Math.cos(a))*k,q(Math.sin(a))*.115]});
+ return{facce:facce.map(f=>({c:gira(f.c),p:f.p.map(gira)})),cuc:ROSSA.cuc.map(l=>l.map(gira)),
+  segni:[[[-.61,-.12],[-.61,.12],[-.52,-.06],[-.43,.12],[-.43,-.12]],o(-.27,.065),[[-.1,-.12],[-.1,.12],[.07,-.12],[.07,.12]],[[.2,-.115],[.2,.115],[.29,.1],[.33,.04],[.33,-.04],[.29,-.1],[.2,-.115]],o(.51,.065)].map(l=>l.map(([a,b])=>su(a,b))),
+  fusi:[-2,-1,0,1,2].map(i=>[[0,.12],[.022,.05],[.022,-.05],[0,-.12],[-.022,-.05],[-.022,.05]].map(([a,b])=>su(i*.068+a,.53+b)))};
+})();
+function pallaMondo(r,dove,z){
+ const lw=cx.lineWidth;cx.fillStyle="#2a4aa8";cx.fillRect(-r-2,-r-2,2*r+4,2*r+4);
+ cx.strokeStyle="#16265e";cx.lineWidth=lw*.9;for(const [a,b] of MONDO.cuc)if(z(a)<.1&&z(b)<.1)seg(cx,dove(a),dove(b));
+ cx.strokeStyle="#6b6212";for(const f of MONDO.facce){if(z(f.c)>.35)continue;poly(cx,f.p.map(dove));cx.fillStyle="#f3e52c";cx.fill();cx.stroke()}
+ cx.fillStyle="#17181c";for(const f of MONDO.fusi)if(f.every(q=>z(q)<-.05)){poly(cx,f.map(dove));cx.fill()}
+ cx.strokeStyle="#17181c";cx.lineWidth=Math.max(1,r*.072);for(const l of MONDO.segni){if(l.some(q=>z(q)>-.05))continue;cx.beginPath();l.forEach((q,i)=>i?cx.lineTo(...dove(q)):cx.moveTo(...dove(q)));cx.stroke()}
+}
+const PALLE={rossa:pallaRossa,verde:pallaVerde,mondo:pallaMondo}; // le altre partite usano quella blu a fiori gialli
 function palla(b){
  const [x,y,k]=P(b.x,b.y,b.z),r=BR*k,[u,v,w]=b.o;
  cx.save();cx.translate(x,y);
@@ -1402,7 +1420,7 @@ function palla(b){
  cx.fillStyle=INK;cx.beginPath();cx.arc(0,0,r+1.2,0,7);cx.fill();cx.fillStyle="#3a479c";cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();cx.clip();
  cx.strokeStyle=INK;cx.lineWidth=Math.max(.6,r*.028);cx.lineJoin=cx.lineCap="round";
  const dove=([a,d,e])=>{let X=u[0]*a+v[0]*d+w[0]*e,Y=u[1]*a+v[1]*d+w[1]*e;if(u[2]*a+v[2]*d+w[2]*e>0){const l=Math.hypot(X,Y)||1;X/=l*.96;Y/=l*.96}return[X*r,-Y*r]};
- if(L.palla)(L.palla==="rossa"?pallaRossa:pallaVerde)(r,dove,([a,d,e])=>u[2]*a+v[2]*d+w[2]*e);else for(const f of FIORI){
+ if(L.palla)PALLE[L.palla](r,dove,([a,d,e])=>u[2]*a+v[2]*d+w[2]*e);else for(const f of FIORI){
   const z=u[2]*f.c[0]+v[2]*f.c[1]+w[2]*f.c[2];if(z>.48)continue; // dietro
   poly(cx,f.p.map(dove));cx.fillStyle="#fbc02f";cx.fill();cx.stroke();
   if(z<-.25){cx.save();cx.globalAlpha*=.55;cx.lineWidth*=.8;for(const [a,b] of f.cuc)seg(cx,dove(a),dove(b));cx.restore()}
