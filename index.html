@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.109"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.110"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1780,7 +1780,7 @@ const SPAZIO="#14151b",BANDA=[["#fdfcf7","M-17-81L-9.5-81Q-12.5-73-10-66Q-7.5-59
 function magliaStelle(l){
  cx.fillStyle=SPAZIO;cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
  cx.save();cx.beginPath();cx.roundRect(-19.2,-79.2,38.4,44.4,13.4);cx.clip();
- for(const [c,f] of BANDA){cx.fillStyle=c;cx.fill(f)}
+ cx.save();cx.translate(-10,0);cx.scale(.55,1);cx.translate(10,0);for(const [c,f] of BANDA){cx.fillStyle=c;cx.fill(f)}cx.restore(); // striscia sottile
  cx.fillStyle="#fff";STELLINE.forEach(([x,y],i)=>{cx.beginPath();cx.arc(x,y,i%3?.55:.85,0,7);cx.fill()});
  for(const [x,y,r] of[[11,-48,6.5],[3,-49.5,3.6],[14,-40,4.4]]){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"#9fd2ffc0");g.addColorStop(1,"#9fd2ff00");cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();
   cx.fillStyle="#fff";cx.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4+.2,q=k%2?r*.13:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath();cx.fill()}
