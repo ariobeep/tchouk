@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.29"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.30"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1107,7 +1107,7 @@ const MOTIVI={fuoriB:"Fuori dalle righe blu: tira più dritto",zona:"Palla dentr
 const sacco={},spiegati={};let voce=null,muta=0;
 // in "Sul serio" c'è Chiara, che ha portato il tchoukball in Italia: lo fa notare solo dove il livello ha chiara:1, altrove tifa e basta
 const DI_CHIARA={
- si:["E pensare che in Italia l'ho portato io!","All'inizio eravamo in due. Contando me."],zona:["Le regole le ho portate io. Invano."],manca:["Potevo portare il badminton. Potevo."],
+ si:["E pensare che in Italia l'ho portato io!","All'inizio eravamo in due. Contando me."],zona:["Le regole le ho portate io. Invano."],manca:["Potevo portare il korfball. Potevo."],
  persa:["Chiara ha portato il tchoukball in Italia. Stasera valuta se riportarlo indietro."]},
  NON_LO_DIREBBE=/regole le sa|porta dov|Come si scrive|dice gol|basket|regolamento/;
 for(const k of["si","palo","persa","zona","manca"]){VOCI[k+"S"]=VOCI[k].filter(v=>!/Svizzera|Zia Erika|pallamano|nipote/.test(v));VOCI[k+"C"]=[...VOCI[k+"S"],...DI_CHIARA[k]||[]]}

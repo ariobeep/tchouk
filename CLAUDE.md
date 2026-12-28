@@ -38,7 +38,7 @@
 - Per chi gioca, parole che vadano bene per tutti
   (non "bravo" o "campionessa").
 - Nelle battute gli altri sport sono calcio, basket e ping pong:
-  nessun altro.
+  nessun altro, tranne il korfball in una battuta di Chiara.
 - "Bordo del pannello", mai "telaio".
 - "Cinesini" sono i dischetti da allenamento.
 
