@@ -74,7 +74,7 @@
 - Fabrizio: capelli e barba neri (barba normale, non lunga), occhiali, vestito da Babbo Natale,
   molto spiritoso. Solo ad Asti (Winy Christmas), dove le battute
   dalla tribuna sono tutte sue.
-- Serie A di "Per sport": in tribuna due persone senza nome suonano il tamburo, a tratti, dopo ogni punto
+- Serie A di "Per sport": chi difende con il 99 ha i capelli biondi e corti, senza fascetta. In tribuna due persone senza nome suonano il tamburo, a tratti, dopo ogni punto
   e negli ultimi dieci secondi.
   Al terzo punto chi ha la sciarpa dice «Questo è proprio forte, facciamolo allenare da noi prima
   che finisca la stagione».
