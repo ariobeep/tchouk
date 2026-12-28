@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.80"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.81"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2124,15 +2124,14 @@ function intro(i){
  btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
 }
 function apriMare(){audio();runCompleta=false;ripresa=null;tot=0;tries=recordMare?5:0;intro(MARE)}
-function fineMare(){ // prima i punti e il nome, poi la scelta
- mode="intro";balls=[];ready=null;voce=null;evento=null;$("hud").hidden=true;preparaSfida("mare");
- if(pts)salvaMare();else sceltaMare();
+function fineMare(){ // prima "Tutti in acqua!" con i punti e il nome, poi solo la scelta
+ mode="intro";balls=[];ready=null;voce=null;evento=null;$("hud").hidden=true;schermo();preparaSfida("mare");
+ el("h2","","Tutti in acqua!");vignetta(["amico","tu","amica"]);if(pts)btnSfida();
+ el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));el("p","",comeFinita());
+ if(pts){modulo(true,sceltaMare);btn("Non salvare",()=>sceltaMare())}else bottoniMare();
 }
-function sceltaMare(top){
- schermo();el("h2","","Tutti in acqua!");vignetta(["amico","tu","amica"]);if(pts)btnSfida();
- el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));if(top)el("p","","Salvato in classifica: "+nome+".");else if(!pts)el("p","",comeFinita());
- btn("Spritz e un'altra partita?",apriMare,true).focus();btn("Siediti al bar e guarda la classifica",()=>classifica(top||null,"mare"));btn("Menu",menu);
-}
+function sceltaMare(top){schermo();el("h2","","E adesso?");if(top)el("p","","Salvato in classifica: "+nome+", "+punti(pts)+".");bottoniMare(top)}
+function bottoniMare(top){btn("Spritz e un'altra partita?",apriMare,true).focus();btn("Siediti al bar e guarda la classifica",()=>classifica(top||null,"mare"));btn("Menu",menu)}
 const comeFinita=()=>(difese>=DIFESE_MAX?"Cinque difese di fila: partita finita. ":"")+"Il tuo record è "+recordMare+".";
 function apriPausa(){
  if(mode!=="play")return;
@@ -2238,9 +2237,6 @@ async function mandaSfida(b){
  const c=document.createElement("textarea");c.className="copia";c.readOnly=true;c.value=t;c.setAttribute("aria-label","Messaggio da copiare");b.closest("#card").append(c);c.focus();c.select();
 }
 const btnSfida=()=>{if(!CONDIVIDI)return;const b=btn("Fallo sapere a tutti",()=>mandaSfida(b));b.classList.add("dillo");return b};
-function salvaMare(){
- schermo();el("h2","","Il re di Viserba");el("div","big",pts);el("p","",(pts===1?"punto":"punti")+", con un livido e nessun ricordo.");el("p","",comeFinita());modulo(true,sceltaMare);btn("Non salvare",()=>sceltaMare());
-}
 async function classifica(top,g=li===MARE?"mare":modo().k){
  const mare=g==="mare",m=MODI[g];mode="menu";sw=null;$("hud").hidden=true;schermo();el("h2","",mare?"Il re di Viserba":"Classifica");
  const lin=(t,k)=>{const b=btn(t,()=>classifica(null,k));b.classList.add("lin");b.setAttribute("aria-pressed",g===k);return b};affianca(lin("Per sport","sport"),lin("Sul serio","serio"),lin("Rimini","mare"));
