@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.32"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.33"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1110,7 +1110,7 @@ const DI_CHIARA={
  si:["E pensare che in Italia l'ho portato io!","All'inizio eravamo in due. Contando me."],zona:["Le regole le ho portate io. Invano."],manca:["Potevo portare il korfball. Potevo."],
  persa:["Chiara ha portato il tchoukball in Italia. Stasera valuta se riportarlo indietro."]},
  NON_LO_DIREBBE=/regole le sa|porta dov|Come si scrive|dice gol|basket|regolamento/;
-for(const k of["si","palo","persa","zona","manca"]){VOCI[k+"S"]=VOCI[k].filter(v=>!/Svizzera|Zia Erika|pallamano|nipote/.test(v)).map(v=>v.replace("non giocava a calcio","non era in spiaggia"));VOCI[k+"C"]=[...VOCI[k+"S"],...DI_CHIARA[k]||[]]}
+for(const k of["si","palo","persa","zona","manca"]){VOCI[k+"S"]=VOCI[k].filter(v=>!/Svizzera|Zia Erika|pallamano|nipote/.test(v)).map(v=>v.replace("non giocava a calcio","non era in spiaggia").replace("Il calcio, il basket… resta sempre il ping pong.","Volevi solo prendere il sole. Eri ancora in tempo."));VOCI[k+"C"]=[...VOCI[k+"S"],...DI_CHIARA[k]||[]]}
 function caso(k){ if(L.mario&&VOCI[k+"M"])k+="M";else if(L.passa&&VOCI[k+"B"])k+="B";else if(li>=DURO&&VOCI[k+"S"])k+=L.chiara?"C":"S";
  // pesca senza ripetere finché non sono uscite tutte
  if(!sacco[k]||!sacco[k].length){sacco[k]=[...VOCI[k]];for(let i=sacco[k].length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sacco[k][i],sacco[k][j]]=[sacco[k][j],sacco[k][i]]}}
