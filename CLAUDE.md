@@ -77,3 +77,7 @@
 - Creare la classifica online e mettere l'indirizzo /exec
   in URL_CLASSIFICA.
 - La condivisione è spenta: si riaccende con CONDIVIDI = true.
+
+## Icona e anteprima
+icona-*.png e manifest.webmanifest servono a "Aggiungi a schermata Home"; anteprima.jpg è l'immagine che appare
+mandando il link. Il gioco resta tutto in index.html e funziona anche senza questi file.
