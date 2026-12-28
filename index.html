@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.86"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.87"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -468,6 +468,28 @@ function sfondoBrembate(g,base,R,q){
 }
 // Asti, Liceo "Vercelli": parete bianca e verde brillante, canestro, porta da calcetto e pavimento verde scuro. Per il torneo di Natale: finestre con la neve, albero addobbato, mensola con le bottiglie e una botte. Le lucine si accendono in lucine()
 const FILO=x=>146+Math.sin((((x+900)%70)/70)*Math.PI)*15;
+// lo striscione "Palahit" di Asti: vecchio, strappato, con le toppe e un angolo che si è staccato
+function striscionePalahit(g,x,y){
+ g.save();g.translate(x,y);g.rotate(.022);g.lineCap=g.lineJoin="round";
+ const telo=()=>{g.beginPath();[[0,0],[34,2],[70,3.5],[104,3],[127,4],[139,13],[146,27],[141,30],[144,36],[137,40],[138,46],[131,42],[127,47],[121,43],[108,45],[103,36],[99,46],[80,47],[62,46],[58,41],[54,47],[36,46],[20,47],[15,42],[10,47],[2,45],[4,37],[-1,33],[3,28],[1,14]].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath()};
+ // corde: a destra una si è spezzata e penzola
+ g.strokeStyle=INK;g.lineWidth=1.2;seg(g,[2,2],[-7,-7]);seg(g,[126,5],[131,-9]);g.beginPath();g.moveTo(143,28);g.quadraticCurveTo(151,34,147,43);g.stroke();
+ g.save();g.translate(3,3);telo();g.fillStyle="#20242f30";g.fill();g.restore();telo();g.fillStyle="#e9dfc4";g.fill();
+ g.save();telo();g.clip();
+ for(const [a,b,q,c] of[[22,40,17,"#b99a5a55"],[88,6,15,"#b99a5a45"],[128,34,14,"#8f7b4a4d"],[60,28,11,"#7d2f3c38"]]){g.fillStyle=c;g.beginPath();g.ellipse(a,b,q,q*.6,.3,0,7);g.fill()}
+ g.strokeStyle="#7d2f3c70";g.lineWidth=1.6;g.beginPath();g.ellipse(112,33,7,6,0,.4,6);g.stroke(); // il segno di un bicchiere
+ g.font="800 34px "+TESTO;g.textAlign="center";g.textBaseline="alphabetic";const m=g.measureText("Palahit").width;g.save();g.translate(68,36);g.scale(112/m,1);g.fillStyle="#a8323a";g.fillText("Palahit",0,0);g.restore();
+ g.strokeStyle="#e9dfc4";g.lineWidth=1.1;for(const [a,b,c,d] of[[14,20,30,15],[41,34,52,28],[70,17,79,27],[93,30,106,24],[56,13,62,19],[112,14,119,22]])seg(g,[a,b],[c,d]); // colore scrostato
+ g.strokeStyle="#20242f38";g.lineWidth=1;for(const [a,b,c,d] of[[30,2,26,45],[84,3,88,46],[118,4,127,44]])seg(g,[a,b],[c,d]);
+ g.restore();telo();g.strokeStyle=INK;g.lineWidth=1.7;g.stroke();
+ // l'angolo staccato, ripiegato in avanti
+ g.fillStyle="#cfc19c";poly(g,[[127,4],[139,13],[129,19]]);g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke();
+ // un buco, uno strappo e due toppe di nastro
+ g.fillStyle="#fbf9f2";g.beginPath();[[8,9],[13,7],[15,11],[12,15],[7,14]].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();g.lineWidth=1.1;g.stroke();
+ g.beginPath();g.moveTo(103,36);g.lineTo(101,31);g.lineTo(104,27);g.stroke();
+ for(const [a,b,z] of[[82,8,-.35],[82,8,.95],[34,42,.2]]){g.save();g.translate(a,b);g.rotate(z);g.fillStyle="#aab0b8e0";g.fillRect(-9,-2.6,18,5.2);g.strokeStyle="#20242f90";g.lineWidth=.8;g.strokeRect(-9,-2.6,18,5.2);g.restore()}
+ g.restore();
+}
 function sfondoAsti(g,base,R,q){
  const quad=(x,y,w,h,c,a=.92,l=1.3)=>{g.save();g.globalAlpha=a;g.fillStyle=c;g.fillRect(x,y,w,h);g.restore();lava(g,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,R,{a:a*.8,sb:.7});for(const [u,v] of[[[x,y],[x+w,y]],[[x+w,y],[x+w,y+h]],[[x+w,y+h],[x,y+h]],[[x,y+h],[x,y]]])tratto(g,u,v,R,l,INK,1)};
  g.fillStyle="#f8f4ea";g.fillRect(-3000,-2000,6500,4500);
@@ -492,6 +514,7 @@ function sfondoAsti(g,base,R,q){
  // mensola con le bottiglie
  for(const X of[282,480]){quad(X,206,122,7,"#8a5426",.98,1.5);for(const d of[14,106])tratto(g,[X+d,213],[X+d-4,226],R,2.4,"#5a3416",0,.9);
   for(let i=0;i<8;i++){const x=X+9+i*14.6,c=["#2f5d3c","#4a1f2c","#2f5d3c","#7a8f3a"][i%4];g.beginPath();g.moveTo(x-4.5,206);g.lineTo(x-4.5,188);g.quadraticCurveTo(x-4,182,x-1.8,179);g.lineTo(x-1.8,171);g.lineTo(x+1.8,171);g.lineTo(x+1.8,179);g.quadraticCurveTo(x+4,182,x+4.5,188);g.lineTo(x+4.5,206);g.closePath();g.fillStyle=c;g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke();g.fillStyle="#f6eed8";g.fillRect(x-4,190,8,9);g.fillStyle=i%2?"#d9a92c":"#b3282d";g.fillRect(x-1.8,171,3.6,4.5)}}
+ striscionePalahit(g,131,174);
  // una botte
  for(const X of[-6,452]){const y=base-46;g.beginPath();g.moveTo(X-17,y);g.quadraticCurveTo(X-25,y+22,X-17,y+45);g.lineTo(X+17,y+45);g.quadraticCurveTo(X+25,y+22,X+17,y);g.closePath();g.fillStyle="#a9693a";g.fill();g.strokeStyle=INK;g.lineWidth=1.6;g.stroke();for(const d of[-8,0,8])tratto(g,[X+d,y+2],[X+d*1.2,y+44],R,1,"#5a3416",0,.6);for(const d of[8,36]){g.strokeStyle="#4a4f5e";g.lineWidth=3;seg(g,[X-20,y+d],[X+20,y+d])}}
  // pavimento verde scuro con le righe bianche, anche tratteggiate, e arancio

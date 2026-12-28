@@ -59,6 +59,7 @@
 - Chi gioca ha il numero 12.
 - Zia Erika: svizzera, sta a Forlì, bionda con i capelli
   mossi, crede che sia pallamano. Solo in "Per sport".
+- Ad Asti c'è lo striscione rovinato "Palahit", tra l'albero e le bottiglie.
 - Fabrizio: capelli e barba neri (barba normale, non lunga), occhiali, vestito da Babbo Natale,
   molto spiritoso. Solo ad Asti (Winy Christmas), dove le battute
   dalla tribuna sono tutte sue.
