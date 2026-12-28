@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.60"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.61"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1968,7 +1968,7 @@ function vignetta(chi,festa,naz){ // disegno per le schermate della storia
 }
 function storia(){
  mode="menu";sw=null;$("hud").hidden=true;schermo();
- el("h2","","Terzo tentativo");vignetta(["mister","tu"]);
+ el("h2","","Tchouk che?");vignetta(["mister","tu"]);
  el("p","","Il calcio non fa per te. Il basket nemmeno: l'ha detto anche il canestro. Così hai deciso di provare con il tchoukball.");
  el("p","","L'allenatore ti chiede se hai esperienza. Dici di no. «Perfetto, neanche noi».");
  btn("Tocca a me",()=>regolePoi(()=>daCapo(MODI.sport)),true).focus();btn("Menu",menu);
