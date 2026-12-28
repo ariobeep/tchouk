@@ -25,6 +25,7 @@
 - Niente medaglie, scelta del personaggio, cani,
   tempi supplementari o pannello che gira.
 - Niente scritte sulle maglie, tranne quelle già presenti.
+- Chi difende ha il numero, ma non in spiaggia e nei tornei (restano il 10 di Saronno e il 892).
 - Rimini: fuori carriera, senza pubblico.
 - PROVA = true apre tutti i livelli: solo per le prove,
   online resta false.
