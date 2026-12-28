@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.50"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.51"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1993,7 +1993,7 @@ function strada(t,sotto,f,tipo){
 const FRASI={sport:"6 livelli per perdere\nla dignità nel tchoukball di oggi.",serio:"10 livelli con squadre\nche esistono solo nei racconti."};
 function menu(){
  mode="menu";sw=null;penT=0;$("hPen").style.opacity=0;$("hud").hidden=true;L=livello(0);combo=0;sfida="";ripresa=null;schiera();balls=[];ready=null;schermo();
- el("h1","","TCHOUK");el("p","sotto","Ma si beve in questo sport?");el("p","","Fai uno swipe verso il pannello: la palla rimbalza e deve cadere dove non c'è nessuno. In pratica, come i tuoi passaggi.");
+ el("h1","","TCHOUK");el("p","sotto","Ma si beve in questo sport?");el("p","","A volte. Intanto tira la palla al pannello: se rimbalza e nessuno la prende, è punto. In pratica, come i tuoi passaggi.");
  strada("Per sport",FRASI.sport,()=>scegli(MODI.sport));
  strada("Sul serio",FRASI.serio,()=>scegli(MODI.serio),"serio");
  strada("Vai a Rimini","Quello che succede a Viserba\nresta a Viserba.",apriMare,"mare");affianca(btn("Come si gioca",()=>istruzioni()),btn("Classifica",()=>classifica()));
