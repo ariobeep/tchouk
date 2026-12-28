@@ -60,6 +60,9 @@
 - Zia Erika: svizzera, sta a Forlì, bionda con i capelli
   mossi, crede che sia pallamano. Solo in "Per sport".
 - Ad Asti c'è lo striscione rovinato "Palahit", tra l'albero e le bottiglie.
+- Livello segreto "Mondiali Over 40" (numero interno 40): si apre vincendo i Mondiali di "Sul serio",
+  stesso palazzetto dieci anni dopo, capelli grigi, fuori classifica. Ogni tanto a chi difende si
+  blocca la schiena: per 3 secondi non corre e non prende.
 - Fabrizio: capelli e barba neri (barba normale, non lunga), occhiali, vestito da Babbo Natale,
   molto spiritoso. Solo ad Asti (Winy Christmas), dove le battute
   dalla tribuna sono tutte sue.
