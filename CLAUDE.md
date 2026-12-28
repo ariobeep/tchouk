@@ -75,7 +75,10 @@
   molto spiritoso. Solo ad Asti (Winy Christmas), dove le battute
   dalla tribuna sono tutte sue.
 - Chris: persona asiatica, pelle olivastra, occhiali, capelli neri, un po' polemica: ha da ridire su arbitro,
-  pannello, righe e biglietto. Nel disegno e in tribuna ai Mondiali, sia "Per sport" sia "Sul serio"; metà delle battute sono sue.
+  pannello, righe e biglietto. Nel disegno e in tribuna ai Mondiali, solo in "Sul serio"; metà delle battute sono sue.
+- Delain: fisico come Chris, un po' più giovane e robusto, senza occhiali. Ai Mondiali di "Per sport", nel disegno
+  e in tribuna. Parla solo in maiuscolo e dice solo tre frasi: TIMEOUT / IN DIFESA BISOGNA USARE I PIEDI /
+  STAI GIÀ SUPERTAGLIANDO TROPPO!
 - Chiara: bionda con i capelli lisci, ha portato il tchoukball
   in Italia. Solo in "Sul serio", con battute leggere e poche.
 

@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.103"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.104"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -152,7 +152,7 @@ const LIVELLI=[
  {n:"Serie A",palla:"verde",posto:"Palasport \"Roberto Banfi\"\nPalamadonna, Rovello Porro",amb:"banfi",maglia:"stelle",pub:3,f:"Campioni d'Italia! In tribuna c'è qualcuno: metà tifa, metà aspetta che finisca l'agonia.",d:"Serie A! Lo dici in ufficio e ti chiedono quanto guadagni. In realtà paghi tu. C'è perfino un arbitro, e sembra sapere le regole.",chi:["tu", "arbitro"],t:7,lato:1,dif:[[0,3.1,.4]],vel:1.4},
  {n:"EWC",posto:"Schlossgymnasium Benrath\nDüsseldorf",amb:"benrath",maglia:"draghi",pub:6,f:"Avete vinto in Europa! In ufficio ti chiedono: «Cosa hai visitato?». Palestre. Poi chiama la nazionale: ti vogliono! Ci sono due infortunati.",d:"Si va in Europa! Dieci ore di pulmino e un solo autogrill. In campo sanno difendere in due.",chi:["amica", "tu", "amico"],t:6,lato:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.1},
  {n:"Torneo di Ginevra",naz:1,palla:"rossa",posto:"Centre sportif de la Queue-d'Arve\nGinevra",amb:"arve",maglia:"svizzera",pub:12,f:"Avete vinto a Ginevra! Zia Erika vi porta a vedere il lago. Dopo un'ora siete ancora nel parcheggio.",d:"Sei in nazionale! A Ginevra hanno inventato il tchoukball, e un panino costa come la trasferta. Zia Erika fa da guida: si è persa due volte. In campo sanno difendere in tre.",chi:["tu", "zia", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:.9},
- {n:"Mondiali",naz:1,chris:1,palla:"mondo",posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il basket nemmeno. Adesso avete vinto i Mondiali, e in ufficio ti chiedono: «Di cosa?».",d:"Finale mondiale: Italia con Chinese Taipei. E pensare che volevi solo provare. In campo sanno difendere tutti, e a ogni tiro si scambiano di posto. In tribuna c'è Chris, che ha da ridire su tutto.",chi:["mister","amica","tu","chris"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
+ {n:"Mondiali",naz:1,delain:1,palla:"mondo",posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il basket nemmeno. Adesso avete vinto i Mondiali, e in ufficio ti chiedono: «Di cosa?».",d:"Finale mondiale: Italia con Chinese Taipei. E pensare che volevi solo provare. In campo sanno difendere tutti, e a ogni tiro si scambiano di posto. In tribuna c'è Delain, che parla solo in maiuscolo.",chi:["mister","amica","tu","delain"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
 ];
 // "Sul serio": i livelli difficili, numerati da DURO in poi
 const DURO=20,num=i=>i%DURO+1,DURI={
@@ -987,9 +987,10 @@ const GENTE=[
 ];
 // Mario, educatore e professore: all'oratorio prende il posto del custode
 const BAGNANTI={1:{x:140,p:"#c98d63",c:"#241a16",m:"#6fb0a5",t:"",mare:"#d9692c"},4:{x:284,p:"#8a5a3c",c:"#17110e",m:"#dd7a62",t:"giornale",mare:"#2f7fd0"},5:{x:332,p:"#e9b48c",c:"#6b3a1f",m:"#8a78c0",t:"",mare:"#e0a92e"}}; // i tre che guardano a Rimini: costume e piedi nudi
-const CHRIS={x:332,p:"#bd9461",c:"#17161b",m:"#7d5aa6",t:"chris"}; // ai Mondiali, tutti e due: ha da ridire su tutto
+const CHRIS={x:332,p:"#bd9461",c:"#17161b",m:"#7d5aa6",t:"chris"}, // ai Mondiali di "Sul serio": ha da ridire su tutto
+ DELAIN={x:332,p:"#bd9461",c:"#17161b",m:"#c8453a",t:"delain",largo:1.2}; // ai Mondiali di "Per sport": parla solo in maiuscolo
 const MARIO={x:234,p:"#e9b48c",c:"#3a2417",m:"#5b8fc9",t:"mario"},FABRIZIO={x:234,p:"#ecbd98",c:"#1b1a1f",m:"#d0342c",t:"fabrizio"},CHIARA={x:92,p:"#f0c6a4",c:"#f0cd68",m:"#2f7fd0",t:"chiara"}, // in "Sul serio" prende il posto di zia Erika: il tchoukball in Italia arriva da qui
- BAGNINO={x:234,p:"#c98d63",c:"#3a2417",m:"#d8402c",t:"bagnino",mare:"#d8402c"},gente=i=>L.segreto?BAGNANTI[i]:L.passa&&i===3?BAGNINO:L.mario&&i===3?MARIO:L.fabrizio&&i===3?FABRIZIO:L.chris&&i===5?CHRIS:i===0&&li>=DURO?CHIARA:L.over?DOPO[i]:GENTE[i],
+ BAGNINO={x:234,p:"#c98d63",c:"#3a2417",m:"#d8402c",t:"bagnino",mare:"#d8402c"},gente=i=>L.segreto?BAGNANTI[i]:L.passa&&i===3?BAGNINO:L.mario&&i===3?MARIO:L.fabrizio&&i===3?FABRIZIO:L.chris&&i===5?CHRIS:L.delain&&i===5?DELAIN:i===0&&li>=DURO?CHIARA:L.over?DOPO[i]:GENTE[i],
  DOPO=GENTE.map(p=>p.t==="bimbo"?{...p,t:""}:{...p,c:"#b9bcc2"}); // dieci anni dopo: capelli grigi, e il bambino è cresciuto
 function persona(s,i,l=1.3,seduto=false){
   const t=calm?0:clock;
@@ -997,6 +998,7 @@ function persona(s,i,l=1.3,seduto=false){
   const su=tifo>0?tifo:0,giu=tifo<0?-tifo:0,parla=voce&&voce.i===i,k=s.t==="bimbo"?.8:1;
   cx.save();cx.translate(s.x,580);cx.scale(k,k);cx.lineCap="round";cx.lineJoin="round";
   const testa=-44+giu*4+Math.sin(t*1.6+i)*.8;
+  if(s.largo){cx.save();cx.scale(s.largo,1)} // corporatura robusta: si allarga il corpo, non la testa
   // gambe e scarpe
   if(s.mare){ // in spiaggia: costume e piedi nudi
    for(const d of[-1,1]){cx.strokeStyle=s.p;cx.lineWidth=5.6;cx.beginPath();cx.moveTo(d*6,2);cx.lineTo(d*7,21/k);chinaStroke(cx,l);cx.fillStyle=s.p;cx.beginPath();cx.ellipse(d*8.4,24/k,5.6,2.8,0,0,7);chinaFill(cx,l)}
@@ -1021,6 +1023,7 @@ function persona(s,i,l=1.3,seduto=false){
   cx.strokeStyle=s.t==="bagnino"||s.italia?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(su){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="giornale"){mx=d*13;my=-20}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
    if(seduto&&d>0&&su<=0&&guarda()){ex=18;ey=-19;mx=5;my=-27}
    cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(s.italia){cx.save();cx.strokeStyle=s.m;cx.lineWidth=7.6;cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(d*11+(ex-d*11)*.8,-27+(ey+27)*.8);chinaStroke(cx,l);cx.restore()}if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
+  if(s.largo){cx.restore();for(const m of mano)m[0]*=s.largo}
   // testa
   if(s.t==="zia"){ // chioma bionda e mossa, dietro al viso e giù fino alle spalle
    cx.fillStyle=s.c;cx.beginPath();cx.moveTo(0,testa-14);
@@ -1029,7 +1032,7 @@ function persona(s,i,l=1.3,seduto=false){
    cx.closePath();chinaFill(cx,l)}
   if(s.t==="chiara"){ // capelli biondi e lisci, fino alle spalle
    cx.fillStyle=s.c;cx.beginPath();cx.moveTo(0,testa-13.5);for(const d of[1,-1]){if(d>0){cx.bezierCurveTo(14,testa-13,13,testa,14,testa+15);cx.quadraticCurveTo(9,testa+18,5,testa+13)}else{cx.lineTo(-5,testa+13);cx.quadraticCurveTo(-9,testa+18,-14,testa+15);cx.bezierCurveTo(-13,testa,-14,testa-13,0,testa-13.5)}}cx.closePath();chinaFill(cx,l)}
-  cx.fillStyle=s.p;cx.beginPath();cx.rect(-3.5,-36,7,7);chinaFill(cx,l);cx.beginPath();cx.ellipse(0,testa,9.5,10.5,0,0,7);chinaFill(cx,l);
+  cx.fillStyle=s.p;cx.beginPath();cx.rect(s.largo?-4.8:-3.5,-36,s.largo?9.6:7,7);chinaFill(cx,l);cx.beginPath();cx.ellipse(0,testa,9.5,10.5,0,0,7);chinaFill(cx,l);
   cx.fillStyle=s.c;cx.beginPath();
   if(s.t==="zia"){ // ciuffo con la riga di lato, e due onde più scure
    cx.arc(0,testa-2,10.8,Math.PI*.98,.02);cx.quadraticCurveTo(9,testa-6,5,testa-6.5);cx.quadraticCurveTo(0,testa-7,-3.5,testa-9.5);cx.quadraticCurveTo(-5,testa-4.5,-10.6,testa-1);chinaFill(cx,l);
@@ -1245,7 +1248,7 @@ const VOCI={
  paloF:["SBOOONG! No, non è il brindisi.","Il bordo! Come il sale sul bicchiere."],
  mancaF:["Pulisco gli occhiali. No, è mancato.","Il pannello è quello senza le lucine!"],
  fineF:["Dai che il vino si scalda!","Ancora poco e si mangia!","Muoviti, che mi cresce la barba!"],
-// ai Mondiali metà delle battute sono di Chris
+// ai Mondiali di "Sul serio" metà delle battute sono di Chris
  siH:["Punto. Ma io avrei tirato prima.","Con quel pannello segnavo anch'io!","Punto? Voglio rivedere il video.","Bel tiro. Quello di prima era meglio.","Sì, sì, bravi. E il riscaldamento?"],
  presaH:["Presa! L'avevo detto, ma chi mi ascolta?","Tirata addosso! Ma chi vi allena?"],
  zonaH:["Punto regalato! Scrivo alla federazione!","Zona rossa troppo grande! Lo dico da anni!"],
@@ -1254,6 +1257,14 @@ const VOCI={
  mancaH:["Mancato! E ho pure pagato il biglietto!","Mancato! Colpa dell'aria condizionata."],
  arbitroH:["Arbitro, ho il regolamento stampato!","Arbitro, ne parliamo dopo. Con calma!"],
  fineH:["Quel cronometro corre troppo!","Qui un minuto dura meno di un minuto!"],
+// ai Mondiali di "Per sport" metà delle battute sono di Delain, sempre in maiuscolo
+ siD:["IN DIFESA BISOGNA USARE I PIEDI","TIMEOUT"],
+ presaD:["TIMEOUT","STAI GIÀ SUPERTAGLIANDO TROPPO!"],
+ zonaD:["STAI GIÀ SUPERTAGLIANDO TROPPO!","TIMEOUT"],
+ fuoriD:["STAI GIÀ SUPERTAGLIANDO TROPPO!","TIMEOUT"],
+ paloD:["TIMEOUT","STAI GIÀ SUPERTAGLIANDO TROPPO!"],
+ mancaD:["STAI GIÀ SUPERTAGLIANDO TROPPO!","TIMEOUT"],
+ fineD:["TIMEOUT"],
 // agli Europei over 40
  siO:["Punto! E adesso chi la raccoglie?","Che tiro! Domani lo sente la spalla.","Punto! Un minuto per il fiato!","Dieci anni dopo, stesso tiro!","Bravi! Chi ha portato la pomata?","Punto! Senza neanche gli occhiali!"],
  presaO:["Presa! Ha scricchiolato qualcosa.","Presa! Per rialzarsi serve una mano.","Presa! E ha pure detto «sorry»."],
@@ -1287,7 +1298,8 @@ function caso(k){ if(L.mario&&VOCI[k+"M"])k+="M";else if(L.fabrizio&&VOCI[k+"F"]
 }
 const solo=()=>L.passa||L.coni.length; // si tira a un bersaglio: parla una persona sola, il custode, Mario o il bagnino
 const presenti=()=>L.segreto?[1,4,5]:L.pub>=6?[0,1,2,3,4,5]:L.pub===3?[0,1,3]:L.pub?[0]:solo()?[3]:[]; // nel primo allenamento c'è solo il custode
-const chi=()=>{const p=presenti().filter(i=>!(L.chris&&i===5));return p.length?p[Math.floor(Math.random()*p.length)]:-1}; // -1: nessuno in tribuna
+const ospite=()=>L.chris?"H":L.delain?"D":""; // chi ai Mondiali ha le sue battute, seduto a destra
+const chi=()=>{const p=presenti().filter(i=>!(ospite()&&i===5));return p.length?p[Math.floor(Math.random()*p.length)]:-1}; // -1: nessuno in tribuna
 const VOCE_CUSTODE=["cinesino","vuoto","zona","fuori","palo","manca"],DELLA_ZIA=["Bel gol! Viva la pallamano!","È mio nipote? No? Bravi lo stesso!","Mai visto in Svizzera! E neanche a Forlì!"];
 function dice(t,k){ // zia Erika (0) ha le sue frasi e non parla di sé; nel primo allenamento parla il custode (3)
  if(L.fabrizio)return{s:t,t:0,i:3}; // ad Asti le battute sono tutte sue
@@ -1302,7 +1314,7 @@ function dice(t,k){ // zia Erika (0) ha le sue frasi e non parla di sé; nel pri
  if(i===0&&t.startsWith("Zia Erika")){if(L.pub===1)t="Per me era traversa!";else i=1}
  return{s:t,t:0,i};
 }
-function urla(k,subito){if(L.segreto||!L.pub&&!VOCE_CUSTODE.includes(k)||!subito&&muta>0)return;const q=L.arbitro&&(k==="zona"||k==="fuori")&&Math.random()<.35?"arbitro":k;voce=L.chris&&VOCI[q+"H"]&&Math.random()<.5?{s:caso(q+"H"),t:0,i:5}:dice(caso(q),k);muta=solo()?5:10}
+function urla(k,subito){if(L.segreto||!L.pub&&!VOCE_CUSTODE.includes(k)||!subito&&muta>0)return;const q=L.arbitro&&(k==="zona"||k==="fuori")&&Math.random()<.35?"arbitro":k;const o=ospite();voce=o&&VOCI[q+o]&&Math.random()<.5?{s:caso(q+o),t:0,i:5}:dice(caso(q),k);muta=solo()?5:10}
 
 /* ---------- Stato ---------- */
 let L=livello(0),li=0,mode="menu",time=0,clock=0,pts=0,tot=0,combo=0,penT=0,balls=[],dif=[],coni=[],ready=null,pops=[],segni=[],grace=0,tries=0,lastSec=0,colpo={t:9,x:0,y:0,f:0},scossa=0,totInizio=0,bonus=0,coriandoli=[],gesto={k:"",t:9},runCompleta=true;
@@ -2158,7 +2170,7 @@ function btn(t,f,go){const b=el("button","btn"+(go?" go":""),t);b.type="button";
 const ARANCIO="#ee8a3a",AZZURRO="#1f55d0", // da Ginevra in poi (naz) si gioca con la nazionale
  SQUADRA={
  mister:{n:"L'allenatore",p:"#e2ab84",c:"#8d8d92",m:"#4f8f88",t:"custode"},amica:{n:"",p:"#c98d63",c:"#3a2417",m:ARANCIO,t:"",num:4},tu:{n:"Tu",p:"#f0c3a0",c:"#8d5a2b",m:ARANCIO,t:"",num:12},
- amico:{n:"",p:"#8a5a3c",c:"#17110e",m:ARANCIO,t:"giornale",num:7},chiara:{n:"Chiara",p:CHIARA.p,c:CHIARA.c,m:CHIARA.m,t:"chiara"},zia:{n:"Zia Erika",p:"#f3c9a6",c:"#ecc355",m:"#c9709a",t:"zia"},arbitro:{n:"L'arbitro",p:"#e0a87f",c:"#7a7a80",m:"#f4c93c",t:""},bagnino:{n:"Il bagnino",...BAGNINO},giacomo:{n:"Giacomo",p:"#e9b48c",c:"#3a2417",m:ARANCIO,t:"rasato",num:15},fabrizio:{n:"Fabrizio",p:FABRIZIO.p,c:FABRIZIO.c,m:FABRIZIO.m,t:"fabrizio"},chris:{n:"Chris",p:CHRIS.p,c:CHRIS.c,m:CHRIS.m,t:"chris"},mario:{n:"Mario",p:MARIO.p,c:MARIO.c,m:MARIO.m,t:"mario"},custode:{n:"Il custode",p:"#e2ab84",c:"#8d8d92",m:"#93a58a",t:"custode"}};
+ amico:{n:"",p:"#8a5a3c",c:"#17110e",m:ARANCIO,t:"giornale",num:7},chiara:{n:"Chiara",p:CHIARA.p,c:CHIARA.c,m:CHIARA.m,t:"chiara"},zia:{n:"Zia Erika",p:"#f3c9a6",c:"#ecc355",m:"#c9709a",t:"zia"},arbitro:{n:"L'arbitro",p:"#e0a87f",c:"#7a7a80",m:"#f4c93c",t:""},bagnino:{n:"Il bagnino",...BAGNINO},giacomo:{n:"Giacomo",p:"#e9b48c",c:"#3a2417",m:ARANCIO,t:"rasato",num:15},fabrizio:{n:"Fabrizio",p:FABRIZIO.p,c:FABRIZIO.c,m:FABRIZIO.m,t:"fabrizio"},delain:{n:"Delain",...DELAIN},chris:{n:"Chris",p:CHRIS.p,c:CHRIS.c,m:CHRIS.m,t:"chris"},mario:{n:"Mario",p:MARIO.p,c:MARIO.c,m:MARIO.m,t:"mario"},custode:{n:"Il custode",p:"#e2ab84",c:"#8d8d92",m:"#93a58a",t:"custode"}};
 function pallina(x,y,r){const q=newBall(),k=P(0,0,0)[2];q.x=q.y=q.z=0;cx.save();cx.translate(x,y);cx.scale(r/BR/k,r/BR/k);cx.translate(-W/2,-HOR-CY*k);palla(q);cx.restore()}
 function vignetta(chi,festa,naz){ // disegno per le schermate della storia
  const c=el("canvas","scena"),vero=cx,t0=tifo,v0=voce,n=chi.length+(festa?1:0),passo=Math.min(festa?66:78,310/n);c.width=652;c.height=festa?250:230;
