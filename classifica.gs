@@ -14,7 +14,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const nome = String(d.nome || "").replace(/[^\p{L}\p{N} _.!-]/gu, "").replace(/^[-\s.]+/, "").trim().slice(0, 14);
     const punti = Number(d.punti), livello = Number(d.livello);
-    const gara = quale(d.gara), rimini = gara === "rimini"; // qui i punti sono i tiri segnati di fila
+    const gara = quale(d.gara), rimini = gara === "rimini"; // qui non c'è il livello
     const valido = rimini ? punti <= 1000 : Number.isInteger(livello) && livello >= 1 && livello <= 100 && punti <= livello * 1600;
     if (!nome || !Number.isInteger(punti) || punti < 1 || !valido) {
       return rispondi({ ok: false, errore: "Dati non validi" });
@@ -49,7 +49,7 @@ function foglio(gara) {
   let f = ss.getSheetByName(SCHEDE[gara]);
   if (!f) {
     f = ss.insertSheet(SCHEDE[gara]);
-    f.appendRow(gara === "rimini" ? ["Nome", "Di fila", "", "Data"] : ["Nome", "Punti", "Livello", "Data"]);
+    f.appendRow(gara === "rimini" ? ["Nome", "Punti", "", "Data"] : ["Nome", "Punti", "Livello", "Data"]);
   }
   return f;
 }

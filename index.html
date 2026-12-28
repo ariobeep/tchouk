@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.74"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.75"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -162,7 +162,7 @@ const DURO=20,num=i=>i%DURO+1,DURI={
 };
 // Rimini, alternativa alla carriera: un passatempo, senza tempo, senza obiettivo e fuori classifica
 const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:3,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1.5,
- d:"Ieri sera hai bevuto, hai un livido e non sai perché. Vedi tutto un po' sfocato. Ogni tanto i compagni ti offrono un caffè e vedi meglio. Purtroppo lo bevono anche quelli che difendono."};
+ d:"Ieri sera hai bevuto, hai un livido e non sai perché. Vedi tutto un po' sfocato. Ogni tanto i compagni ti offrono un caffè e vedi meglio. Purtroppo, più segni e più si svegliano anche quelli che difendono."};
 // le due carriere: "da" è il numero interno del primo livello, il resto dice dove si salva
 const PROVA=false; // true solo per le prove: tutti i livelli aperti. Online resta false
 const MODI={
@@ -999,7 +999,8 @@ const IMPREVISTI={
  mare:{dura:4.4,suono:"vento"}
 };
 const VALE=5; // punti in classifica per ogni tiro segnato (x2 dal terzo di fila, x3 dal quinto); ogni secondo che avanza, come lo mostra il tabellone, vale 1; nella dimostrazione in spiaggia solo 5 a tiro
-let filaMax=0,recordMare=0;
+let difese=0,recordMare=0; // Rimini: difese di fila (le azzera solo un punto) e record di punti
+const DIFESE_MAX=5;
 // a Rimini la sbornia passa: ogni PASSO_TIRI tiri si vede meglio e la mira ondeggia meno.
 // La difesa invece migliora con i punti: ogni 5 si fa scappare meno palle, fino a 30. A PUNTI_TERZO entra il terzo difensore,
 // a PUNTI_GINEVRA si tira a turno dai due angoli, a PUNTI_MONDIALI chi difende si scambia di posto a ogni palla
@@ -1267,7 +1268,7 @@ function esito(b,k,x,z){
  const py=k==="palo"||k==="manca"?b.y:k==="presa"?1.05:.28;
  const px=k==="manca"&&x!=null?Math.max(-1.4,Math.min(1.4,x)):x;
  if(k==="si"){
-  pts++;combo++;if(L.segreto){filaMax=Math.max(filaMax,combo);if(combo>recordMare){recordMare=combo;mem.set("tchouk-mare",combo)}}const mol=molCorrente();
+  pts++;combo++;if(L.segreto){difese=0;if(pts>recordMare){recordMare=pts;mem.set("tchouk-mare",pts)}}const mol=molCorrente();
   const gain=L.segreto?1:mol*VALE;tot+=gain;tifo=1;
   pop("+"+gain,mol===3?"#c5382f":mol===2?"#c96f00":C.lime);suona("punto");
   folla(true);urla(solo()?"cinesino":"si");impara(x,z);
@@ -1277,6 +1278,8 @@ function esito(b,k,x,z){
   if(k!=="palo")suona(k==="presa"?"presa":"no");
   if(mode==="play"&&!L.segreto&&(k==="zona"||k==="fuori"||k==="palo"||k==="manca")){time=Math.max(0,time-2);lastSec=Math.ceil(time);penT=1.1}
   const label={zona:"PUNTO REGALATO!",fuori:"FUORI!",vuoto:"NEL NULLA!",presa:"PRESA!",palo:"CATTIVO RIMBALZO!",manca:"MANCATO!"}[k]||k.toUpperCase()+"!";
+  if(L.segreto&&k==="presa"&&mode==="play"){difese++;if(difese===DIFESE_MAX-1&&!voce&&!annuncio)voce={s:"Ancora una difesa ed è finita!",t:0,i:5};
+   if(difese>=DIFESE_MAX){mode="buzzer";grace=1.8;ready=null;sw=null;annuncio=null;aggiornaControlli();suona("sirena")}}
   pop(label,k==="vuoto"?"#d9692c":"#c5382f",px,z,py);
   folla(false);
   const mk=L.passa&&MOTIVI[k+"B"]?k+"B":k;if(!L.segreto&&!spiegati[mk]){spiegati[mk]=1;voce=dice(MOTIVI[mk],k);muta=6}else urla(k);
@@ -1377,7 +1380,7 @@ function tick(dt){
   if(s!==lastSec){lastSec=s;hud();if(s<=10&&s>0)battito(s);if(s<=5&&s>0)suona("tic");if(s===12)urla("fine",1)}
   if(time<=0){time=0;mode="buzzer";grace=2.6;ready=null;sw=null;aggiornaControlli();suona("sirena");hud()}
  }else if(mode==="vinto"){grace-=dt;if(grace<=0)fineLivello() // obiettivo raggiunto: un attimo di festa e il livello finisce
- }else if(mode==="buzzer"){grace-=dt;if(grace<=0||!balls.some(viva))fineLivello()}
+ }else if(mode==="buzzer"){grace-=dt;if(grace<=0||!L.segreto&&!balls.some(viva))fineLivello()}
  if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncio={s:SVEGLIA[tiriMare/PASSO_TIRI-1],t:.8};else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3)rinforzo()}
  if(annuncio&&(annuncio.t-=dt)<=0){voce={s:annuncio.s,t:0,i:5};suona("sveglia");annuncio=null}
  colpo.t+=dt;gesto.t+=dt;scossa*=Math.exp(-5*dt);
@@ -1892,7 +1895,7 @@ function disegna(){
 function hud(){
  const mol=molCorrente();
  $("hLv").textContent="Livello "+num(li);$("hPt").textContent=pts+" / "+L.t;$("hTot").textContent=tot;$("hTime").textContent=Math.ceil(time);
- if(L.segreto){$("hLv").textContent="Punti";$("hPt").textContent=pts;$("hEt").textContent="Record";$("hTime").textContent=recordMare;$("hTot").textContent=combo;$("hMol").textContent="Di fila";$("hMol").classList.remove("hot");$("hT").classList.remove("low");$("bar").style.visibility="hidden";return}
+ if(L.segreto){$("hLv").textContent="Punti";$("hPt").textContent=pts;$("hEt").textContent="Record";$("hTime").textContent=recordMare;$("hTot").textContent=difese+" / "+DIFESE_MAX;$("hMol").textContent="Difese";$("hMol").classList.toggle("hot",difese>=DIFESE_MAX-1);$("hT").classList.remove("low");$("bar").style.visibility="hidden";return}
  $("hEt").textContent="Tempo";$("bar").style.visibility="";
  $("hMol").textContent=mol>1?"Serie x"+mol:"Totale";$("hMol").classList.toggle("hot",mol>1);
  $("hT").classList.toggle("low",time<=10);$("bar").classList.toggle("ok",pts>=L.t);$("bar").firstChild.style.transform="scaleX("+Math.min(1,pts/L.t)+")";
@@ -2060,7 +2063,7 @@ function istruzioni(poi){
  [["Tira","Fai uno swipe verso il pannello. Più forte tiri, più lontano torna la palla."],["Scegli da che parte","La palla rimbalza come in uno specchio: se arriva da sinistra, esce a destra."],["Trova il vuoto","Falla cadere lontano da chi difende. Se ripeti il tiro, lo capiscono."],["Non sbagliare","Pannello mancato, cattivo rimbalzo, palla fuori o dentro l'area: perdi tempo."]].forEach(([t,x],i)=>{
   const d=el("div","regola"),q=document.createElement("div"),b=document.createElement("b"),f=document.createElement("span");b.textContent=t;f.textContent=x;q.append(b,f);d.append(quadretto(i),q)});
  const g=el("div","valori");for(const [n,x] of[["5","ogni tiro"],["10","dal terzo di fila"],["15","dal quinto di fila"],["+1","ogni secondo avanzato"]]){const d=document.createElement("div"),b=document.createElement("b"),f=document.createElement("span");b.textContent=n;f.textContent=x;d.append(b,f);g.append(d)}
- el("p","","Leggi sempre l'obiettivo del livello. A Rimini conta quanti ne segni di fila, se riesci a contarli.");
+ el("p","","Leggi sempre l'obiettivo del livello. A Rimini contano i punti: dopo 5 difese di fila la partita finisce.");
  (poi?btn("Comincia",poi,true):btn("Menu",menu,true)).focus();el("p","versione","Versione "+VERSIONE);
 }
 // i due modi di giocare, con il disegno e una riga che spiega la differenza
@@ -2115,16 +2118,16 @@ function intro(i){
  if(ripresa&&i!==ripresa.li)ripresa=null;totInizio=tot;bonus=0;coriandoli=[];
  li=i;L=livello(i);tiriMare=0;sbornia=1;annuncio=null;if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
  $("hud").hidden=false;hud();schermo();
- filaMax=0;
- if(L.segreto){el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Si gioca finché si sta in piedi. Per smettere, premi pausa.")}
+ difese=0;
+ if(L.segreto){el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
  else{el("p","","Livello "+num(i)+" · "+modo(i).n+(runCompleta?"":" · Fuori classifica"));el("h2","",L.n);if(L.posto)el("p","posto",L.posto);vignetta(L.chi,false,L.naz);el("p","",L.d);el("p","compito",(L.passa?"Falla prendere "+L.t+" volte":L.coni.length?"Colpisci "+L.t+" cinesini":"Segna "+L.t+" tiri")+" in 60 secondi");if(L.passa)el("p","","Ogni tiro preso vale 5 punti. Il tempo che avanza non conta.");else if(L.coni.length)el("p","","Ogni tiro segnato vale 5 punti, ogni secondo che avanza ne vale 1.")}
  btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
 }
 function apriMare(){audio();runCompleta=false;ripresa=null;tot=0;tries=recordMare?5:0;intro(MARE)}
 function fineMare(){
  mode="intro";balls=[];ready=null;voce=null;evento=null;$("hud").hidden=true;schermo();
- el("h2","","Tutti in acqua!");vignetta(["amico","tu","amica"]);preparaSfida("mare");if(filaMax)btnSfida();
- el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));el("p","","La serie più lunga: "+filaMax+" di fila. Il tuo record è "+recordMare+".");btn("Ancora un tiro",apriMare,true).focus();if(filaMax)affianca(btn("Salva la serie",salvaMare),btn("Menu",menu));else btn("Menu",menu);
+ el("h2","","Tutti in acqua!");vignetta(["amico","tu","amica"]);preparaSfida("mare");if(pts)btnSfida();
+ el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));el("p","",(difese>=DIFESE_MAX?"Cinque difese di fila: partita finita. ":"")+"Il tuo record è "+recordMare+".");btn("Ancora un tiro",apriMare,true).focus();if(pts)affianca(btn("Salva i punti",salvaMare),btn("Menu",menu));else btn("Menu",menu);
 }
 function apriPausa(){
  if(mode!=="play")return;
@@ -2169,7 +2172,7 @@ const punti=n=>n+(n===1?" punto":" punti");
 function testata(t){el("p","","Livello "+num(li)+" · "+modo().n+(runCompleta?"":" · Fuori classifica"));el("h2","",t)}
 const conto=()=>L.passa?"Tutti con i tiri.":(tot-totInizio-bonus)+" con i tiri"+(bonus?", "+bonus+" con il tempo avanzato.":", proprio sulla sirena.");
 function fineLivello(){
- balls=[];
+ balls=[];if(L.segreto){fineMare();return}
  if(pts>=L.t){
   sblocca(li);
   if(ultimo(li))campione();
@@ -2188,8 +2191,8 @@ const salvata=(m=modo())=>{const q=mem.get(m.salva,null);return q&&Number.isInte
 const riprendiCarriera=(m=modo())=>{const q=salvata(m);if(!q)return carriera(m);runCompleta=true;ripresa=null;tot=q.tot;tries=5;intro(q.li)};
 const daCapo=(m=modo())=>{runCompleta=true;ripresa=null;tot=0;intro(m.da)};
 const SPENTA="Questa classifica non è ancora attiva: va aggiornato lo script nel foglio Google.";
-function modulo(mare){ // salvataggio in classifica (solo per partite iniziate da Livello 1, oppure la serie più lunga di Rimini)
- const g=mare?"mare":modo().k,dati={nome:"",punti:mare?filaMax:tot,livello:mare?0:num(li)};
+function modulo(mare){ // salvataggio in classifica (solo per partite iniziate da Livello 1, oppure i punti di Rimini)
+ const g=mare?"mare":modo().k,dati={nome:"",punti:mare?pts:tot,livello:mare?0:num(li)};
  if(!mare&&tot>0&&!runCompleta){
   el("p","note","Fuori classifica: conta solo la carriera, iniziata dal livello 1.");
   return;
@@ -2216,7 +2219,7 @@ let sfida="";
 function preparaSfida(k){ // k: perso, vinto, mare
  const q=PRESE[k],p=q[Math.floor(Math.random()*q.length)],n=x=>x+(x===1?" punto":" punti");
  const via=DOVE[modo().k][num(li)-1];
- sfida=k==="mare"?"Beach Tchoukball Festival, il mattino dopo: "+n(filaMax)+" di fila. "+p:k==="vinto"?"Campione del mondo a TCHOUK: "+n(tot)+". "+p
+ sfida=k==="mare"?"Beach Tchoukball Festival, il mattino dopo: "+n(pts)+". "+p:k==="vinto"?"Campione del mondo a TCHOUK: "+n(tot)+". "+p
   :!tot?"Zero punti a TCHOUK, fuori "+via+". Tu riesci a fare peggio?":"Ho fatto "+n(tot)+" a TCHOUK: fuori "+via+". "+p;
 }
 async function mandaSfida(b){
@@ -2231,7 +2234,7 @@ async function mandaSfida(b){
 }
 const btnSfida=()=>{if(!CONDIVIDI)return;const b=btn("Fallo sapere a tutti",()=>mandaSfida(b));b.classList.add("dillo");return b};
 function salvaMare(){ // il nome si scrive in una schermata a parte
- schermo();el("h2","","Il re di Viserba");el("div","big",filaMax);el("p","",(filaMax===1?"tiro segnato. Di fila, tecnicamente.":"tiri di fila, con un livido e nessun ricordo.")+" Conta la serie più lunga.");modulo(true);affianca(btn("Classifica",()=>classifica(null,"mare")),btn("Menu",menu));
+ schermo();el("h2","","Il re di Viserba");el("div","big",pts);el("p","",(pts===1?"punto":"punti")+", con un livido e nessun ricordo.");modulo(true);affianca(btn("Classifica",()=>classifica(null,"mare")),btn("Menu",menu));
 }
 async function classifica(top,g=li===MARE?"mare":modo().k){
  const mare=g==="mare",m=MODI[g];mode="menu";sw=null;$("hud").hidden=true;schermo();el("h2","",mare?"Il re di Viserba":"Classifica");
@@ -2240,10 +2243,10 @@ async function classifica(top,g=li===MARE?"mare":modo().k){
  const ol=el("ol");if(mare)btn("Vai a Rimini",apriMare,true);else{if(sfida)btnSfida();if(ripresa&&modo(ripresa.li)===m)btn(ripresa.t,riprendi,true);else btn(salvata(m)?"Riprendi la carriera":"Inizia la carriera",()=>riprendiCarriera(m),true)}btn("Menu",menu);
  try{top=top||(online()?await chiama(null,g):TOP[g])}catch(x){st.textContent=x.message==="vecchio"?SPENTA:"La classifica non risponde. Riprova tra poco.";return}
  if(!st.isConnected)return;
- if(online())st.textContent=mare?"La serie più lunga di ognuno.":"Il miglior punteggio di ogni giocatore.";
+ if(online())st.textContent="Il miglior punteggio di ogni giocatore.";
  if(!top.length)st.textContent=mare?"Il trono è libero. È una sdraio, ma è libero.":"Ancora nessun punteggio. Il primo posto è libero!";
  top.forEach((r,i)=>{const e=document.createElement("li");if(nome&&String(r.nome).toLowerCase()===nome.toLowerCase())e.className="me";
-  for(const [c,t] of[["",i+1],["nm",r.nome],["lv",mare?"di fila":"Liv. "+r.livello],["",r.punti]]){const s=document.createElement("span");s.className=c;s.textContent=t;e.append(s)}ol.append(e)});
+  for(const [c,t] of[["",i+1],["nm",r.nome],["lv",mare?"":"Liv. "+r.livello],["",r.punti]]){const s=document.createElement("span");s.className=c;s.textContent=t;e.append(s)}ol.append(e)});
  const o=$("over"),troppo=o.scrollHeight-o.clientHeight;if(troppo>0&&top.length>3)ol.style.maxHeight=Math.max(125,ol.clientHeight-troppo)+"px"; // l'elenco scorre, i pulsanti restano in vista
 }
 addEventListener("resize",resize);resize();menu();
