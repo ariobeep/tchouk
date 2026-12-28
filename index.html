@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.31"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.32"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1126,6 +1126,7 @@ function dice(t,k){ // zia Erika (0) ha le sue frasi e non parla di sé; nel pri
  if(L.amb==="limbiate")t=t.replace("azzurro","verde chiaro").replace("rossa. ROSSA!","verde scuro. SCURO!");
  if(L.naz&&t==="In nazionale! Tanto c'è posto!")t="Forza azzurri! Tutti e sette!";
  if(i===3&&t==="Ha tirato al custode!")t="Ehi, hai tirato a me!";
+ if(i===3&&t==="Il custode sta già spegnendo le luci!")t="Io intanto comincio a spegnere le luci!";
  if(!L.pub&&t.startsWith("Zia Erika"))t="Quello era il bordo. Il resto è più morbido."; // al primo allenamento zia Erika non c'è
  if(i===0&&li<DURO&&/regolamento|faccia basket/.test(t)){if(L.pub===1)t=DELLA_ZIA[0];else i=1} // zia Erika crede che sia pallamano
  if(i===0&&t.startsWith("Zia Erika")){if(L.pub===1)t="Per me era traversa!";else i=1}
