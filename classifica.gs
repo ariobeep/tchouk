@@ -1,11 +1,10 @@
-// Classifica di TCHOUK (carriera e Rimini). Incolla tutto in Estensioni > Apps Script del tuo foglio Google.
-const NOME_FOGLIO = "Classifica";
-const NOME_RIMINI = "Rimini"; // la scheda si crea da sola
+// Classifica di TCHOUK ("Per sport", "Sul serio" e Rimini). Incolla tutto in Estensioni > Apps Script del tuo foglio Google.
+const SCHEDE = { carriera: "Classifica", serio: "Sul serio", rimini: "Rimini" }; // le schede si creano da sole
 const QUANTI = 20;
 
 function doGet(e) {
-  const rimini = !!(e && e.parameter && e.parameter.gara === "rimini");
-  return rispondi({ ok: true, gara: rimini ? "rimini" : "carriera", top: migliori(foglio(rimini)) });
+  const gara = quale(e && e.parameter && e.parameter.gara);
+  return rispondi({ ok: true, gara: gara, top: migliori(foglio(gara)) });
 }
 
 function doPost(e) {
@@ -15,12 +14,12 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const nome = String(d.nome || "").replace(/[^\p{L}\p{N} _.!-]/gu, "").replace(/^[-\s.]+/, "").trim().slice(0, 14);
     const punti = Number(d.punti), livello = Number(d.livello);
-    const rimini = d.gara === "rimini"; // qui i punti sono i tiri segnati di fila
+    const gara = quale(d.gara), rimini = gara === "rimini"; // qui i punti sono i tiri segnati di fila
     const valido = rimini ? punti <= 1000 : Number.isInteger(livello) && livello >= 1 && livello <= 100 && punti <= livello * 1600;
     if (!nome || !Number.isInteger(punti) || punti < 1 || !valido) {
       return rispondi({ ok: false, errore: "Dati non validi" });
     }
-    const f = foglio(rimini);
+    const f = foglio(gara);
     const righe = f.getDataRange().getValues();
     let r = -1;
     for (let i = 1; i < righe.length; i++) {
@@ -33,7 +32,7 @@ function doPost(e) {
       f.getRange(n, 1, 1, 4).setValues([[nome, punti, rimini ? "" : livello, new Date()]]);
       SpreadsheetApp.flush();
     }
-    return rispondi({ ok: true, gara: rimini ? "rimini" : "carriera", top: migliori(f) });
+    return rispondi({ ok: true, gara: gara, top: migliori(f) });
   } catch (err) {
     return rispondi({ ok: false, errore: String(err) });
   } finally {
@@ -41,12 +40,16 @@ function doPost(e) {
   }
 }
 
-function foglio(rimini) {
+function quale(g) {
+  return SCHEDE.hasOwnProperty(g) ? g : "carriera";
+}
+
+function foglio(gara) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let f = ss.getSheetByName(rimini ? NOME_RIMINI : NOME_FOGLIO);
+  let f = ss.getSheetByName(SCHEDE[gara]);
   if (!f) {
-    f = ss.insertSheet(rimini ? NOME_RIMINI : NOME_FOGLIO);
-    f.appendRow(rimini ? ["Nome", "Di fila", "", "Data"] : ["Nome", "Punti", "Livello", "Data"]);
+    f = ss.insertSheet(SCHEDE[gara]);
+    f.appendRow(gara === "rimini" ? ["Nome", "Di fila", "", "Data"] : ["Nome", "Punti", "Livello", "Data"]);
   }
   return f;
 }

@@ -11,8 +11,8 @@
 
 ## A ogni modifica
 - Provare il gioco su schermo da telefono (360x640 e 390x740).
-- Alzare di uno il numero in VERSIONE (1.31, 1.32...).
-  La 2.0 è riservata a qualcosa di grosso.
+- Alzare di uno il numero in VERSIONE (2.0, 2.1...).
+  La 3.0 è riservata a qualcosa di grosso.
 - Modifiche piccole: caricarle direttamente.
 - Modifiche grandi: prima l'anteprima, poi aspettare il mio ok.
 - Non cambiare i nomi dei salvataggi ("sbam-...", "tchouk-..."):
@@ -26,6 +26,12 @@
   tempi supplementari o pannello che gira.
 - Niente scritte sulle maglie, tranne quelle già presenti.
 - Rimini: fuori carriera, senza pubblico.
+- PROVA = true apre tutti i livelli: solo per le prove,
+  online resta false.
+- Le schermate prima e dopo il livello hanno lo stesso ordine
+  e lo stesso stile.
+- Luoghi: nel titolo la gara, sotto il posto e poi la città.
+- Tre classifiche separate: Per sport, Sul serio, Rimini.
 
 ## Testi
 - Corti e ironici, da sport minore.
@@ -35,11 +41,18 @@
 - "Cinesini" sono i dischetti da allenamento.
 
 ## Storia
-- Primo allenamento, Serie B, Serie A, EWC, Ginevra, Mondiali.
+- "Per sport", 6 livelli: Primo allenamento, Serie B, Serie A,
+  EWC, Ginevra, Mondiali.
+- "Sul serio", 10 livelli più difficili: Dimostrazione in
+  spiaggia, Oratorio, Torneo precampionato, Serie A giornata 1,
+  Winy Christmas, Serie A giornata 2, EWC, Serie A play-off,
+  Torneo sotto le Stelle, Mondiali.
 - Da Ginevra in poi si gioca con la nazionale, in azzurro.
 - Chi gioca ha il numero 12.
 - Zia Erika: svizzera, sta a Forlì, bionda con i capelli
-  mossi, crede che sia pallamano.
+  mossi, crede che sia pallamano. Solo in "Per sport".
+- Chiara: bionda con i capelli lisci, ha portato il tchoukball
+  in Italia. Solo in "Sul serio", con battute leggere e poche.
 
 ## Da fare
 - Creare la classifica online e mettere l'indirizzo /exec
