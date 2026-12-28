@@ -166,8 +166,8 @@ const DURO=20,num=i=>i%DURO+1,DURI={
 const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:3,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1.5,
  d:"Ieri sera hai bevuto, hai un livido e non sai perché. Vedi tutto un po' sfocato. Ogni tanto i compagni ti offrono un caffè e vedi meglio. Purtroppo, più segni e più si svegliano anche quelli che difendono."};
 // il livello segreto: si apre vincendo i Mondiali di "Sul serio". Stesso palazzetto, dieci anni dopo; fuori classifica
-const OVER=40,SOPRA40={n:"Mondiali Over 40",over:1,naz:1,posto:"Kaohsiung, dieci anni dopo",amb:"kaohsiung",chiara:1,maglia:"taipei",arbitro:true,pub:18,chi:["mister","amica","tu","amico"],t:8,lato:1,latoAngolo:1,dif:[[-.7,4.4,.35],[0,2.3,.5],[.7,4.4,.35]],vel:1.45,
- d:"Squilla ancora il telefono: è la nazionale, quella over 40. Il palazzetto è lo stesso, la schiena no. In campo difendono in tre, con molta esperienza. Ogni tanto però qualcuno resta bloccato: approfittane.",
+const OVER=40,SOPRA40={n:"Mondiali Over 40",over:1,naz:1,posto:"Kaohsiung, dieci anni dopo",amb:"kaohsiung",chiara:1,maglia:"taipei",arbitro:true,pub:18,chi:["mister","giacomo","tu","amica"],t:8,lato:1,latoAngolo:1,dif:[[-.7,4.4,.35],[0,2.3,.5],[.7,4.4,.35]],vel:1.45,
+ d:"Ritrovi le stesse sensazioni di una volta. Giacomo, il tuo capitano, è in forma come sempre, e anche qui ci sono dei problemi con gli allenatori. In campo difendono in tre: ogni tanto a qualcuno si blocca la schiena, approfittane.",
  f:"Avete vinto ancora, e per festeggiare siete a letto alle dieci. I tuoi parenti finalmente hanno capito che sport fai: «Ah, quello con il trampolino!»."};
 // le due carriere: "da" è il numero interno del primo livello, il resto dice dove si salva
 const PROVA=false; // true solo per le prove: tutti i livelli aperti. Online resta false
@@ -2072,7 +2072,7 @@ function btn(t,f,go){const b=el("button","btn"+(go?" go":""),t);b.type="button";
 const ARANCIO="#ee8a3a",AZZURRO="#2f7fd0", // da Ginevra in poi (naz) si gioca con la nazionale
  SQUADRA={
  mister:{n:"L'allenatore",p:"#e2ab84",c:"#8d8d92",m:"#4f8f88",t:"custode"},amica:{n:"",p:"#c98d63",c:"#3a2417",m:ARANCIO,t:"",num:4},tu:{n:"Tu",p:"#f0c3a0",c:"#8d5a2b",m:ARANCIO,t:"",num:12},
- amico:{n:"",p:"#8a5a3c",c:"#17110e",m:ARANCIO,t:"giornale",num:7},chiara:{n:"Chiara",p:CHIARA.p,c:CHIARA.c,m:CHIARA.m,t:"chiara"},zia:{n:"Zia Erika",p:"#f3c9a6",c:"#ecc355",m:"#c9709a",t:"zia"},arbitro:{n:"L'arbitro",p:"#e0a87f",c:"#7a7a80",m:"#f4c93c",t:""},bagnino:{n:"Il bagnino",...BAGNINO},fabrizio:{n:"Fabrizio",p:FABRIZIO.p,c:FABRIZIO.c,m:FABRIZIO.m,t:"fabrizio"},mario:{n:"Mario",p:MARIO.p,c:MARIO.c,m:MARIO.m,t:"mario"},custode:{n:"Il custode",p:"#e2ab84",c:"#8d8d92",m:"#93a58a",t:"custode"}};
+ amico:{n:"",p:"#8a5a3c",c:"#17110e",m:ARANCIO,t:"giornale",num:7},chiara:{n:"Chiara",p:CHIARA.p,c:CHIARA.c,m:CHIARA.m,t:"chiara"},zia:{n:"Zia Erika",p:"#f3c9a6",c:"#ecc355",m:"#c9709a",t:"zia"},arbitro:{n:"L'arbitro",p:"#e0a87f",c:"#7a7a80",m:"#f4c93c",t:""},bagnino:{n:"Il bagnino",...BAGNINO},giacomo:{n:"Giacomo",p:"#e9b48c",c:"#3a2417",m:ARANCIO,t:""},fabrizio:{n:"Fabrizio",p:FABRIZIO.p,c:FABRIZIO.c,m:FABRIZIO.m,t:"fabrizio"},mario:{n:"Mario",p:MARIO.p,c:MARIO.c,m:MARIO.m,t:"mario"},custode:{n:"Il custode",p:"#e2ab84",c:"#8d8d92",m:"#93a58a",t:"custode"}};
 function pallina(x,y,r){const q=newBall(),k=P(0,0,0)[2];q.x=q.y=q.z=0;cx.save();cx.translate(x,y);cx.scale(r/BR/k,r/BR/k);cx.translate(-W/2,-HOR-CY*k);palla(q);cx.restore()}
 function vignetta(chi,festa,naz){ // disegno per le schermate della storia
  const c=el("canvas","scena"),vero=cx,t0=tifo,v0=voce,n=chi.length+(festa?1:0),passo=Math.min(festa?66:78,310/n);c.width=652;c.height=festa?250:230;
@@ -2081,12 +2081,13 @@ function vignetta(chi,festa,naz){ // disegno per le schermate della storia
   cx.fillStyle="#8fb8e055";cx.beginPath();cx.ellipse(163,terra-1,Math.min(158,n*passo*.5+12),7,0,0,7);cx.fill();
   let i=0;for(const k of chi){
    if(festa&&i===chi.length/2){const q=document.createElement("canvas");q.width=240;q.height=220;coppa(q);cx.drawImage(q,163-58,terra-104,116,106);i++}
-   const s={...SQUADRA[k],x:0,mare:(L.segreto||L.sabbia)&&(k==="tu"?"#2f7fd0":k==="bagnino"?BAGNINO.mare:"#1fa39a")},x=163+(i-(n-1)/2)*passo;i++;if(naz&&s.m===ARANCIO)s.m=AZZURRO;if(L.over)s.c=k==="mister"?"#f1efe8":k==="tu"?"#a7a39c":"#b9bcc2";
+   const s={...SQUADRA[k],x:0,mare:(L.segreto||L.sabbia)&&(k==="tu"?"#2f7fd0":k==="bagnino"?BAGNINO.mare:"#1fa39a")},x=163+(i-(n-1)/2)*passo;i++;if(naz&&s.m===ARANCIO)s.m=AZZURRO;if(L.over&&k!=="giacomo")s.c=k==="mister"?"#f1efe8":k==="tu"?"#a7a39c":"#b9bcc2";
    cx.save();cx.translate(x,terra-604);cx.lineCap=cx.lineJoin="round";
    {
     if(k==="amica"){cx.fillStyle=s.c;cx.beginPath();cx.ellipse(10,543,4.5,10,-.35,0,7);chinaFill(cx,1.3)}
     persona(s,1,1.3);
-    if(!s.mare&&(k==="amica"||k==="tu"))for(const d of[-1,1]){cx.fillStyle="#2f3447";cx.beginPath();cx.roundRect(d*7-5,584,10,10,3);chinaFill(cx,1.3)}
+    if(k==="giacomo"){cx.save();cx.translate(festa?14.6:13,festa?547:558.5);cx.rotate(festa?.55:-.35);cx.fillStyle="#f7cf3d";cx.beginPath();cx.rect(-4.4,-2.6,8.8,5.2);chinaFill(cx,1.2);cx.restore()} // la fascia da capitano
+    if(!s.mare&&(k==="amica"||k==="tu"||k==="giacomo"))for(const d of[-1,1]){cx.fillStyle="#2f3447";cx.beginPath();cx.roundRect(d*7-5,584,10,10,3);chinaFill(cx,1.3)}
     if(k==="tu"){cx.fillStyle="#fffdf6";cx.beginPath();cx.roundRect(-10.4,528,20.8,4,1.5);chinaFill(cx,1.3)}
     if(k==="mister"){cx.fillStyle="#d9463c";cx.beginPath();cx.arc(0,532,10.8,Math.PI,0);chinaFill(cx,1.3);cx.beginPath();cx.roundRect(-3,530.5,17,3.4,1.5);chinaFill(cx,1.3)}
    }
