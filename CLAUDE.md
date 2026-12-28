@@ -76,6 +76,8 @@
   dalla tribuna sono tutte sue.
 - Serie A di "Per sport": in tribuna due persone senza nome suonano il tamburo, a tratti, dopo ogni punto
   e negli ultimi dieci secondi.
+  Al terzo punto chi ha la sciarpa dice «Questo è proprio forte, facciamolo allenare da noi prima
+  che finisca la stagione».
 - Chris: persona asiatica, pelle olivastra, occhiali, capelli neri, un po' polemica: ha da ridire su arbitro,
   pannello, righe e biglietto. Nel disegno e in tribuna ai Mondiali, solo in "Sul serio"; metà delle battute sono sue.
 - Delain: fisico come Chris, un po' più giovane e robusto, senza occhiali. Ai Mondiali di "Per sport", nel disegno

@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.106"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.107"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1223,7 +1223,7 @@ function imprevistoDavanti(base){ // la goccia e il secchio, davanti alla panchi
 }
 function avviso(){ // unico spazio per le scritte: in alto, sopra il tabellone
  const aiuto=(li===0||li===DURO||L.segreto)&&tries<2&&mode==="play";if(!voce&&!aiuto)return;
- const a=aiuto?1:Math.min(1,voce.t*7,(2.8-voce.t)*4);if(a<=0)return;
+ const a=aiuto?1:Math.min(1,voce.t*7,voce.poi?1:(2.8-voce.t)*4);if(a<=0)return;
  const s=aiuto?"Swipe verso il pannello":voce.s,y=114;
  cx.save();cx.globalAlpha=a;cx.font='800 16px '+TESTO;
  const f=aiuto||voce.i<0?0:40,m=cx.measureText(s).width;if(m>312)cx.font="800 "+16*312/m+"px "+TESTO; // le frasi lunghe si stringono un filo
@@ -1428,7 +1428,7 @@ function esito(b,k,x,z){
   pts++;combo++;if(L.segreto){difese=0;if(pts>recordMare){recordMare=pts;mem.set("tchouk-mare",pts)}}const mol=molCorrente();
   const gain=L.segreto?1:mol*VALE;tot+=gain;tifo=1;
   pop("+"+gain,mol===3?"#c5382f":mol===2?"#c96f00":C.lime);suona("punto");
-  folla(true);urla(solo()?"cinesino":"si");impara(x,z);
+  folla(true);if(L.tamburi&&pts===3){voce={s:"Questo è proprio forte,",t:0,i:1,poi:["facciamolo allenare da noi","prima che finisca la stagione"]};muta=10}else urla(solo()?"cinesino":"si");impara(x,z);
   if(pts===L.t){suona("obiettivo");if(mode==="play"){mode="vinto";grace=1.6;ready=null;sw=null;bonus=L.passa?0:Math.ceil(time);tot+=bonus;aggiornaControlli()}}
  }else{
   combo=0;tifo=-.8;
@@ -1550,7 +1550,7 @@ function tick(dt){
  if(annuncio&&(annuncio.t-=dt)<=0){voce={s:annuncio.s,t:0,i:5};suona("sveglia");annuncio=null}
  colpo.t+=dt;gesto.t+=dt;scossa*=Math.exp(-5*dt);
  if(penT>0){penT=Math.max(0,penT-dt);const hp=$("hPen");hp.style.opacity=Math.min(1,penT*2.2);hp.style.transform="translate(-50%,"+(calm?0:(1.1-penT)*10)+"px)"}
- muta=Math.max(0,muta-dt);if(voce&&(voce.t+=dt)>2.8)voce=null;
+ muta=Math.max(0,muta-dt);if(voce&&(voce.t+=dt)>(voce.poi?2:2.8))voce=voce.poi?{s:voce.poi[0],t:.15,i:voce.i,poi:voce.poi[1]?voce.poi.slice(1):0}:null; // una frase lunga si dice a pezzi
  passaImprevisto(dt);tamburella(dt);
  if(mode==="festa")tifo=1;for(const c of coriandoli){c.y+=c.v*dt;c.f+=dt*5;if(c.y>H+10)c.y=-15}
  tifo=Math.abs(tifo)<dt?0:tifo-Math.sign(tifo)*dt*.8;
