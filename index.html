@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.11"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.12"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -133,7 +133,7 @@ const DURATA=60;
 // lato: da dove si tira; latoAngolo: angoli più stretti dall'ala
 // pannello, zona vietata e aiuto alla mira sono uguali in tutti i livelli
 const LIVELLI=[
- {n:"Primo allenamento",amb:"grassi",posto:"Palestra del Liceo Scientifico Statale\n\"G.B. Grassi\", Saronno",pub:0,f:"Il mister è colpito: «Domenica giochi». Poi scopri che siete in 7, contando lui.",d:"Il mister vuole vederti tirare. In palestra ci siete tu, il custode e cinque cinesini. A ogni punto il custode, per dispetto, ne sposta uno.",chi:["tu", "custode"],t:5,coni:[[0,3.1],[-.75,2.2],[.75,2.2],[-.75,4],[.75,4]],dif:[],vel:1.1},
+ {n:"Primo allenamento",amb:"grassi",posto:"Palestra del Liceo Scientifico Statale\n\"G.B. Grassi\", Saronno",pub:0,f:"Il mister è colpito: «Domenica giochi». Poi scopri che siete in 7, contando lui.",d:"L'allenatore ti fa provare a tirare. In palestra ci siete tu, il custode e cinque cinesini. Ne colpisci uno e lui, per dispetto, lo sposta.",chi:["tu", "custode"],t:5,coni:[[0,3.1],[-.75,2.2],[.75,2.2],[-.75,4],[.75,4]],dif:[],vel:1.1},
  {n:"Serie B",palla:"verde",posto:"Palazzetto dello sport comunale\nLendinara",amb:"lendinara",maglia:"uva",pub:1,f:"Avete vinto! Fuori adesso piove, è buio e la domenica è quasi finita. Zia Erika chiede quando comincia la partita.",d:"Domenica mattina, fuori c'è il sole. Tu invece sei in palestra, per il tuo esordio. In tribuna c'è solo zia Erika: è svizzera, sta a Forlì e crede sia pallamano. In campo c'è uno solo che sa difendere: evitalo.",chi:["tu", "zia"],t:8,dif:[[0,3.2,.5]],vel:1},
  {n:"Serie A",palla:"verde",posto:"Palasport \"Roberto Banfi\"\nPalamadonna, Rovello Porro",amb:"banfi",maglia:"stelle",pub:3,f:"Campioni d'Italia! In tribuna qualche persona c'è: metà tifa, metà aspetta che finisca questa agonia.",d:"Serie A! Lo dici in ufficio e ti chiedono quanto guadagni. In realtà paghi tu. Si tira una volta da sinistra e una da destra, e c'è anche uno che sembra saper arbitrare.",chi:["tu", "arbitro"],t:7,lato:1,dif:[[0,3.1,.4]],vel:1.4},
  {n:"EWC",posto:"Schlossgymnasium Benrath\nDüsseldorf",amb:"benrath",maglia:"draghi",pub:6,f:"Avete vinto in Europa! In ufficio ti chiedono: «Cosa hai visitato?». Niente. Palestre. Poi chiama la nazionale: sei il 12, anche perché ci sono due infortunati.",d:"Si va in Europa! Dieci ore di pulmino e un solo autogrill. Di là quelli che sanno difendere sono due, e si tira ancora dai lati.",chi:["amica", "tu", "amico"],t:6,lato:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.1},
@@ -1125,6 +1125,8 @@ function dice(t,k){ // zia Erika (0) ha le sue frasi e non parla di sé; nel pri
  if(li>=DURO&&!solo()){const sua=Object.values(DI_CHIARA).some(q=>q.includes(t));if(sua)i=0;else if(!i&&NON_LO_DIREBBE.test(t))i=1} // certe domande Chiara non le farebbe mai
  if(L.amb==="limbiate")t=t.replace("azzurro","verde chiaro").replace("rossa. ROSSA!","verde scuro. SCURO!");
  if(L.naz&&t==="In nazionale! Tanto c'è posto!")t="Forza azzurri! Tutti e sette!";
+ if(i===3&&t==="Ha tirato al custode!")t="Ehi, hai tirato a me!";
+ if(!L.pub&&t.startsWith("Zia Erika"))t="Quello era il bordo. Il resto è più morbido."; // al primo allenamento zia Erika non c'è
  if(i===0&&t.startsWith("Zia Erika")){if(L.pub===1)t="Per me era traversa!";else i=1}
  return{s:t,t:0,i};
 }
