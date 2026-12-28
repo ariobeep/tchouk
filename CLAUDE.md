@@ -49,6 +49,8 @@
   spiaggia, Oratorio, Torneo precampionato, Serie A giornata 1,
   Winy Christmas, Serie A giornata 2, EWC, Serie A play-off,
   Torneo sotto le Stelle, Mondiali.
+  I tre tornei (precampionato, Winy, Stelle) sono più facili
+  delle partite vicine: è voluto.
 - Da Ginevra in poi si gioca con la nazionale, in azzurro.
 - Palle: rossa e blu a Ginevra, nera e verde in Serie A e B,
   Mondo gialla e blu ai Mondiali di Ferrara,
