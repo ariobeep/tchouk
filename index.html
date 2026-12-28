@@ -165,9 +165,9 @@ const DURO=20,num=i=>i%DURO+1,DURI={
 // Rimini, alternativa alla carriera: un passatempo, senza tempo, senza obiettivo e fuori classifica
 const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:3,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1.5,
  d:"Ieri sera hai bevuto, hai un livido e non sai perché. Vedi tutto un po' sfocato. Ogni tanto i compagni ti offrono un caffè e vedi meglio. Purtroppo, più segni e più si svegliano anche quelli che difendono."};
-// il livello segreto: si apre vincendo i Mondiali di "Sul serio". Stesso palazzetto, dieci anni dopo; fuori classifica
-const OVER=40,SOPRA40={n:"Mondiali Over 40",over:1,naz:1,posto:"Kaohsiung, dieci anni dopo",amb:"kaohsiung",chiara:1,maglia:"taipei",arbitro:true,pub:18,chi:["mister","giacomo","tu","amica"],t:8,lato:1,latoAngolo:1,dif:[[-.7,4.4,.35],[0,2.3,.5],[.7,4.4,.35]],vel:1.45,
- d:"Ritrovi le stesse sensazioni di una volta. Giacomo, il tuo capitano, è in forma come sempre, e anche qui ci sono dei problemi con gli allenatori. In campo difendono in tre: ogni tanto a qualcuno si blocca la schiena, approfittane.",
+// il livello segreto: si apre vincendo i Mondiali di "Sul serio". Europei over 40 a Macolin, dieci anni dopo; fuori classifica
+const OVER=40,SOPRA40={n:"Europei Over 40",over:1,naz:1,posto:"Centro sportivo\nMacolin/Magglingen, Svizzera",amb:"macolin",maglia:"svizzera",arbitro:true,pub:6,chi:["mister","giacomo","tu","amica"],t:8,lato:1,latoAngolo:1,dif:[[-.7,4.4,.35],[0,2.3,.5],[.7,4.4,.35]],vel:1.45,
+ d:"Dieci anni dopo ritrovi le stesse sensazioni di una volta. Giacomo, il tuo capitano, è in forma come sempre, e anche qui ci sono dei problemi con gli allenatori. In campo difendono in tre: ogni tanto a qualcuno si blocca la schiena, approfittane.",
  f:"Avete vinto ancora, e per festeggiare siete a letto alle dieci. I tuoi parenti finalmente hanno capito che sport fai: «Ah, quello con il trampolino!»."};
 // le due carriere: "da" è il numero interno del primo livello, il resto dice dove si salva
 const PROVA=false; // true solo per le prove: tutti i livelli aperti. Online resta false
@@ -877,9 +877,58 @@ function sfondoLido(g,base,R,q){
  cast(38,base+40,1);cast(-230,base+60,1.3);cast(690,base+60,1.3);
  g.fillStyle="#d8402c";poly(g,[[386,base+34],[404,base+34],[401,base+50],[389,base+50]]);chinaFill(g,1.4);g.strokeStyle=INK;g.lineWidth=1.3;g.beginPath();g.arc(395,base+34,8,Math.PI,0);g.stroke();
 }
+// Macolin: tetto di travi di legno, cemento a vista e una vetrata lunga sul lago di Bienne, con le Alpi in fondo
+const MONTANTI=Array.from({length:32},(_,i)=>-880+i*70);
+function sfondoMacolin(g,base,R,q){
+ const LEGNO="#c98f55";g.fillStyle="#f8f4ea";g.fillRect(-3000,-2000,6500,4500);
+ // fuori: cielo, Alpi innevate, lago, boschi e il prato
+ lava(g,[[-900,76],[1320,76],[1320,160],[-900,160]],"#bfe0f2",R,{a:.8,sb:2});
+ for(const [x,y] of[[60,96],[330,104],[-170,98],[560,94]])for(let i=0;i<3;i++)macchia(g,x+i*16,y+(i%2)*4,13,"#fdfcf7",R,.7);
+ const monti=(y0,h,passo,c,neve,k)=>{let x=-900;while(x<1320){const w=passo*(.75+R()*.6),t=y0-h*(.55+R()*.45),m=x+w*(.4+R()*.2);g.beginPath();g.moveTo(x-w*.18,y0);g.lineTo(m,t);g.lineTo(x+w*1.18,y0);g.closePath();g.fillStyle=c;g.fill();g.strokeStyle=INK;g.globalAlpha=k;g.lineWidth=1.1;g.stroke();g.globalAlpha=1;
+   if(neve){const u=(y0-t)*.42,a=(m-x+w*.18)/(y0-t),b=(x+w*1.18-m)/(y0-t);g.beginPath();g.moveTo(m,t);g.lineTo(m+b*u,t+u);g.lineTo(m+b*u*.45,t+u*.72);g.lineTo(m,t+u*1.1);g.lineTo(m-a*u*.5,t+u*.7);g.lineTo(m-a*u,t+u);g.closePath();g.fillStyle="#fdfdfb";g.fill()}x+=w}};
+ monti(160,50,96,"#a9b9cf",1,.55);monti(162,20,120,"#8fae9b",0,.35);
+ lava(g,[[-900,160],[1320,160],[1320,176],[-900,176]],"#4f9cc9",R,{a:.9,sb:1});for(let i=0;i<70;i++){const x=-880+R()*2180,y=163+R()*10;tratto(g,[x,y],[x+9,y],R,1,"#f4fbfd",0,.6)}
+ for(const x of[70,300,-210,640]){g.fillStyle="#fdfcf7";poly(g,[[x,171],[x,159],[x+8,171]]);g.fill();g.strokeStyle=INK;g.lineWidth=.8;g.stroke()} // vele sul lago
+ lava(g,[[-900,176],[1320,176],[1320,204],[-900,204]],"#8cc46a",R,{a:.9,sb:1});
+ for(let x=-890;x<1310;x+=15+R()*26){if(x>120&&x<290&&R()<.7)continue;const h=13+R()*13,y=183+R()*5;g.beginPath();g.moveTo(x,y-h);g.lineTo(x+5,y);g.lineTo(x-5,y);g.closePath();g.fillStyle=R()<.5?"#2f6b45":"#3f7f52";g.fill();g.strokeStyle=INK;g.lineWidth=.8;g.stroke()}
+ // tetto: travi di legno che vengono verso chi guarda, e lampade
+ lava(g,[[-900,-300],[1320,-300],[1320,76],[-900,76]],"#e6c193",R,{a:.9,sb:2});
+ for(let i=-9;i<=9;i++){const a=210+i*70,b=210+i*205;g.beginPath();g.moveTo(a-5,76);g.lineTo(a+5,76);g.lineTo(b+17,-120);g.lineTo(b-17,-120);g.closePath();g.fillStyle=LEGNO;g.fill();tratto(g,[a-5,76],[b-17,-120],R,1.3);tratto(g,[a+5,76],[b+17,-120],R,1.3)}
+ for(let i=-6;i<=5;i++){const x=245+i*96;g.fillStyle="#fffef2";g.beginPath();g.roundRect(x-20,58,40,6,3);g.fill();g.strokeStyle=INK;g.lineWidth=1;g.stroke()}
+ // montanti e traverse della vetrata
+ for(const [y,h] of[[72,8],[200,7]]){g.fillStyle=LEGNO;g.fillRect(-900,y,2220,h);tratto(g,[-900,y],[1320,y],R,1.4);tratto(g,[-900,y+h],[1320,y+h],R,1.4)}
+ for(const x of MONTANTI)montante(g,x);
+ // cemento a vista con i fori dei casseri, e una fascia di legno
+ lava(g,[[-900,207],[1320,207],[1320,base],[-900,base]],"#c9c8c2",R,{a:.95,sb:1.2});for(let i=0;i<10;i++)macchia(g,-430+i*160,225+R()*50,30+R()*24,i%2?"#b5b4ae":"#dcdbd5",R,.35);
+ for(let x=-880;x<1320;x+=62){tratto(g,[x,209],[x,base],R,.9,INK,0,.35);for(const y of[222,262]){g.fillStyle="#7d7c77";for(const d of[14,48]){g.beginPath();g.arc(x+d,y,1.3,0,7);g.fill()}}}
+ // bandiere: Svizzera, Italia e le altre, appese al cemento
+ const croce=(x,y,l)=>{g.fillStyle="#d8302b";g.fillRect(x,y,l,l);g.fillStyle="#fdfcf7";g.fillRect(x+l*.41,y+l*.18,l*.18,l*.64);g.fillRect(x+l*.18,y+l*.41,l*.64,l*.18);g.strokeStyle=INK;g.lineWidth=1.3;g.strokeRect(x,y,l,l)},
+  tre=(x,y,c)=>{c.forEach((k,i)=>{g.fillStyle=k;g.fillRect(x+i*9,y,9.2,19)});g.strokeStyle=INK;g.lineWidth=1.2;g.strokeRect(x,y,27,19)};
+ croce(128,211,20);tre(269,211,["#2f8f4e","#fdfcf7","#d23a32"]);
+ for(const X of[-420,-120,470,770]){croce(X,212,22);tre(X+44,213,["#2f8f4e","#fdfcf7","#d23a32"]);tre(X+90,213,["#2d4f9e","#fdfcf7","#d23a32"])}
+ // parquet chiaro
+ lava(g,[[-900,base],[1320,base],[1320,800],[-900,800]],"#e3bd86",R,{a:.82,sb:4});
+ for(let i=0;i<10;i++)macchia(g,-500+i*160,base+60+R()*330,65+R()*50,i%2?"#c99a5e":"#f3dcb2",R,.3);
+ for(let i=-46;i<47;i++){const x=i*.22;if(Math.abs(x)<CAMPO)continue;tratto(g,q(x,FONDO),q(x,-2),R,.8,"#6b4a22",0,.22);for(let z=FONDO-R();z>-1;z-=.9+R()*.9)tratto(g,q(x,z),q(x+.22,z),R,.8,"#6b4a22",0,.24)}
+ tratto(g,[-900,base],[1320,base],R,2);
+}
+function montante(g,x){g.fillStyle="#c98f55";g.fillRect(x-2.4,79,4.8,122);g.strokeStyle=INK;g.lineWidth=1;seg(g,[x-2.4,79],[x-2.4,201]);seg(g,[x+2.4,79],[x+2.4,201])}
+function mucca(t){ // passa sul prato, si ferma a guardare la partita e se ne va
+ const m=OX/S,a=-m-40,b=W+m+40,F1=2.4,F2=4,X=272,x=t<F1?a+(X-a)*t/F1:t<F2?X:X+(b-X)*(t-F2)/2.5,ferma=t>=F1&&t<F2,p=calm||ferma?0:Math.sin(t*11);
+ cx.save();cx.translate(x,199);cx.scale(1.12,1.12);cx.lineCap=cx.lineJoin="round";
+ for(const [d,s] of[[-13,1],[-9,-1],[8,-1],[12,1]]){cx.strokeStyle="#f4efe4";cx.lineWidth=3;cx.beginPath();cx.moveTo(d,-9);cx.lineTo(d+p*s*2.6,0);chinaStroke(cx,1)}
+ cx.strokeStyle="#8a5a3c";cx.lineWidth=1.6;cx.beginPath();cx.moveTo(-16,-18);cx.quadraticCurveTo(-21,-14,-19+p,-7);chinaStroke(cx,.8);
+ cx.fillStyle="#fdfaf2";cx.beginPath();cx.roundRect(-17,-22,33,14,6);chinaFill(cx,1.3);cx.save();cx.beginPath();cx.roundRect(-16.5,-21.5,32,13,5.5);cx.clip();cx.fillStyle="#9a5a34";for(const [u,v,w,h] of[[-9,-19,7,4.5],[5,-12,6,4],[13,-20,5,4]]){cx.beginPath();cx.ellipse(u,v,w,h,.2,0,7);cx.fill()}cx.restore();
+ cx.fillStyle="#f0b3a8";cx.beginPath();cx.ellipse(-5,-8,4,2.4,0,0,7);chinaFill(cx,.8);
+ const h=ferma?0:Math.abs(p)*1.2;cx.translate(20,-22+h);cx.strokeStyle="#e9dfc4";cx.lineWidth=2;for(const d of[-1,1]){cx.beginPath();cx.moveTo(d*3,-4);cx.quadraticCurveTo(d*7,-6,d*6,-10);chinaStroke(cx,.8)}
+ cx.fillStyle="#9a5a34";for(const d of[-1,1]){cx.beginPath();cx.ellipse(d*7,-1.5,3.4,1.8,d*.3,0,7);chinaFill(cx,.8)}cx.beginPath();cx.roundRect(-5,-5,10,13,4.5);chinaFill(cx,1.2);cx.fillStyle="#fdfaf2";cx.beginPath();cx.rect(-1.4,-4.4,2.8,8);cx.fill();
+ cx.fillStyle="#f3c3b6";cx.beginPath();cx.ellipse(0,7,4.8,3,0,0,7);chinaFill(cx,1);cx.fillStyle=INK;for(const d of[-1,1]){cx.beginPath();cx.arc(d*2.8,0,1,0,7);cx.arc(d*1.7,7,.6,0,7);cx.fill()}
+ cx.fillStyle="#f3cf4a";cx.beginPath();cx.roundRect(-3+p,11,6,6,1.6);chinaFill(cx,1);cx.restore();
+ for(const v of MONTANTI)if(Math.abs(v-x)<44)montante(cx,v);
+}
 function sfondo(g,amb=""){
  const base=P(0,0,FONDO)[1],R=caso01(23),q=(x,z)=>P(x,0,z).slice(0,2),arve=amb==="arve",sab=amb==="mare"||amb==="lido";
- if(arve)sfondoArve(g,base,R,q);else if(amb==="mare")sfondoMare(g,base,R,q);else if(amb==="lido")sfondoLido(g,base,R,q);else if(amb==="banfi")sfondoBanfi(g,base,R,q);else if(amb==="grassi")sfondoGrassi(g,base,R,q);else if(amb==="lendinara")sfondoLendinara(g,base,R,q);else if(amb==="benrath")sfondoBenrath(g,base,R,q);else if(amb==="bondi")sfondoBondi(g,base,R,q);else if(amb==="oratorio")sfondoOratorio(g,base,R,q);else if(amb==="dozio")sfondoDozio(g,base,R,q);else if(amb==="brembate")sfondoBrembate(g,base,R,q);else if(amb==="asti")sfondoAsti(g,base,R,q);else if(amb==="caronno")sfondoCaronno(g,base,R,q);else if(amb==="gerenzano")sfondoGerenzano(g,base,R,q);else if(amb==="lions")sfondoLions(g,base,R,q);else if(amb==="limbiate")sfondoLimbiate(g,base,R,q);else if(amb==="kaohsiung")sfondoKaohsiung(g,base,R,q);else{
+ if(arve)sfondoArve(g,base,R,q);else if(amb==="mare")sfondoMare(g,base,R,q);else if(amb==="lido")sfondoLido(g,base,R,q);else if(amb==="banfi")sfondoBanfi(g,base,R,q);else if(amb==="grassi")sfondoGrassi(g,base,R,q);else if(amb==="lendinara")sfondoLendinara(g,base,R,q);else if(amb==="benrath")sfondoBenrath(g,base,R,q);else if(amb==="bondi")sfondoBondi(g,base,R,q);else if(amb==="oratorio")sfondoOratorio(g,base,R,q);else if(amb==="dozio")sfondoDozio(g,base,R,q);else if(amb==="brembate")sfondoBrembate(g,base,R,q);else if(amb==="asti")sfondoAsti(g,base,R,q);else if(amb==="caronno")sfondoCaronno(g,base,R,q);else if(amb==="gerenzano")sfondoGerenzano(g,base,R,q);else if(amb==="lions")sfondoLions(g,base,R,q);else if(amb==="limbiate")sfondoLimbiate(g,base,R,q);else if(amb==="kaohsiung")sfondoKaohsiung(g,base,R,q);else if(amb==="macolin")sfondoMacolin(g,base,R,q);else{
  g.fillStyle="#f8f4ea";g.fillRect(-3000,-2000,6500,4500);
  // macchie di colore libere sul foglio
  for(const [x,y,r,c,a] of[[60,170,70,"#a9cbe8",.34],[330,130,85,"#a9cbe8",.3],[205,205,60,"#f2c9a4",.32],[-190,190,110,"#f2c9a4",.35],[620,180,120,"#a9cbe8",.3],[-330,90,80,"#a9cbe8",.3]])macchia(g,x,y,r,c,R,a);
@@ -1034,6 +1083,7 @@ const IMPREVISTI={
  lions:{dura:4.2,dopo:1.2,i:0,s:"Ma non era dipinto?",suono:"ruggito"},
  gerenzano:{dura:4.4,dopo:1.5,i:3,s:"Lo cercavamo dal 2009!",suono:"tubo"},
  lido:{dura:9,dopo:1.6,i:3,s:"Pedalò numero 7, tornare a riva!",suono:"vento"},
+ macolin:{dura:6.5,dopo:1.6,i:4,s:"Quella difende meglio di noi!",suono:"campana"},
  mare:{dura:4.4,suono:"vento"}
 };
 const VALE=5; // punti in classifica per ogni tiro segnato (x2 dal terzo di fila, x3 dal quinto); ogni secondo che avanza, come lo mostra il tabellone, vale 1; nella dimostrazione in spiaggia solo 5 a tiro
@@ -1111,7 +1161,7 @@ function imprevistoDietro(base){ // tra la parete e il pubblico
   const e=Math.min(1,t*6)*Math.min(1,(3.1-t)*5),sq=t%1.5<.9,tr=sq&&!calm?Math.sin(t*70)*.09:0;cx.save();cx.translate(326,166);cx.scale(1.15*e,1.15*e);if(sq){cx.strokeStyle="#ffe45c";cx.lineCap="round";cx.lineWidth=2.6;for(const d of[-1,1])for(const a of[-.5,0,.5])seg(cx,[d*Math.cos(a)*24,-6+Math.sin(a)*22],[d*Math.cos(a)*32,-6+Math.sin(a)*30])}
   cx.fillStyle="#d8322e";cx.beginPath();cx.moveTo(-17,13);cx.quadraticCurveTo(-15,-4,-8,-6);cx.lineTo(8,-6);cx.quadraticCurveTo(15,-4,17,13);cx.closePath();chinaFill(cx,1.8);cx.fillStyle="#fdfcf7";cx.beginPath();cx.arc(0,4,6.8,0,7);chinaFill(cx,1.2);cx.fillStyle=INK;for(let i=0;i<8;i++){const a=i*Math.PI/4;cx.beginPath();cx.arc(Math.cos(a)*4.4,4+Math.sin(a)*4.4,.95,0,7);cx.fill()}
   cx.translate(0,-10-(sq?2:0));cx.rotate(tr);cx.fillStyle="#d8322e";cx.beginPath();cx.moveTo(-20,5);cx.quadraticCurveTo(-21,-8,0,-8);cx.quadraticCurveTo(21,-8,20,5);cx.lineTo(10,5);cx.quadraticCurveTo(10,-1,0,-1);cx.quadraticCurveTo(-10,-1,-10,5);cx.closePath();chinaFill(cx,1.8);cx.restore()}
- if(evento.k==="kaohsiung")dragoFesta(t);
+ if(evento.k==="kaohsiung")dragoFesta(t);if(evento.k==="macolin")mucca(t);
  if(evento.k==="gerenzano"){ // dal tubo dell'aria casca un pallone perso da anni e rimbalza sulle teste
   const X=330,Y=46,S0=186;if(t<.6)for(let i=0;i<7;i++){cx.globalAlpha=.55*(1-t/.6);cx.fillStyle="#cfc9b4";cx.beginPath();cx.arc(X+Math.sin(i*2.7)*14*(.4+t),Y+4+t*34+i*2,3+i%3,0,7);cx.fill()}cx.globalAlpha=1;
   const u=t-.45;if(u>0){let y,x=X;if(u<.5)y=Y+(S0-Y)*(u/.5)**2;else{const w=u-.5,f=w%.55/.55;x=X+w*62;y=S0-4*34*f*(1-f)}
@@ -1179,7 +1229,7 @@ const VOCI={
  paloF:["SBOOONG! No, non è il brindisi.","Il bordo! Come il sale sul bicchiere."],
  mancaF:["Pulisco gli occhiali. No, è mancato.","Il pannello è quello senza le lucine!"],
  fineF:["Dai che il vino si scalda!","Ancora poco e si mangia!","Muoviti, che mi cresce la barba!"],
-// ai Mondiali over 40
+// agli Europei over 40
  siO:["Punto! E adesso chi la raccoglie?","Che tiro! Domani lo sente la spalla.","Punto! Un minuto per il fiato!","Dieci anni dopo, stesso tiro!","Bravi! Chi ha portato la pomata?","Punto! Senza neanche gli occhiali!"],
  presaO:["Presa! Ha scricchiolato qualcosa.","Presa! Per rialzarsi serve una mano."],
  zonaO:["Vietato! Lo dice anche il fisioterapista!","La zona rossa è sempre quella. Da anni!"],
@@ -1389,7 +1439,7 @@ function scambia(){
  const q=dif.map(d=>[d.hx,d.hz,d.bx,d.bz,d.a]);
  dif.forEach((d,i)=>{[d.hx,d.hz,d.bx,d.bz,d.a]=q[(i+1)%q.length];d.cambio=1.6});
 }
-// ai Mondiali over 40, ogni tanto a qualcuno si blocca la schiena: per un po' non corre e non prende
+// agli Europei over 40, ogni tanto a qualcuno si blocca la schiena: per un po' non corre e non prende
 const ACCIACCO=3.2;let acciaccoA=0;
 function acciacca(dt){
  if(mode!=="play"||(acciaccoA-=dt)>0)return;
@@ -2230,7 +2280,7 @@ const riprendi=()=>{const q=ripresa;tot=q.tot;intro(q.li)};
 function campione(){
  balls=[];ready=null;sw=null;mode="festa";if(runCompleta)mem.set(modo().salva,null);$("hud").hidden=true;schermo();$("over").classList.add("festa");voce=null;evento=null;
  coriandoli=Array.from({length:calm?0:90},(_,i)=>({x:-40+Math.random()*(W+80),y:-Math.random()*H,v:70+Math.random()*90,f:Math.random()*6,c:["#d9463c","#fbc02f","#3a479c","#5fae6f","#6f9fd4"][i%5]}));
- el("h2","",L.over?"Campioni del mondo, con calma!":li>=DURO?"Campioni del mondo, sul serio!":"Campioni del mondo!");vignetta(L.chi,true,L.naz);
+ el("h2","",L.over?"Campioni d'Europa, con calma!":li>=DURO?"Campioni del mondo, sul serio!":"Campioni del mondo!");vignetta(L.chi,true,L.naz);
  preparaSfida("vinto");btnSfida();el("p","",L.f);el("p","compito",punti(tot));ripresa=null;if(L.over)btn("Un'altra, ma piano",apriOver,true);else modulo();affianca(L.over?btn("Livelli",()=>schermoLivelli()):li>=DURO?btn("10 anni dopo…",apriOver):btn("Ora sul serio",()=>scegli(MODI.serio)),btn("Menu",menu));folla(true);
 }
 function coppa(c){ // una coppa vera, con dentro la palla
@@ -2293,7 +2343,7 @@ const PRESE={ // la frecciata finale, diversa ogni volta
 let sfida="";
 function preparaSfida(k){ // k: perso, vinto, mare
  const q=PRESE[k],p=q[Math.floor(Math.random()*q.length)],n=x=>x+(x===1?" punto":" punti");
- const via=L.over?"ai Mondiali over 40":DOVE[modo().k][num(li)-1];
+ const via=L.over?"agli Europei over 40":DOVE[modo().k][num(li)-1];
  sfida=k==="mare"?"Beach Tchoukball Festival, il mattino dopo: "+n(pts)+". "+p:k==="vinto"?"Campione del mondo a TCHOUK: "+n(tot)+". "+p
   :!tot?"Zero punti a TCHOUK, fuori "+via+". Tu riesci a fare peggio?":"Ho fatto "+n(tot)+" a TCHOUK: fuori "+via+". "+p;
 }
