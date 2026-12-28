@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.79"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.80"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2124,11 +2124,16 @@ function intro(i){
  btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
 }
 function apriMare(){audio();runCompleta=false;ripresa=null;tot=0;tries=recordMare?5:0;intro(MARE)}
-function fineMare(){
- mode="intro";balls=[];ready=null;voce=null;evento=null;$("hud").hidden=true;schermo();
- el("h2","","Tutti in acqua!");vignetta(["amico","tu","amica"]);preparaSfida("mare");if(pts)btnSfida();
- el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));el("p","",(difese>=DIFESE_MAX?"Cinque difese di fila: partita finita. ":"")+"Il tuo record è "+recordMare+".");btn("Spritz e un'altra partita?",apriMare,true).focus();btn("Siediti al bar e guarda la classifica",()=>pts?salvaMare():classifica(null,"mare"));btn("Menu",menu);
+function fineMare(){ // prima i punti e il nome, poi la scelta
+ mode="intro";balls=[];ready=null;voce=null;evento=null;$("hud").hidden=true;preparaSfida("mare");
+ if(pts)salvaMare();else sceltaMare();
 }
+function sceltaMare(top){
+ schermo();el("h2","","Tutti in acqua!");vignetta(["amico","tu","amica"]);if(pts)btnSfida();
+ el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));if(top)el("p","","Salvato in classifica: "+nome+".");else if(!pts)el("p","",comeFinita());
+ btn("Spritz e un'altra partita?",apriMare,true).focus();btn("Siediti al bar e guarda la classifica",()=>classifica(top||null,"mare"));btn("Menu",menu);
+}
+const comeFinita=()=>(difese>=DIFESE_MAX?"Cinque difese di fila: partita finita. ":"")+"Il tuo record è "+recordMare+".";
 function apriPausa(){
  if(mode!=="play")return;
  mode="pausa";sw=null;schermo();
@@ -2191,7 +2196,7 @@ const salvata=(m=modo())=>{const q=mem.get(m.salva,null);return q&&Number.isInte
 const riprendiCarriera=(m=modo())=>{const q=salvata(m);if(!q)return carriera(m);runCompleta=true;ripresa=null;tot=q.tot;tries=5;intro(q.li)};
 const daCapo=(m=modo())=>{runCompleta=true;ripresa=null;tot=0;intro(m.da)};
 const SPENTA="Questa classifica non è ancora attiva: va aggiornato lo script nel foglio Google.";
-function modulo(mare){ // salvataggio in classifica (solo per partite iniziate da Livello 1, oppure i punti di Rimini)
+function modulo(mare,dopo){ // salvataggio in classifica (solo per partite iniziate da Livello 1, oppure i punti di Rimini)
  const g=mare?"mare":modo().k,dati={nome:"",punti:mare?pts:tot,livello:mare?0:num(li)};
  if(!mare&&tot>0&&!runCompleta){
   el("p","note","Fuori classifica: conta solo la carriera, iniziata dal livello 1.");
@@ -2204,7 +2209,7 @@ function modulo(mare){ // salvataggio in classifica (solo per partite iniziate d
    const n=inp.value.replace(/[^\p{L}\p{N} _.!-]/gu,"").replace(/^[-\s.]+/,"").trim().slice(0,14);
    if(!n){err.hidden=false;err.textContent="Scrivi un nome per entrare in classifica.";inp.focus();return}
    nome=n;mem.set("sbam-nome",n);dati.nome=n;b.disabled=true;b.textContent="Salvo…";err.hidden=true;
-   try{const top=await salva(dati,g);if(b.isConnected)classifica(top,g)}
+   try{const top=await salva(dati,g);if(b.isConnected)dopo?dopo(top):classifica(top,g)}
    catch(x){b.disabled=false;b.textContent="Riprova a salvare";err.hidden=false;err.textContent=x.message==="vecchio"?SPENTA:"Punteggio non salvato: la classifica non risponde. Controlla la connessione e riprova."}
   },true);inp.onkeydown=e=>{if(e.key==="Enter"&&!b.disabled)b.click()};
  }
@@ -2233,8 +2238,8 @@ async function mandaSfida(b){
  const c=document.createElement("textarea");c.className="copia";c.readOnly=true;c.value=t;c.setAttribute("aria-label","Messaggio da copiare");b.closest("#card").append(c);c.focus();c.select();
 }
 const btnSfida=()=>{if(!CONDIVIDI)return;const b=btn("Fallo sapere a tutti",()=>mandaSfida(b));b.classList.add("dillo");return b};
-function salvaMare(){ // il nome si scrive in una schermata a parte
- schermo();el("h2","","Il re di Viserba");el("div","big",pts);el("p","",(pts===1?"punto":"punti")+", con un livido e nessun ricordo.");modulo(true);affianca(btn("Classifica",()=>classifica(null,"mare")),btn("Menu",menu));
+function salvaMare(){
+ schermo();el("h2","","Il re di Viserba");el("div","big",pts);el("p","",(pts===1?"punto":"punti")+", con un livido e nessun ricordo.");el("p","",comeFinita());modulo(true,sceltaMare);btn("Non salvare",()=>sceltaMare());
 }
 async function classifica(top,g=li===MARE?"mare":modo().k){
  const mare=g==="mare",m=MODI[g];mode="menu";sw=null;$("hud").hidden=true;schermo();el("h2","",mare?"Il re di Viserba":"Classifica");
