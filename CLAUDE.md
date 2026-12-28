@@ -6,6 +6,9 @@
 ## Il progetto
 - index.html è tutto il gioco, in un solo file.
 - classifica.gs è lo script per la classifica su Google Fogli.
+  Rifiuta i nomi con parolacce; altre parole si aggiungono nella scheda "Parole vietate" del foglio.
+  Nomi: almeno tre lettere o numeri, e ognuno è del primo telefono che lo usa ("tchouk-codice" nel gioco,
+  colonna "Codice" nel foglio). Per liberare un nome si svuota quella casella.
 - Il gioco è online su https://ariobeep.github.io/tchouk/ :
   quello che si carica su "main" lo vedono subito tutti.
 

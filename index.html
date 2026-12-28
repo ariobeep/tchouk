@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.93"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.94"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2111,6 +2111,7 @@ $("mute").onclick=()=>{
 /* ---------- Classifica e salvataggi ---------- */
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
 let nome=mem.get("sbam-nome",mem.get("ciuff-nome",""));
+let codice=mem.get("tchouk-codice","");if(!codice){codice="k"+[...crypto.getRandomValues(new Uint8Array(12))].map(n=>n.toString(16).padStart(2,"0")).join("");mem.set("tchouk-codice",codice)} // riconosce il telefono: il nome in classifica resta suo
 const TOP={sport:mem.get("sbam-top",[]),serio:mem.get("tchouk-top-serio",[]),mare:mem.get("tchouk-mare-top",[])}; // punteggi di questo dispositivo
 recordMare=Number(mem.get("tchouk-mare",0))||0;
 for(const m of Object.values(MODI))m.aperti=PROVA?m.liv.length:Math.max(1,Math.min(m.liv.length,Number(mem.get(m.max,1))||1));
@@ -2128,7 +2129,7 @@ async function chiama(dati,g){
  }finally{clearTimeout(to)}
 }
 async function salva(d,g){
- if(online())return chiama({...d,gara:GARA(g)},g);
+ if(online())return chiama({...d,codice,gara:GARA(g)},g);
  const top=TOP[g],i=top.findIndex(r=>r.nome.toLowerCase()===d.nome.toLowerCase()),v={nome:d.nome,punti:d.punti,...(g==="mare"?{}:{livello:d.livello})};
  if(i<0)top.push(v);else if(d.punti>top[i].punti)top[i]=v;
  TOP[g]=top.sort((a,b)=>b.punti-a.punti).slice(0,20);mem.set(g==="mare"?"tchouk-mare-top":MODI[g].top,TOP[g]);return TOP[g];
@@ -2349,9 +2350,10 @@ function modulo(mare,dopo){ // salvataggio in classifica (solo per partite inizi
   const b=btn("Salva punteggio",async()=>{
    const n=inp.value.replace(/[^\p{L}\p{N} _.!-]/gu,"").replace(/^[-\s.]+/,"").trim().slice(0,14);
    if(!n){err.hidden=false;err.textContent="Scrivi un nome per entrare in classifica.";inp.focus();return}
+   if(n.normalize("NFD").replace(/[^\p{L}\p{N}]/gu,"").length<3){err.hidden=false;err.textContent="Servono almeno tre lettere o numeri.";inp.focus();return}
    nome=n;mem.set("sbam-nome",n);dati.nome=n;b.disabled=true;b.textContent="Salvo…";err.hidden=true;
    try{const top=await salva(dati,g);if(b.isConnected)dopo?dopo(top):classifica(top,g)}
-   catch(x){b.disabled=false;b.textContent="Riprova a salvare";err.hidden=false;err.textContent=x.message==="vecchio"?SPENTA:"Punteggio non salvato: la classifica non risponde. Controlla la connessione e riprova."}
+   catch(x){b.disabled=false;b.textContent="Riprova a salvare";err.hidden=false;err.textContent=x.message==="vecchio"?SPENTA:x.message==="occupato"?"Questo nome è già di qualcun altro: aggiungi l'iniziale del cognome.":x.message==="nome"?"Questo nome in classifica non può entrare: scegline un altro.":"Punteggio non salvato: la classifica non risponde. Controlla la connessione e riprova."}
   },true);inp.onkeydown=e=>{if(e.key==="Enter"&&!b.disabled)b.click()};
  }
 }
