@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.64"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.65"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -388,6 +388,20 @@ function sfondoOratorio(g,base,R,q){
  // cinesini dimenticati a bordo campo
  for(const [x,z,c] of[[-2.15,6.6,"#f0f3df"],[2.1,7.2,"#e8573f"],[2.15,5.6,"#f0f3df"]]){const [X,Y]=q(x,z);g.beginPath();g.moveTo(X-11,Y);g.quadraticCurveTo(X-6,Y-8,X,Y-8);g.quadraticCurveTo(X+6,Y-8,X+11,Y);g.quadraticCurveTo(X,Y+4,X-11,Y);g.fillStyle=c;g.fill();g.strokeStyle=INK;g.lineWidth=1.3;g.stroke()}
 }
+// lo striscione del primo campionato, appeso al PalaDozio (il disegno è nelle misure dell'originale, poi rimpicciolito)
+function striscione2007(g,x,y,w,h){
+ const V="#4fae57",U="#66409a",giu=[[x+3,y+3],[x+w-3,y+3]];g.save();g.lineCap=g.lineJoin="round";
+ g.strokeStyle=INK;g.lineWidth=1.3;for(const [i,[a,b]] of giu.entries())seg(g,[a,b],[a+(i?5:-5),92]);
+ const telo=()=>{g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+w/2,y+4,x+w,y);g.lineTo(x+w-1,y+h);g.quadraticCurveTo(x+w/2,y+h+4,x+1,y+h);g.closePath()};
+ g.save();g.translate(3,3);telo();g.fillStyle="#20242f2e";g.fill();g.restore();telo();g.fillStyle="#fffefa";chinaFill(g,1.5);
+ for(const [a,b] of giu){g.fillStyle="#8d95ad";g.beginPath();g.arc(a,b,1.4,0,7);g.fill()}
+ const k=(w-26)/812;g.translate(x+13,y+(h-354*k)/2+2);g.scale(k,k);g.translate(-164,-16);
+ g.fillStyle=V;poly(g,[[165,78],[205,66],[228,45],[238,20],[260,18],[260,338],[199,346],[199,102],[165,106]]);g.fill();
+ const scr=(t,X,Y,l,f,c,z)=>{g.save();g.translate(X,Y);g.font=f;g.textAlign="left";g.textBaseline="alphabetic";g.scale(l/Math.max(1,g.measureText(t).width),1);g.fillStyle=g.strokeStyle=c;if(z){g.lineWidth=z;g.strokeText(t,0,0)}g.fillText(t,0,0);g.restore()};
+ const S='Georgia,"Noto Serif","Times New Roman",serif';scr("campionato di",280,86,662,"italic 700 98px "+S,U,3);scr("2007",284,336,326,"italic 700 128px "+S,U,3);
+ scr("TCHOUKBALL",330,220,640,"800 150px "+TESTO,V,17);
+ g.beginPath();for(let i=0;i<36;i++){const a=i*Math.PI/18,r=i%2?42:60;g.lineTo(265+Math.cos(a)*r,150+Math.sin(a)*r)}g.closePath();g.strokeStyle="#fffefa";g.lineWidth=15;g.stroke();g.fillStyle=U;g.fill();g.restore();
+}
 // PalaDozio di Saronno: parete bianca con i pilastri di cemento, tribuna blu e arancio con un foglio su ogni posto, vetrate, parquet bordato di blu e giallo
 function sfondoDozio(g,base,R,q){
  const quad=(x,y,w,h,c,a=.92,l=1.3)=>{g.save();g.globalAlpha=a;g.fillStyle=c;g.fillRect(x,y,w,h);g.restore();lava(g,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,R,{a:a*.8,sb:.7});for(const [u,v] of[[[x,y],[x+w,y]],[[x+w,y],[x+w,y+h]],[[x+w,y+h],[x,y+h]],[[x,y+h],[x,y]]])tratto(g,u,v,R,l,INK,1)};
@@ -401,6 +415,7 @@ function sfondoDozio(g,base,R,q){
  for(let i=0;i<9;i++)macchia(g,-430+i*170,120+R()*140,40+R()*30,i%2?"#dcdcd6":"#e9e2d0",R,.3);
  tratto(g,[-900,92],[1320,92],R,2);
  for(const x of[282,404,526,648])quad(x,92,17,base-92,"#a7abb0",.9,1.5);
+ striscione2007(g,120,101,154,62);
  // tabellone spento, vetrate azzurre, attaccapanni
  quad(312,104,62,26,"#23262f",.95,1.8);g.fillStyle="#d9463c";for(const x of[322,334,350,362])g.fillRect(x,111,7,12);
  for(const X of[312,430,560]){quad(X,204,76,base-204,"#4f9fd8",.9,1.8);for(const d of[4,41]){g.fillStyle="#d5edf8";g.fillRect(X+d,210,31,48);g.strokeStyle=INK;g.lineWidth=1.1;g.strokeRect(X+d,210,31,48);g.strokeStyle="#ffffffc0";g.lineWidth=2;seg(g,[X+d+5,238],[X+d+17,216])}tratto(g,[X+38,204],[X+38,base],R,1.4)}
