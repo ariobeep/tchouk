@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.72"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.73"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1011,7 +1011,7 @@ function rinforzo(){ // entra di corsa da sinistra, e gli altri due si spostano 
  dif.push({x,z,f:4.2,vx:0,vz:0,passo:2,presa:0,tuffo:0,tuffoDir:1,i:2});
  const liberi=[...IN_TRE.slice(0,2)];if(dif[0].x>dif[1].x)liberi.reverse();
  dif.forEach((d,i)=>{const [hx,hz,a]=i<2?liberi[i]:IN_TRE[2],[X,Z]=limitaDif(hx,hz);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a,cambio:1.6})});
- annuncio={s:"Arriva un altro compagno per difendere!",t:.3};
+ annuncio={s:"Arriva un altro compagno in difesa!",t:.3};
 }
 function smaltisci(dt){const m=Math.max(0,1-Math.floor(tiriMare/PASSO_TIRI)*.25);sbornia=Math.max(m,sbornia-dt*.25)}
 const barcolla=()=>L.segreto?sbornia*(Math.sin(clock*1.5)*.13+Math.sin(clock*2.7)*.04):0; // al mare la mira ondeggia: chi ha pazienza aspetta il momento giusto
