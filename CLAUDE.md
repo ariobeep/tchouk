@@ -84,6 +84,6 @@
 
 ## Icona e anteprima
 icona-*.png e manifest.webmanifest servono a "Aggiungi a schermata Home"; icona-android-*.png hanno più margine perché Android le ritaglia in tondo;
-se si cambia l'icona, alzare il ?3 nei link (index.html e manifest);
-sull'icona c'è scritto TCHOUK?! (non nella 32, troppo piccola); anteprima.jpg è l'immagine che appare
+se si cambia l'icona, alzare il ?4 nei link (index.html e manifest);
+sull'icona c'è scritto TCHOUK?! e la palla è un misto dei quattro palloni, senza marche (non nella 32, troppo piccola); anteprima.jpg è l'immagine che appare
 mandando il link. Il gioco resta tutto in index.html e funziona anche senza questi file.
