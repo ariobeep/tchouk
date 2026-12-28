@@ -29,6 +29,8 @@ function doPost(e) {
     // Per liberare un nome (telefono nuovo) basta svuotare la casella "Codice" nelle sue righe.
     const codice = String(d.codice || "").replace(/[^a-z0-9]/g, "").slice(0, 40);
     if (occupato(nome, codice)) return rispondi({ ok: false, errore: "occupato" });
+    // Durata della partita (ore:minuti:secondi): resta solo nel foglio, il gioco non la mostra
+    const secondi = Number(d.durata), durata = Number.isInteger(secondi) && secondi > 0 && secondi < 360000 ? secondi / 86400 : "";
     const f = foglio(gara);
     const righe = f.getDataRange().getValues();
     let r = -1;
@@ -39,7 +41,8 @@ function doPost(e) {
     if (r < 0 || punti > Number(righe[r][1])) {
       const n = r < 0 ? righe.length + 1 : r + 1;
       f.getRange(n, 1).setNumberFormat("@");
-      f.getRange(n, 1, 1, 5).setValues([[nome, punti, rimini ? "" : livello, new Date(), codice]]);
+      f.getRange(n, 6).setNumberFormat("[h]:mm:ss");
+      f.getRange(n, 1, 1, 6).setValues([[nome, punti, rimini ? "" : livello, new Date(), codice, durata]]);
     } else if (!righe[r][4]) {
       f.getRange(r + 1, 5, 1, 1).setValues([[codice]]);
     }
@@ -61,7 +64,7 @@ function foglio(gara) {
   let f = ss.getSheetByName(SCHEDE[gara]);
   if (!f) {
     f = ss.insertSheet(SCHEDE[gara]);
-    f.appendRow(gara === "rimini" ? ["Nome", "Punti", "", "Data", "Codice"] : ["Nome", "Punti", "Livello", "Data", "Codice"]);
+    f.appendRow(gara === "rimini" ? ["Nome", "Punti", "", "Data", "Codice", "Durata"] : ["Nome", "Punti", "Livello", "Data", "Codice", "Durata"]);
   }
   return f;
 }

@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.94"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.95"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1500,6 +1500,7 @@ function battito(s){ // il tempo pulsa, sempre più forte
 function tick(dt){
  if(mode==="pausa")return;
  if(L.segreto)smaltisci(dt);
+ if(mode==="play"||mode==="vinto"||mode==="buzzer")giocato+=dt;
  clock+=dt;for(const b of balls)passo(b,dt*1.15);balls=balls.filter(b=>!b.via);difendi(dt*1.15);
  if(mode==="play"&&!L.segreto){
   time-=dt;const s=Math.ceil(time);
@@ -2256,17 +2257,18 @@ function schermoLivelli(m=modo()){
  if(m===MODI.serio&&overAperto){const b=document.createElement("button"),t=document.createElement("b"),u=document.createElement("small");b.type="button";b.className="lvbtn segreto";t.textContent=SOPRA40.n;u.textContent="Livello segreto · Obiettivo: "+SOPRA40.t+" tiri";b.append(t,u);b.onclick=apriOver;grid.append(b)}
  btn("Menu",menu);
 }
+let giocato=0; // secondi giocati davvero in questa partita, senza pause e schermate: vanno solo nel foglio
 let ripresa=null; // da dove si può ripartire: livello, punti di partenza, testo del pulsante
 function intro(i){
  if(ripresa&&i!==ripresa.li)ripresa=null;totInizio=tot;bonus=0;coriandoli=[];
- li=i;L=livello(i);tiriMare=0;sbornia=1;annuncio=null;if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
+ li=i;L=livello(i);tiriMare=0;sbornia=1;annuncio=null;if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot,sec:Math.round(giocato)});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
  $("hud").hidden=false;hud();schermo();
  difese=0;
  if(L.segreto){el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
  else{el("p","",titolo(i)+(runCompleta?"":" · Fuori classifica"));el("h2","",L.n);if(L.posto)el("p","posto",L.posto);vignetta(L.chi,false,L.naz);el("p","",L.d);el("p","compito",(L.passa?"Falla prendere "+L.t+" volte":L.coni.length?"Colpisci "+L.t+" cinesini":"Segna "+L.t+" tiri")+" in 60 secondi");if(L.passa)el("p","","Ogni tiro preso vale 5 punti. Il tempo che avanza non conta.");else if(L.coni.length)el("p","","Ogni tiro segnato vale 5 punti, ogni secondo che avanza ne vale 1.")}
  btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
 }
-function apriMare(){audio();runCompleta=false;ripresa=null;tot=0;tries=recordMare?5:0;intro(MARE)}
+function apriMare(){audio();giocato=0;runCompleta=false;ripresa=null;tot=0;tries=recordMare?5:0;intro(MARE)}
 function fineMare(){ // prima "Tutti in acqua!" con i punti e il nome, poi solo la scelta
  mode="intro";balls=[];ready=null;voce=null;evento=null;$("hud").hidden=true;schermo();preparaSfida("mare");
  el("h2","","Tutti in acqua!");vignetta(["amico","tu","amica"]);if(pts)btnSfida();
@@ -2335,11 +2337,11 @@ function fine(){
 const carriera=(m=modo())=>{tries=0;storia(m)};
 // la carriera si salva all'inizio di ogni livello, dal secondo in poi: chi chiude il gioco riparte da lì con i suoi punti
 const salvata=(m=modo())=>{const q=mem.get(m.salva,null);return q&&Number.isInteger(q.li)&&q.li>m.da&&q.li<m.da+m.liv.length&&Number.isInteger(q.tot)&&q.tot>=0?q:null};
-const riprendiCarriera=(m=modo())=>{const q=salvata(m);if(!q)return carriera(m);runCompleta=true;ripresa=null;tot=q.tot;tries=5;intro(q.li)};
-const daCapo=(m=modo())=>{runCompleta=true;ripresa=null;tot=0;intro(m.da)};
+const riprendiCarriera=(m=modo())=>{const q=salvata(m);if(!q)return carriera(m);runCompleta=true;ripresa=null;tot=q.tot;giocato=Number(q.sec)||0;tries=5;intro(q.li)};
+const daCapo=(m=modo())=>{runCompleta=true;ripresa=null;tot=0;giocato=0;intro(m.da)};
 const SPENTA="Questa classifica non è ancora attiva: va aggiornato lo script nel foglio Google.";
 function modulo(mare,dopo){ // salvataggio in classifica (solo per partite iniziate da Livello 1, oppure i punti di Rimini)
- const g=mare?"mare":modo().k,dati={nome:"",punti:mare?pts:tot,livello:mare?0:num(li)};
+ const g=mare?"mare":modo().k,dati={nome:"",punti:mare?pts:tot,livello:mare?0:num(li),durata:Math.round(giocato)};
  if(!mare&&tot>0&&!runCompleta){
   el("p","note","Fuori classifica: conta solo la carriera, iniziata dal livello 1.");
   return;
