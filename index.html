@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.62"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.63"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -979,7 +979,7 @@ const IMPREVISTI={
  limbiate:{dura:4.4,dopo:1.4,i:4,s:"Chi ha chiamato l'892?",suono:"telefono"},
  lions:{dura:4.2,dopo:1.2,i:0,s:"Ma non era dipinto?",suono:"ruggito"},
  gerenzano:{dura:4.4,dopo:1.5,i:3,s:"Lo cercavamo dal 2009!",suono:"tubo"},
- lido:{dura:6,dopo:1.6,i:3,s:"Pedalò numero 7, tornare a riva!",suono:"vento"},
+ lido:{dura:9,dopo:1.6,i:3,s:"Pedalò numero 7, tornare a riva!",suono:"vento"},
  mare:{dura:4.4,suono:"vento"}
 };
 const VALE=5; // punti in classifica per ogni tiro segnato (x2 dal terzo di fila, x3 dal quinto); ogni secondo che avanza, come lo mostra il tabellone, vale 1; nella dimostrazione in spiaggia solo 5 a tiro
@@ -990,7 +990,7 @@ const SVEGLIA=["PRIMO CAFFÈ!","SECONDO CAFFÈ!","PIADINA!","MENTE LUCIDA!"],VEL
 function smaltisci(dt){const m=Math.max(0,1-Math.floor(tiriMare/PASSO_TIRI)*.25);sbornia=Math.max(m,sbornia-dt*.25)}
 const barcolla=()=>L.segreto?sbornia*(Math.sin(clock*1.5)*.13+Math.sin(clock*2.7)*.04):0; // al mare la mira ondeggia: chi ha pazienza aspetta il momento giusto
 let evento=null,eventoA=Infinity; // evento in corso; istante in cui parte il prossimo
-function preparaImprevisto(){evento=null;eventoA=!calm&&IMPREVISTI[L.amb]&&(L.segreto||Math.random()<.7)?clock+7+Math.random()*14:Infinity} // una volta sola per livello, e non sempre; a Rimini, dove il tempo non finisce, ogni tanto ritorna
+function preparaImprevisto(){evento=null;eventoA=!calm&&IMPREVISTI[L.amb]&&(L.segreto||L.sabbia||Math.random()<.7)?clock+(L.sabbia?5+Math.random()*5:7+Math.random()*14):Infinity} // una volta sola per livello, e non sempre (il pedalò sì, e presto); a Rimini, dove il tempo non finisce, ogni tanto ritorna
 function passaImprevisto(dt){
  if(evento){const e=evento,c=IMPREVISTI[e.k];e.t+=dt;if(c.s&&!e.detto&&e.t>c.dopo&&!voce){e.detto=1;voce={s:c.s,t:0,i:c.i};muta=Math.max(muta,5)}if(e.t>c.dura)evento=null}
  else if(mode==="play"&&clock>eventoA&&time>8&&(li||tries>1||li>=DURO)){eventoA=L.segreto?clock+30+Math.random()*30:Infinity;evento={k:L.amb,t:0};const q=IMPREVISTI[L.amb].suono;if(q)suona(q)}
@@ -1049,11 +1049,14 @@ function imprevistoDietro(base){ // tra la parete e il pubblico
   const X=330,Y=46,S0=186;if(t<.6)for(let i=0;i<7;i++){cx.globalAlpha=.55*(1-t/.6);cx.fillStyle="#cfc9b4";cx.beginPath();cx.arc(X+Math.sin(i*2.7)*14*(.4+t),Y+4+t*34+i*2,3+i%3,0,7);cx.fill()}cx.globalAlpha=1;
   const u=t-.45;if(u>0){let y,x=X;if(u<.5)y=Y+(S0-Y)*(u/.5)**2;else{const w=u-.5,f=w%.55/.55;x=X+w*62;y=S0-4*34*f*(1-f)}
    cx.save();cx.translate(x,y);cx.rotate(u*5);cx.fillStyle="#b7a58a";cx.beginPath();cx.arc(0,0,9,0,7);chinaFill(cx,1.6);cx.strokeStyle=INK;cx.lineWidth=1.1;cx.beginPath();cx.arc(-9,0,9,-.9,.9);cx.stroke();cx.beginPath();cx.arc(9,0,9,Math.PI-.9,Math.PI+.9);cx.stroke();cx.strokeStyle="#8d8674";cx.lineWidth=.9;for(let i=-1;i<2;i++)seg(cx,[-4,i*3-4],[3,i*3-6]);cx.restore()}}
- if(evento.k==="lido"){ // un pedalò attraversa il mare, senza fretta
-  const x=-60+t/6*(W+120),y=170+Math.sin(t*3)*1.6;cx.save();cx.translate(x,y);cx.rotate(Math.sin(t*2.4)*.04);cx.lineCap="round";
-  for(const [X,c,m] of[[-7,"#8d5a2b","#f0b52c"],[7,"#3a2417","#d8402c"]]){cx.fillStyle=m;cx.beginPath();cx.roundRect(X-5,-15,10,12,4);chinaFill(cx,1.2);cx.fillStyle="#e9b48c";cx.beginPath();cx.arc(X,-20,5,0,7);chinaFill(cx,1.2);cx.fillStyle=c;cx.beginPath();cx.arc(X,-21.5,5,Math.PI,0);chinaFill(cx,1.1)}
-  cx.fillStyle="#fdfcf7";cx.beginPath();cx.moveTo(-28,-5);cx.lineTo(28,-5);cx.quadraticCurveTo(27,5,20,5);cx.lineTo(-22,5);cx.quadraticCurveTo(-28,3,-28,-5);cx.closePath();chinaFill(cx,1.5);cx.fillStyle="#d8402c";cx.fillRect(-25,-2,49,2.6);
-  cx.strokeStyle="#f4fbfd";cx.lineWidth=2;for(let i=0;i<3;i++)seg(cx,[-34-i*11,5+i%2*2],[-28-i*11,5+i%2*2]);cx.restore()}
+ if(evento.k==="lido"){ // il pedalò numero 7 attraversa il mare, senza fretta
+  const x=-90+t/9*(W+180),y=172+Math.sin(t*3)*1.6;cx.save();cx.translate(x,y);cx.rotate(Math.sin(t*2.4)*.035);cx.scale(1.15,1.15);cx.lineCap=cx.lineJoin="round";
+  cx.strokeStyle=INK;cx.lineWidth=1.3;seg(cx,[-24,-8],[-24,-29]);seg(cx,[-20,-8],[-20,-29]);for(const k of[-13,-18,-23])seg(cx,[-24,k],[-20,k]); // la scaletta dello scivolo
+  for(const [c,w] of[[INK,6.4],["#f0b52c",3.8]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(-23,-30);cx.quadraticCurveTo(-31,-24,-34,-14);cx.quadraticCurveTo(-36,-9,-41,-9);cx.stroke()}
+  for(const [X,c,m] of[[-3,"#8d5a2b","#f0b52c"],[11,"#3a2417","#3f9a68"]]){const g=Math.sin(t*7+X)*2;for(const [q,w] of[[INK,5],["#e9b48c",2.8]]){cx.strokeStyle=q;cx.lineWidth=w;cx.beginPath();cx.moveTo(X+1,-9);cx.lineTo(X+8,-12+g);cx.lineTo(X+11,-6+g*.6);cx.stroke()}cx.fillStyle="#d8402c";cx.beginPath();cx.roundRect(X-8,-17,4.5,12,2);chinaFill(cx,1.1);cx.fillStyle=m;cx.beginPath();cx.roundRect(X-5,-19,10,13,4);chinaFill(cx,1.2);cx.fillStyle="#e9b48c";cx.beginPath();cx.arc(X,-24,5,0,7);chinaFill(cx,1.2);cx.fillStyle=c;cx.beginPath();cx.arc(X,-25.5,5,Math.PI,0);chinaFill(cx,1.1)}
+  cx.fillStyle="#fdfcf7";cx.beginPath();cx.moveTo(-31,-7);cx.lineTo(27,-7);cx.quadraticCurveTo(34,-8,37,-13);cx.quadraticCurveTo(38,0,28,5);cx.lineTo(-27,5);cx.quadraticCurveTo(-33,2,-31,-7);cx.closePath();chinaFill(cx,1.5);cx.fillStyle="#2f7fd0";cx.fillRect(-29,1,58,2.6);
+  cx.fillStyle="#d8402c";cx.textAlign="center";cx.textBaseline="alphabetic";cx.font="800 9.5px "+TESTO;cx.fillText("7",-20,.6);
+  cx.strokeStyle="#f4fbfd";cx.lineWidth=2;for(let i=0;i<4;i++)seg(cx,[-42-i*11,4+i%2*2],[-36-i*11,4+i%2*2]);cx.restore()}
  if(evento.k==="mare"){const q=voloOmbrellone(t,base);if(q){const h=Math.min(1,(q[2]-q[1])/200);cx.fillStyle="rgba(32,36,47,"+(.22-.16*h)+")";cx.beginPath();cx.ellipse(q[0],q[2]+4,24-8*h,4-1.5*h,0,0,7);cx.fill();brillo(()=>ombrellone(q[0],q[1],t*4.2,.9),q[0],q[1],96,10,.5)}}
  if(evento.k==="benrath"){ // la rete divisoria scende da sola e poi risale
   const g=t<1.5?liscio(t/1.5):t<3.6?1:1-liscio((t-3.6)/1.5),y1=150+(base+26-150)*g,x0=284,x1=W+OX/S+30;
