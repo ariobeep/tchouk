@@ -61,6 +61,7 @@
   Mondo gialla e blu ai Mondiali di Ferrara,
   blu a fiori gialli in tutti gli altri livelli.
 - Chi gioca ha il numero 12.
+- In spiaggia (Pesaro e Rimini) tutti hanno le maniche corte.
 - Con la nazionale (livelli con naz) la squadra ha la divisa della foto: blu, riga verticale con tricolore
   e trattini bianchi, pantaloncini blu scuro, calzettoni blu.
 - Zia Erika: svizzera, sta a Forlì, bionda con i capelli
