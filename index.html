@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.81"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.82"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -109,6 +109,7 @@ textarea.copia{width:100%;min-height:90px;margin-top:10px;font:600 15px var(--te
 .festa #card p.posto{font-size:14.5px;margin:0 0 4px}
 @media(max-height:780px){body:has(#over.festa:not([hidden])) #top{display:none}#over.festa{padding-top:8px;padding-bottom:8px}.festa #card{padding:12px 20px}.festa .big{font-size:44px;margin:0}.festa #card p{margin-bottom:6px}}
 @media(max-height:680px){#card{padding:13px 20px 15px}#card .posto~.big{font-size:46px;line-height:1;margin:2px 0}#card .posto~.scena{margin-top:-4px;margin-bottom:4px}}
+#card .firma{font-size:14px;color:var(--dim);margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -2130,7 +2131,7 @@ function fineMare(){ // prima "Tutti in acqua!" con i punti e il nome, poi solo 
  el("p","","L'anno prossimo vai a letto presto. Lo dici ogni anno.");el("p","compito",punti(pts));el("p","",comeFinita());
  if(pts){modulo(true,sceltaMare);btn("Non salvare",()=>sceltaMare())}else bottoniMare();
 }
-function sceltaMare(top){schermo();el("h2","","E adesso?");if(top)el("p","","Salvato in classifica: "+nome+", "+punti(pts)+".");bottoniMare(top)}
+function sceltaMare(top){schermo();el("h2","","E adesso?");if(top)el("p","","Salvato in classifica: "+nome+", "+punti(pts)+".");bottoniMare(top);el("p","firma","Pensato troppo e male da Ario")}
 function bottoniMare(top){btn("Spritz e un'altra partita?",apriMare,true).focus();btn("Siediti al bar e guarda la classifica",()=>classifica(top||null,"mare"));btn("Menu",menu)}
 const comeFinita=()=>(difese>=DIFESE_MAX?"Cinque difese di fila: partita finita. ":"")+"Il tuo record è "+recordMare+".";
 function apriPausa(){
