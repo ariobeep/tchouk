@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.73"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.74"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -161,7 +161,7 @@ const DURO=20,num=i=>i%DURO+1,DURI={
  29:{n:"Mondiali",naz:1,posto:"Kaohsiung",amb:"kaohsiung",chiara:1,maglia:"taipei",arbitro:true,pub:18,f:"E pensare che volevi solo prendere il sole. A Kaohsiung ti chiedono l'autografo, in ufficio ti chiedono dov'eri lunedì. Chiara dice solo: «Finalmente».",d:"Mondiali a Kaohsiung: Italia con Chinese Taipei, in casa dei più forti. Il palazzetto è pieno, e sono venuti tutti apposta per il tchoukball. In campo difendono in tre, e a ogni tiro si scambiano di posto.",chi:["mister","amica","tu","amico"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.45],[0,2.2,.65],[.7,4.6,.45]],vel:.8,scambio:1}
 };
 // Rimini, alternativa alla carriera: un passatempo, senza tempo, senza obiettivo e fuori classifica
-const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:3,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1,
+const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:3,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1.5,
  d:"Ieri sera hai bevuto, hai un livido e non sai perché. Vedi tutto un po' sfocato. Ogni tanto i compagni ti offrono un caffè e vedi meglio. Purtroppo lo bevono anche quelli che difendono."};
 // le due carriere: "da" è il numero interno del primo livello, il resto dice dove si salva
 const PROVA=false; // true solo per le prove: tutti i livelli aperti. Online resta false
@@ -1001,10 +1001,12 @@ const IMPREVISTI={
 const VALE=5; // punti in classifica per ogni tiro segnato (x2 dal terzo di fila, x3 dal quinto); ogni secondo che avanza, come lo mostra il tabellone, vale 1; nella dimostrazione in spiaggia solo 5 a tiro
 let filaMax=0,recordMare=0;
 // a Rimini la sbornia passa: ogni PASSO_TIRI tiri si vede meglio e la mira ondeggia meno.
-// La difesa invece migliora con i punti: ogni 5 corre di più, fino a VEL_MAX, e a 15 entra in campo il terzo difensore
+// La difesa invece migliora con i punti: ogni 5 si fa scappare meno palle, fino a 30. A PUNTI_TERZO entra il terzo difensore,
+// a PUNTI_GINEVRA si tira a turno dai due angoli, a PUNTI_MONDIALI chi difende si scambia di posto a ogni palla
 let annuncio=null,tiriMare=0,sbornia=1; // 1: appena svegli, 0: del tutto lucidi
-const SVEGLIA=["Per riprenderti, ecco un caffè!","Per migliorare, un altro caffè!","Per lo stomaco, ecco una piadina!","Ecco, adesso hai la mente lucida!"],PASSO_TIRI=5,PASSO_PUNTI=5,PUNTI_TERZO=15,VEL_PASSO=.2,VEL_MAX=2.8,VEL_TERZO=.5;
-const inTre=()=>L.segreto&&dif.length>2,velMare=()=>Math.min(VEL_MAX,L.vel+VEL_PASSO*Math.floor(pts/PASSO_PUNTI)+(inTre()?VEL_TERZO:0));
+const SVEGLIA=["Per riprenderti, ecco un caffè!","Per migliorare, un altro caffè!","Per lo stomaco, ecco una piadina!","Ecco, adesso hai la mente lucida!"],PASSO_TIRI=5,PASSO_PUNTI=5,PUNTI_TERZO=10,PUNTI_GINEVRA=20,PUNTI_MONDIALI=30,MANI_MOLLI=[.45,.35,.3,.22,.15,.08,0]; // quante palle scappano di mano, ogni 5 punti
+const mareDa=n=>L.segreto&&pts>=n,maniMolli=()=>MANI_MOLLI[Math.min(MANI_MOLLI.length-1,Math.floor(pts/PASSO_PUNTI))];
+const inTre=()=>L.segreto&&dif.length>2;
 const IN_TRE=[[-.95,4,.3],[.95,4,.3],[0,2.4,.4]]; // in tre ognuno copre la sua parte: uno a sinistra, uno a destra, uno in mezzo
 function rinforzo(){ // entra di corsa da sinistra, e gli altri due si spostano per fare posto
  const [x,z]=limitaDif(-9,2.4);
@@ -1174,8 +1176,8 @@ function urla(k,subito){if(L.segreto||!L.pub&&!VOCE_CUSTODE.includes(k)||!subito
 let L=livello(0),li=0,mode="menu",time=0,clock=0,pts=0,tot=0,combo=0,penT=0,balls=[],dif=[],coni=[],ready=null,pops=[],segni=[],grace=0,tries=0,lastSec=0,colpo={t:9,x:0,y:0,f:0},scossa=0,totInizio=0,bonus=0,coriandoli=[],gesto={k:"",t:9},runCompleta=true;
 const molCorrente=()=>L.segreto||L.passa?1:combo>=5?3:combo>=3?2:1;
 const newBall=()=>{
- const x=L.latoAngolo?(tries%2?1:-1)*1.15:L.lato?(tries%2?1:-1)*.8:0;
- const z=L.latoAngolo?.65:.2;
+ const angolo=L.latoAngolo||mareDa(PUNTI_GINEVRA),x=angolo?(tries%2?1:-1)*1.15:L.lato?(tries%2?1:-1)*.8:0;
+ const z=angolo?.65:.2;
  return{x,y:.62,z,vx:0,vy:0,vz:0,wx:0,wy:0,wz:0,o:[[1,0,0],[0,.9,-.43],[0,.43,.9]],sq:0,sa:0,sf:0,fase:"pronta",t:0,age:0,yp:YP,zp:ZP,vp:0};
 };
 function limitaDif(x,z){
@@ -1300,7 +1302,7 @@ function passo(b,dt){
   }else{b.fase="morta";b.t=0;esito(b,"manca",b.x,ZP)}
  }
  if(b.fase==="rimbalzo"&&b.vy<0&&b.y<.95)for(const d of dif)if(!d.presa&&!b.scappata&&Math.hypot(b.x-d.x,b.z-d.z)<(L.passa?R_PRESA:.4)){
-  if(L.segreto&&Math.random()<.55){ // al mare la palla scivola spesso dalle mani
+  if(L.segreto&&Math.random()<maniMolli()){ // al mare la palla scivola dalle mani, ma sempre meno
    d.presa=.4;b.scappata=1;b.vx=-(Math.sign(b.x)||1)*(.4+Math.random()*.6);b.vz=-.4-Math.random()*.6;b.vy=2.3;b.t=0;const h=b.y-BR,q=(b.vy+Math.sqrt(b.vy*b.vy+2*G*Math.max(0,h)))/G;b.cx=b.x+b.vx*q;b.cz=b.z+b.vz*q;suona("presa",.5);pop("GLI È SCAPPATA!","#c96f00");return}
   d.presa=.55;b.fase="mano";b.d=d;b.t=0;if(L.passa)suona("presa",.6);esito(b,L.passa?"si":"presa",d.x,d.z);return}
  if(b.fase==="rimbalzo"&&b.vy<0&&b.y<.26)for(const c of coni)if(c.giu>.9&&Math.hypot(b.x-c.x,b.z-c.z)<R_CIN){ // cinesino colpito: salta via ed è punto
@@ -1331,13 +1333,13 @@ function scambia(){
 function difendi(dt){
  for(const c of coni){c.giu+=dt;const dx=c.tx-c.x,dz=c.tz-c.z,l=Math.hypot(dx,dz);c.va=l>.01&&c.giu>.6;if(c.va){const k=Math.min(1,3*dt/l);c.x+=dx*k;c.z+=dz*k}}
  const b=balls.find(q=>q.fase==="rimbalzo"),val=b&&!inZona(b.cx,b.cz)&&!fuoriCampo(b.cx,b.cz);
- let vicino=null;if(val&&b.t>(L.passa?.05:inTre()?.12:.22))vicino=dif.reduce((a,d)=>!a||Math.hypot(d.x-b.cx,d.z-b.cz)<Math.hypot(a.x-b.cx,a.z-b.cz)?d:a,null);
+ let vicino=null;if(val&&b.t>(L.passa?.05:L.segreto?.18:.22))vicino=dif.reduce((a,d)=>!a||Math.hypot(d.x-b.cx,d.z-b.cz)<Math.hypot(a.x-b.cx,a.z-b.cz)?d:a,null);
  for(const d of dif){
   d.presa=Math.max(0,d.presa-dt);d.cambio=Math.max(0,(d.cambio||0)-dt);
   const torna=dt*(inTre()?.2:.035);[d.bx,d.bz]=limitaDif(d.bx+(d.hx-d.bx)*torna,d.bz+(d.hz-d.bz)*torna);
   const corre=d===vicino;
   const [tx,tz]=limitaDif(corre?b.cx:d.bx+Math.sin(clock*.8+d.f)*d.a,corre?b.cz:d.bz);
-  const v=d.presa?0:corre?(L.segreto?velMare():L.vel)*(b.letto?SCATTO:1):d.cambio?1.9:L.passa?1.8:.75,dx=tx-d.x,dz=tz-d.z,l=Math.hypot(dx,dz),k=l>1e-3?Math.min(v,l/dt)/l:0;
+  const v=d.presa?0:corre?L.vel*(b.letto?SCATTO:1):d.cambio?1.9:L.passa?1.8:.75,dx=tx-d.x,dz=tz-d.z,l=Math.hypot(dx,dz),k=l>1e-3?Math.min(v,l/dt)/l:0;
   d.vx+=(dx*k-d.vx)*Math.min(1,dt*12);d.vz+=(dz*k-d.vz)*Math.min(1,dt*12);
   const ox=d.x,oz=d.z,[nx,nz]=limitaDif(d.x+d.vx*dt,d.z+d.vz*dt);
   d.x=nx;d.z=nz;
@@ -1376,7 +1378,7 @@ function tick(dt){
   if(time<=0){time=0;mode="buzzer";grace=2.6;ready=null;sw=null;aggiornaControlli();suona("sirena");hud()}
  }else if(mode==="vinto"){grace-=dt;if(grace<=0)fineLivello() // obiettivo raggiunto: un attimo di festa e il livello finisce
  }else if(mode==="buzzer"){grace-=dt;if(grace<=0||!balls.some(viva))fineLivello()}
- if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;if(L.scambio)scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncio={s:SVEGLIA[tiriMare/PASSO_TIRI-1],t:.8};else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3)rinforzo()}
+ if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncio={s:SVEGLIA[tiriMare/PASSO_TIRI-1],t:.8};else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3)rinforzo()}
  if(annuncio&&(annuncio.t-=dt)<=0){voce={s:annuncio.s,t:0,i:5};suona("sveglia");annuncio=null}
  colpo.t+=dt;gesto.t+=dt;scossa*=Math.exp(-5*dt);
  if(penT>0){penT=Math.max(0,penT-dt);const hp=$("hPen");hp.style.opacity=Math.min(1,penT*2.2);hp.style.transform="translate(-50%,"+(calm?0:(1.1-penT)*10)+"px)"}
