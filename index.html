@@ -11,7 +11,7 @@ const URL_CLASSIFICA = "";
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.68"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.69"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ html,body{height:100%;overflow:hidden;background:var(--carta);color:var(--ink);f
 #game{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #top{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:min(calc(100% - 12px),540px);z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:6px;pointer-events:none}
-#hud{position:relative;flex:1;min-width:0;padding:4px 14px 7px;background:#fbf8f0;border:2px solid var(--ink);border-radius:var(--storto);display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px}
+#hud{flex:1;min-width:0;padding:4px 14px 7px;background:#fbf8f0;border:2px solid var(--ink);border-radius:var(--storto);display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px}
 #hud small{display:block;font-size:13px;line-height:1.1;color:var(--dim);white-space:nowrap}
 #hud small.hot{color:var(--rosso);font-weight:700}
 #hud b{font:800 23px/1.1 var(--testo);font-variant-numeric:tabular-nums}
@@ -109,16 +109,6 @@ textarea.copia{width:100%;min-height:90px;margin-top:10px;font:600 15px var(--te
 .festa #card p.posto{font-size:14.5px;margin:0 0 4px}
 @media(max-height:780px){body:has(#over.festa:not([hidden])) #top{display:none}#over.festa{padding-top:8px;padding-bottom:8px}.festa #card{padding:12px 20px}.festa .big{font-size:44px;margin:0}.festa #card p{margin-bottom:6px}}
 @media(max-height:680px){#card{padding:13px 20px 15px}#card .posto~.big{font-size:46px;line-height:1;margin:2px 0}#card .posto~.scena{margin-top:-4px;margin-bottom:4px}}
-#caffe{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);display:flex;gap:10px}
-#caffe[hidden]{display:none}
-#caffe svg{width:30px;height:30px;display:block;overflow:visible;fill:#fbf8f0;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.38;transform-origin:50% 0}
-#caffe .t,#caffe .v,#caffe .f{fill:none}#caffe .v,#caffe .f{visibility:hidden}
-#caffe .on{opacity:1}#caffe .on .v,#caffe .on .f{visibility:visible}
-#caffe .on .p{fill:#fff}#caffe .on .f{stroke:#7a4524;stroke-width:3}
-#caffe .on .v2{fill:#6db04c}#caffe .on .d{fill:#f0cf8e}#caffe .m{stroke:#a8743a;stroke-width:2.2}#caffe .on .s{fill:#ffc93a}
-#caffe .ora{animation:offerto 1.5s ease-out}
-@keyframes offerto{0%{transform:scale(1)}18%{transform:scale(2.7) rotate(-9deg)}34%{transform:scale(2.3) rotate(7deg)}65%{transform:scale(2.4)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){#caffe .ora{animation:none}}
 </style>
 </head>
 <body>
@@ -129,7 +119,6 @@ textarea.copia{width:100%;min-height:90px;margin-top:10px;font:600 15px var(--te
 <div><small id="hLv"></small><b id="hPt"></b><div id="bar"><i></i></div></div>
 <div class="mid" id="hT"><small id="hEt">Tempo</small><b id="hTime"></b><span id="hPen" aria-hidden="true">-2s</span></div>
 <div class="end"><small id="hMol">Totale</small><b id="hTot"></b></div>
-<div id="caffe" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path class="v" d="M9 7q-1.6-2 0-4M13 7q-1.6-2 0-4"/><path class="t" d="M16.500 12.500h1.800a2.400 2.400 0 0 1 0 4.800h-2.600"/><path class="p" d="M4.500 10h12.500l-1.300 8.600q-.2 1.400-1.600 1.400h-6.700q-1.400 0-1.600-1.400z"/><path class="f" d="M6.600 12.900h8.300"/></svg><svg viewBox="0 0 24 24"><path class="v" d="M9 7q-1.6-2 0-4M13 7q-1.6-2 0-4"/><path class="t" d="M16.500 12.500h1.800a2.400 2.400 0 0 1 0 4.800h-2.600"/><path class="p" d="M4.500 10h12.500l-1.300 8.600q-.2 1.400-1.600 1.400h-6.700q-1.400 0-1.600-1.400z"/><path class="f" d="M6.600 12.900h8.300"/></svg><svg viewBox="0 0 24 24"><path class="v2" d="M1.800 17.500q-.8-2.600 1-4-.4-2.700 1.900-3.700.2-2.700 2.900-3 1.200-2.300 3.700-1.500 2.300-1.300 3.900.6 2.700-.1 3.300 2.400 2.500.8 2.300 3.500 2 1.300 1.200 5.700z"/><path class="d" d="M2.500 20.500q-.4-11.500 9.500-11.500t9.500 11.500q-9.500 1.200-19 0z"/><path class="m" d="M8 14.800h.1M12.500 12.800h.1M12 17.300h.1M16.500 15.800h.1"/></svg><svg viewBox="0 0 24 24"><path class="t" d="M12 1.800v2.700M12 19.500v2.700M1.800 12h2.700M19.500 12h2.700M4.800 4.800l1.900 1.900M17.300 17.300l1.900 1.900M4.800 19.200l1.900-1.900M17.300 6.700l1.900-1.900"/><circle class="s" cx="12" cy="12" r="5.200"/></svg></div>
 </div>
 <div id="topbtns">
 <button id="pausa" class="tbtn" type="button" hidden aria-label="Metti in pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg><span class="lbl">Pausa</span></button>
@@ -1012,8 +1001,7 @@ const VALE=5; // punti in classifica per ogni tiro segnato (x2 dal terzo di fila
 let filaMax=0,recordMare=0;
 // a Rimini la sbornia passa: ogni PASSO_TIRI tiri si vede meglio e la mira ondeggia meno, ma si svegliano anche i difensori
 let annuncio=null,tiriMare=0,sbornia=1; // 1: appena svegli, 0: del tutto lucidi
-let sveglio=0; // quanti disegni accesi sotto il pannello dei punti: caffè, caffè, piadina, sole
-const VEL_LUCIDI=1.8,PASSO_TIRI=5;
+const SVEGLIA=["Primo caffè!","Secondo caffè!","Piadina!","Mente lucida!"],VEL_LUCIDI=1.8,PASSO_TIRI=5;
 function smaltisci(dt){const m=Math.max(0,1-Math.floor(tiriMare/PASSO_TIRI)*.25);sbornia=Math.max(m,sbornia-dt*.25)}
 const barcolla=()=>L.segreto?sbornia*(Math.sin(clock*1.5)*.13+Math.sin(clock*2.7)*.04):0; // al mare la mira ondeggia: chi ha pazienza aspetta il momento giusto
 let evento=null,eventoA=Infinity; // evento in corso; istante in cui parte il prossimo
@@ -1101,7 +1089,7 @@ function imprevistoDavanti(base){ // la goccia e il secchio, davanti alla panchi
 function avviso(){ // unico spazio per le scritte: in alto, sopra il tabellone
  const aiuto=(li===0||li===DURO||L.segreto)&&tries<2&&mode==="play";if(!voce&&!aiuto)return;
  const a=aiuto?1:Math.min(1,voce.t*7,(2.8-voce.t)*4);if(a<=0)return;
- const s=aiuto?"Swipe verso il pannello":voce.s,y=L.segreto&&sveglio?132:114;
+ const s=aiuto?"Swipe verso il pannello":voce.s,y=114;
  cx.save();cx.globalAlpha=a;cx.font='800 16px '+TESTO;
  const f=aiuto||voce.i<0?0:40,m=cx.measureText(s).width;if(m>312)cx.font="800 "+16*312/m+"px "+TESTO; // le frasi lunghe si stringono un filo
  const l=Math.max(232,cx.measureText(s).width+f+34),x=W/2-l/2;
@@ -1377,8 +1365,8 @@ function tick(dt){
   if(time<=0){time=0;mode="buzzer";grace=2.6;ready=null;sw=null;aggiornaControlli();suona("sirena");hud()}
  }else if(mode==="vinto"){grace-=dt;if(grace<=0)fineLivello() // obiettivo raggiunto: un attimo di festa e il livello finisce
  }else if(mode==="buzzer"){grace-=dt;if(grace<=0||!balls.some(viva))fineLivello()}
- if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;if(L.scambio)scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&tiriMare/PASSO_TIRI<=4)annuncio={t:.8}}
- if(annuncio&&(annuncio.t-=dt)<=0){annuncio=null;sveglio=Math.min(4,Math.floor(tiriMare/PASSO_TIRI));caffe(true);suona("sveglia")}
+ if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;if(L.scambio)scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncio={s:SVEGLIA[tiriMare/PASSO_TIRI-1],t:.8}}
+ if(annuncio&&(annuncio.t-=dt)<=0){voce={s:annuncio.s,t:0,i:5};suona("sveglia");annuncio=null}
  colpo.t+=dt;gesto.t+=dt;scossa*=Math.exp(-5*dt);
  if(penT>0){penT=Math.max(0,penT-dt);const hp=$("hPen");hp.style.opacity=Math.min(1,penT*2.2);hp.style.transform="translate(-50%,"+(calm?0:(1.1-penT)*10)+"px)"}
  muta=Math.max(0,muta-dt);if(voce&&(voce.t+=dt)>2.8)voce=null;
@@ -1877,7 +1865,6 @@ function disegna(){
  for(const p of pops){cx.globalAlpha=Math.min(1,(1-p.t)*3);scritta(p.s,p.x,p.y-p.t*26,p.s.length>14?31:p.s.length>6?34:44,p.c)}cx.globalAlpha=1;
  for(const c of coriandoli){cx.save();cx.translate(c.x+Math.sin(c.f)*12,c.y);cx.rotate(c.f*.6);cx.scale(1,.35+.65*Math.abs(Math.cos(c.f)));cx.fillStyle=c.c;cx.strokeStyle=INK;cx.lineWidth=.8;cx.fillRect(-5,-3.5,10,7);cx.strokeRect(-5,-3.5,10,7);cx.restore()}
 }
-function caffe(ora){const e=$("caffe");e.hidden=!L.segreto||!sveglio;[...e.children].forEach((d,i)=>{d.classList.toggle("on",i<sveglio);d.classList.toggle("ora",!!ora&&i===sveglio-1)})}
 function hud(){
  const mol=molCorrente();
  $("hLv").textContent="Livello "+num(li);$("hPt").textContent=pts+" / "+L.t;$("hTot").textContent=tot;$("hTime").textContent=Math.ceil(time);
@@ -2102,7 +2089,7 @@ function schermoLivelli(m=modo()){
 let ripresa=null; // da dove si può ripartire: livello, punti di partenza, testo del pulsante
 function intro(i){
  if(ripresa&&i!==ripresa.li)ripresa=null;totInizio=tot;bonus=0;coriandoli=[];
- li=i;L=livello(i);tiriMare=0;sbornia=1;annuncio=null;sveglio=0;caffe();if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
+ li=i;L=livello(i);tiriMare=0;sbornia=1;annuncio=null;if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
  $("hud").hidden=false;hud();schermo();
  filaMax=0;
  if(L.segreto){el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Si gioca finché si sta in piedi. Per smettere, premi pausa.")}
