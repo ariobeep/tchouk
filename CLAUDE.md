@@ -118,3 +118,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Rimini: quando arriva il terzo in difesa (10 punti) piove per 3 tiri (`TIRI_PIOGGIA`), poi torna il sole. Quello con i fiori in testa dice «Con la pioggia io non gioco!» ed esce (`assente`): per quei tiri difendono in due, poi dice «Ha smesso? Allora rientro!», rientra e sono in tre.
 - Crediti: scritta "Credits o come si scrive" in fondo alla prima pagina, apre un foglio con i nomi (`CREDITI`). Solo nomi e frasi dati dall'autore, mai segnaposto.
 - Se si esce dal gioco durante i tiri (chiamata, altra app, schermo spento) va in pausa da solo.
+- Limbiate (892): tutti e tre con i baffi e i capelli corti e mossi, senza fascia: castano, nero, castano chiaro.

@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.165"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.166"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2163,11 +2163,12 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   cx.strokeStyle=ci;cx.lineWidth=1.1;for(const [x,y,a,b] of[[-9,-110,-10.4,-103],[-4.4,-112,-5,-104],[.6,-111.4,.4,-103],[5.2,-111.6,5.6,-104],[9.4,-109.6,10.4,-102.6],[-7.4,-100,-7.2,-94.6],[-2.2,-99.6,-2,-93.6],[3,-99.6,2.8,-93.6],[8,-100,7.6,-94.6]]){cx.beginPath();cx.moveTo(x,y);cx.lineTo(a,b);cx.stroke()}
   if(L.oliva&&d.i===1){cx.save();cx.clip(p);cx.fillStyle="#ecc866";for(const [x,w,y] of[[-10.4,2.6,-101],[-5.6,3,-96],[-.6,3,-99],[4.6,3,-95.6],[9.8,2.6,-101]]){cx.beginPath();cx.moveTo(x-w/2,-117);cx.lineTo(x+w/2,-117);cx.quadraticCurveTo(x+w/2+.4,-106,x*1.04,y);cx.quadraticCurveTo(x-w/2-.4,-106,x-w/2,-117);cx.fill()}cx.restore();cx.strokeStyle="#20242f";cx.lineWidth=l;cx.stroke(p)}
   cx.restore();return}
- if(M==="demo"){ // la dimostrazione: biondo, capelli corti leggermente mossi
+ if(M==="demo"||M==="892"){ // corti e leggermente mossi: la dimostrazione (biondo) e i tre di Limbiate (castano, nero, castano chiaro)
+  const [ca,ci]=M==="demo"?["#ecc866","#b08431"]:[["#6b4226","#3d2412"],["#231d1d","#74696c"],["#a87443","#6e4722"]][d.i%3];
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
-  cx.fillStyle="#ecc866";cx.beginPath();cx.moveTo(-13,-91.6);cx.quadraticCurveTo(-16.6,-94.4,-14.8,-98);cx.quadraticCurveTo(-16.8,-102,-13.4,-105);cx.quadraticCurveTo(-12.6,-109.6,-8,-110);cx.quadraticCurveTo(-4.6,-113.4,0,-111.8);cx.quadraticCurveTo(4.8,-113.4,8,-110);cx.quadraticCurveTo(12.8,-109.4,13.4,-105);cx.quadraticCurveTo(16.8,-102,14.8,-98);cx.quadraticCurveTo(16.6,-94.4,13,-91.6);
+  cx.fillStyle=ca;cx.beginPath();cx.moveTo(-13,-91.6);cx.quadraticCurveTo(-16.6,-94.4,-14.8,-98);cx.quadraticCurveTo(-16.8,-102,-13.4,-105);cx.quadraticCurveTo(-12.6,-109.6,-8,-110);cx.quadraticCurveTo(-4.6,-113.4,0,-111.8);cx.quadraticCurveTo(4.8,-113.4,8,-110);cx.quadraticCurveTo(12.8,-109.4,13.4,-105);cx.quadraticCurveTo(16.8,-102,14.8,-98);cx.quadraticCurveTo(16.6,-94.4,13,-91.6);
   cx.quadraticCurveTo(11,-87.4,7.6,-89.4);cx.quadraticCurveTo(4.8,-86,2.4,-88.8);cx.quadraticCurveTo(-.6,-85.8,-3,-88.8);cx.quadraticCurveTo(-5.8,-86,-8,-89.4);cx.quadraticCurveTo(-11.2,-87.4,-13,-91.6);cx.closePath();chinaFill(cx,l);
-  cx.strokeStyle="#b08431";cx.lineWidth=1.1;for(const x of[-8.4,-2.8,2.8,8.4]){cx.beginPath();cx.moveTo(x*.8,-107);cx.bezierCurveTo(x*.8+2.6,-103.6,x-2.6,-99.6,x,-96.6);cx.quadraticCurveTo(x+1.6,-94.4,x+.2,-92);cx.stroke()}
+  cx.strokeStyle=ci;cx.lineWidth=1.1;for(const x of[-8.4,-2.8,2.8,8.4]){cx.beginPath();cx.moveTo(x*.8,-107);cx.bezierCurveTo(x*.8+2.6,-103.6,x-2.6,-99.6,x,-96.6);cx.quadraticCurveTo(x+1.6,-94.4,x+.2,-92);cx.stroke()}
   cx.restore();return}
  if(M==="bianca"){ // Rimini: rasato biondo, con i fiori viola disegnati sulla testa e l'orecchino
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
