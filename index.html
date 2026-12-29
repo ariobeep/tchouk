@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.118"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.119"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -194,8 +194,18 @@ function resize(){
  S=Math.min(vw/W,vh/H)||1;OX=(vw-W*S)/2;OY=vh-H*S;
  fondali={};bg=null;sagome=null;
 }
+// Su certi telefoni il sistema svuota i disegni tenuti da parte (poca memoria, cambio di app): lo sfondo sparirebbe e le figure
+// lascerebbero la scia. Ogni tanto si guarda se lo sfondo c'è ancora; se non c'è, si rifanno tutti.
+let perso=false,controllo=0;const SPIA=Object.assign(document.createElement("canvas"),{width:1,height:1}).getContext("2d",{willReadFrequently:true});
+function sfondoVivo(){
+ try{SPIA.clearRect(0,0,1,1);SPIA.drawImage(bg,bg.width>>1,bg.height>>1,1,1,0,0,1,1);return SPIA.getImageData(0,0,1,1).data[3]>200}catch(_){return true}
+}
+function rifaiDisegni(){perso=false;fondali={};bg=null;sagome=null;figura=null;figuraDi="";nebbia=misto=null;for(const k in veline)delete veline[k];LUCE=creaLuce()}
+document.addEventListener("visibilitychange",()=>{controllo=0});addEventListener("pageshow",()=>{controllo=0});
 function fondale(k){
- if(!fondali[k]){bg=document.createElement("canvas");bg.width=cv.width;bg.height=cv.height;const g=bg.getContext("2d");g.setTransform(S*dpr,0,0,S*dpr,OX*dpr,OY*dpr);sfondo(g,k);fondali[k]=bg}
+ if(!fondali[k]){bg=document.createElement("canvas");bg.width=cv.width;bg.height=cv.height;const g=bg.getContext("2d");g.setTransform(S*dpr,0,0,S*dpr,OX*dpr,OY*dpr);sfondo(g,k);
+  const prima=Object.keys(fondali).pop();fondali=prima===undefined?{}:{[prima]:fondali[prima]};fondali[k]=bg; // se ne tengono due: la memoria dei telefoni è poca
+  for(const e of["contextlost","contextrestored"])bg.addEventListener(e,()=>{perso=true})}
  bg=fondali[k];
 }
 const seg=(g,a,b)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()};
@@ -1684,9 +1694,9 @@ function palla(b){
  }
  cx.drawImage(LUCE,-r,-r,2*r,2*r);cx.restore();
 }
-const LUCE=(()=>{const c=document.createElement("canvas"),n=128,q=n/2;c.width=c.height=n;const g=c.getContext("2d");
+const creaLuce=(()=>{const c=document.createElement("canvas"),n=128,q=n/2;c.width=c.height=n;const g=c.getContext("2d");
  let s=g.createRadialGradient(q*.7,q*.55,q*.1,q*.9,q*.85,q*1.2);s.addColorStop(0,"#ffffff55");s.addColorStop(.4,"#ffffff00");s.addColorStop(.75,"#1b234038");s.addColorStop(1,"#0c1024a8");g.fillStyle=s;g.fillRect(0,0,n,n);
- g.fillStyle="#ffffff80";g.beginPath();g.ellipse(q*.62,q*.46,q*.19,q*.1,-.6,0,7);g.fill();return c})();
+ g.fillStyle="#ffffff80";g.beginPath();g.ellipse(q*.62,q*.46,q*.19,q*.1,-.6,0,7);g.fill();return c});let LUCE=creaLuce();
 function ombra(p,rx,ry,a){ // velatura con qualche tratto di matita
  if(a<=0)return;const X=rx*p[2],Y=ry*p[2];cx.save();cx.globalAlpha=a*.75;cx.fillStyle="#5d5f7e";cx.beginPath();cx.ellipse(p[0],p[1],X,Y,0,0,7);cx.fill();cx.globalAlpha=a;cx.strokeStyle=INK;cx.lineWidth=.9;cx.beginPath();
  for(let i=-2;i<=3;i++){const u=i/3.4,h=Y*Math.sqrt(1-u*u);cx.moveTo(p[0]+u*X-h*.6,p[1]+h*.8);cx.lineTo(p[0]+u*X+h*.6,p[1]-h*.8)}cx.stroke();cx.restore();
@@ -2107,8 +2117,11 @@ function spiaggia(){
  const g=misto.getContext("2d");g.globalAlpha=1;g.drawImage(bg,0,0);g.globalAlpha=q;g.drawImage(sfumato(),0,0);mistoDi=bg;mistoS=q;return misto;
 }
 function disegna(){
+ const ora=performance.now();if(bg&&ora>controllo){controllo=ora+1500;if(!sfondoVivo())perso=true}
+ if(perso)rifaiDisegni();
  fondale(L.amb||"");
- cx.setTransform(1,0,0,1,0,0);cx.drawImage(L.segreto&&!calm&&sbornia>.02?spiaggia():bg,0,0);
+ cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle="#f6f2e8";cx.fillRect(0,0,cv.width,cv.height); // comunque vada, niente scie
+ cx.drawImage(L.segreto&&!calm&&sbornia>.02?spiaggia():bg,0,0);
  cx.setTransform(S*dpr,0,0,S*dpr,OX*dpr,OY*dpr);
  const base=P(0,0,FONDO)[1]-26;
  imprevistoDietro(base);tribuna(base);const ci=presenti(),t0=tifo;

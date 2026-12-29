@@ -102,3 +102,5 @@ sull'icona c'è scritto TCHOUK?! e la palla è un misto dei quattro palloni, sen
 mandando il link. Il gioco resta tutto in index.html e funziona anche senza questi file.
 - A Rimini (solo lì, per ora) la palla si trascina di lato per scegliere da dove tirare: due freccette ai lati, sempre visibili.
   Avanti si arriva solo a z .65: più vicino, dal centro, si segnava troppo facilmente.
+- Su certi telefoni Android i disegni tenuti da parte (sfondo, sagome) possono svuotarsi: sfondoVivo() controlla ogni 1,5 s
+  e rifaiDisegni() li rifà. Ogni nuova figura tenuta da parte va azzerata lì. In memoria restano al massimo due sfondi.
