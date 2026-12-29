@@ -106,3 +106,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
   e rifaiDisegni() li rifà. Ogni nuova figura tenuta da parte va azzerata lì. In memoria restano al massimo due sfondi.
 - Nella barra di Rimini: al centro, in rosso, "Da battere": il primo della classifica online; sotto i punti, in blu, "Tuo record": quello del telefono.
 - Le prove automatiche non devono mai scrivere nel foglio vero: vanno fatte su una copia con URL_CLASSIFICA vuoto.
+- Mondiali (Ferrara e Kaohsiung): durante lo scambio di posto chi corre sulla palla tiene la velocità dello scambio. Prima rallentava e i tiri velocissimi entravano sempre.

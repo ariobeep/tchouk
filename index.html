@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.123"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.124"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1530,6 +1530,7 @@ function impara(x,z){
  [d.bx,d.bz]=limitaDif(d.bx+(x-d.bx)*k,d.bz+(z-d.bz)*k);
 }
 // ai Mondiali, a ogni palla nuova, ogni difensore prende il posto di quello dopo
+// chi va sulla palla mentre si scambia di posto non rallenta (vedi difendi): se no i tiri velocissimi entravano sempre
 function scambia(){
  const q=dif.map(d=>[d.hx,d.hz,d.bx,d.bz,d.a]);
  dif.forEach((d,i)=>{[d.hx,d.hz,d.bx,d.bz,d.a]=q[(i+1)%q.length];d.cambio=1.6});
@@ -1551,7 +1552,7 @@ function difendi(dt){
   const torna=dt*(inTre()?.2:.035);[d.bx,d.bz]=limitaDif(d.bx+(d.hx-d.bx)*torna,d.bz+(d.hz-d.bz)*torna);
   const corre=d===vicino;
   const [tx,tz]=limitaDif(corre?b.cx:d.bx+Math.sin(clock*.8+d.f)*d.a,corre?b.cz:d.bz);
-  const v=d.presa||d.blocco?0:corre?L.vel*fretta()*(b.letto?SCATTO:1):d.cambio?1.9:L.passa?1.8:.75,dx=tx-d.x,dz=tz-d.z,l=Math.hypot(dx,dz),k=l>1e-3?Math.min(v,l/dt)/l:0;
+  const v=d.presa||d.blocco?0:corre?Math.max(d.cambio&&L.scambio?1.9:0,L.vel*fretta()*(b.letto?SCATTO:1)):d.cambio?1.9:L.passa?1.8:.75,dx=tx-d.x,dz=tz-d.z,l=Math.hypot(dx,dz),k=l>1e-3?Math.min(v,l/dt)/l:0;
   d.vx+=(dx*k-d.vx)*Math.min(1,dt*12);d.vz+=(dz*k-d.vz)*Math.min(1,dt*12);
   const ox=d.x,oz=d.z,[nx,nz]=limitaDif(d.x+d.vx*dt,d.z+d.vz*dt);
   d.x=nx;d.z=nz;
