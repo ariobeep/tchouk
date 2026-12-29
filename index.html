@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.143"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.144"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1992,7 +1992,7 @@ function magliaDraghi(l){
 const NUMERI={svizzera:[0,-37.4,17,"#fdfcf7","#8f1a1f",[11,23,3]],
  saronno:[0,-41.5,18,"#2347a6","",[15]],uva:[7.4,-44.8,13.5,"#7d1c42","",[57]],stelle:[7,-49,17,"#fdfcf7","#14151b",[99]],
  draghi:[0,-38,15,"#fdfcf7","#8f1a1f",[35,6]],taipei:[1,-38,15,"#14161f","#fdfcf7",[6,18,23]],blu:[0,-47.5,20,"#fdfcf7","",[7]],
- varese:[0,-38,15,"#fdfcf7","",[11,38]],sole:[0,-39.6,14.5,"#2b62c4","",[5,13,15]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,9]]};
+ varese:[0,-38,15,"#fdfcf7","",[11,38]],sole:[0,-39.6,14.5,"#2b62c4","",[5,13,15]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,12]]};
 function numero(M,i){
  const n=NUMERI[M];if(!n)return;const [x,y,g,c,b,q]=n,t=q[i%q.length];cx.save();cx.textAlign="center";cx.textBaseline="alphabetic";cx.lineJoin="round";cx.font="800 "+g+"px "+TESTO;
  if(b){cx.strokeStyle=b;cx.lineWidth=3;cx.strokeText(t,x,y)}cx.fillStyle=c;cx.fillText(t,x,y);cx.restore();
@@ -2095,13 +2095,14 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   cx.fillStyle="#a5713f";for(const [x,y,r] of R){cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
   cx.lineWidth=1.1;for(const [x,y,r] of R.slice(1)){cx.beginPath();cx.arc(x,y,r*.55,.6,4.9);cx.stroke()}
   cx.fillStyle="#2b62c4";cx.beginPath();cx.roundRect(-4.2,-2.6,8.4,4,1.8);chinaFill(cx,l);cx.restore();cx.restore();return}
- if(M==="svizzera"&&d.i===0){ // Ginevra, l'11: mora con la coda alta, che esce di lato perché si veda
-  cx.fillStyle="#1b1615";cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);
-  cx.strokeStyle="#6a5f62";cx.lineWidth=1.1;for(const [x,y] of[[-10.6,-98],[-7.6,-91],[-1.6,-87.6],[5,-88.6]]){cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(x*.5,y-5,2.6+x*.2,-103+(y+98)*.25);cx.stroke()}
+ if(M==="svizzera"&&d.i===0||M==="spalla"&&d.i===2){ // coda alta, che esce di lato perché si veda: l'11 di Ginevra (mora) e la 12 di Traiskirchen (bionda)
+  const [ca,ci,el]=M==="spalla"?["#ecc866","#b08431","#f0642c"]:["#1b1615","#6a5f62","#e0322e"];
+  cx.fillStyle=ca;cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);
+  cx.strokeStyle=ci;cx.lineWidth=1.1;for(const [x,y] of[[-10.6,-98],[-7.6,-91],[-1.6,-87.6],[5,-88.6]]){cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(x*.5,y-5,2.6+x*.2,-103+(y+98)*.25);cx.stroke()}
   cx.save();cx.translate(5,-107);cx.rotate(-q*.04);
-  cx.fillStyle="#1b1615";cx.beginPath();cx.moveTo(-1,-2.6);cx.bezierCurveTo(7,-11,19,-8,22,2);cx.bezierCurveTo(24.4,11,20.6,17,25,26);cx.bezierCurveTo(17,25.4,12.6,20,12.4,12);cx.bezierCurveTo(12.2,6,8,3,2.6,3.4);cx.closePath();chinaFill(cx,l);
-  cx.strokeStyle="#6a5f62";cx.lineWidth=1.1;cx.beginPath();cx.moveTo(6,-3);cx.bezierCurveTo(15,-4,18.4,3,18,10);cx.bezierCurveTo(17.8,15,18.6,18,20.4,21.4);cx.moveTo(6.6,.4);cx.bezierCurveTo(13,1,15,6,15,12);cx.stroke();
-  cx.fillStyle="#e0322e";cx.beginPath();cx.ellipse(1.6,0,2.7,4.6,.25,0,7);chinaFill(cx,l);cx.restore();cx.restore();return}
+  cx.fillStyle=ca;cx.beginPath();cx.moveTo(-1,-2.6);cx.bezierCurveTo(7,-11,19,-8,22,2);cx.bezierCurveTo(24.4,11,20.6,17,25,26);cx.bezierCurveTo(17,25.4,12.6,20,12.4,12);cx.bezierCurveTo(12.2,6,8,3,2.6,3.4);cx.closePath();chinaFill(cx,l);
+  cx.strokeStyle=ci;cx.lineWidth=1.1;cx.beginPath();cx.moveTo(6,-3);cx.bezierCurveTo(15,-4,18.4,3,18,10);cx.bezierCurveTo(17.8,15,18.6,18,20.4,21.4);cx.moveTo(6.6,.4);cx.bezierCurveTo(13,1,15,6,15,12);cx.stroke();
+  cx.fillStyle=el;cx.beginPath();cx.ellipse(1.6,0,2.7,4.6,.25,0,7);chinaFill(cx,l);cx.restore();cx.restore();return}
  if(M==="bianca"){ // Rimini: rasato biondo, con i fiori viola disegnati sulla testa e l'orecchino
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
   cx.fillStyle="#ead48f";cx.beginPath();cx.moveTo(-11.6,-90.4);cx.bezierCurveTo(-17.5,-104,-9,-111,0,-110.8);cx.bezierCurveTo(9,-111,17.5,-104,11.6,-90.4);cx.quadraticCurveTo(0,-85.6,-11.6,-90.4);cx.closePath();chinaFill(cx,l);
