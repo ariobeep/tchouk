@@ -104,4 +104,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
   Avanti si arriva solo a z .65: più vicino, dal centro, si segnava troppo facilmente.
 - Su certi telefoni Android i disegni tenuti da parte (sfondo, sagome) possono svuotarsi: sfondoVivo() controlla ogni 1,5 s
   e rifaiDisegni() li rifà. Ogni nuova figura tenuta da parte va azzerata lì. In memoria restano al massimo due sfondi.
-- Nella barra di Rimini il record è quello del telefono; nella schermata iniziale si legge chi è in testa alla classifica ("Il re di Viserba è …").
+- Nella barra di Rimini: al centro "Da battere", il primo della classifica online; sotto i punti il record di quel telefono.

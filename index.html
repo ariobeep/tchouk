@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.121"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.122"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -39,6 +39,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 #hPen{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:400 18px/1 var(--pennello);color:var(--rosso);pointer-events:none;white-space:nowrap;opacity:0;text-shadow:0 0 4px #fbf8f0,0 0 4px #fbf8f0}
 #bar{height:7px;width:min(90px,100%);border:1.5px solid var(--ink);border-radius:5px 7px 4px 8px;margin-top:3px;overflow:hidden}
 #bar i{display:block;height:100%;width:100%;background:#6f9bdc;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+#hud #hMio{font-size:12px;line-height:1}
+#hud #hMio[hidden]{display:none}
 #bar.ok i{background:#5fae6f}
 button{font-family:var(--testo);font-weight:800;color:var(--ink)}
 #topbtns{display:flex;align-items:center;gap:5px;pointer-events:auto;flex-shrink:0}
@@ -123,7 +125,7 @@ textarea.copia{width:100%;min-height:90px;margin-top:10px;font:600 15px var(--te
 <canvas id="c" aria-label="Campo di gioco: fai uno swipe verso il pannello per tirare"></canvas>
 <div id="top">
 <div id="hud" hidden>
-<div><small id="hLv"></small><b id="hPt"></b><div id="bar"><i></i></div></div>
+<div><small id="hLv"></small><b id="hPt"></b><div id="bar"><i></i></div><small id="hMio" hidden></small></div>
 <div class="mid" id="hT"><small id="hEt">Tempo</small><b id="hTime"></b><span id="hPen" aria-hidden="true">-2s</span></div>
 <div class="end"><small id="hMol">Totale</small><b id="hTot"></b></div>
 </div>
@@ -2146,8 +2148,8 @@ function disegna(){
 function hud(){
  const mol=molCorrente();
  $("hLv").textContent=L.over?"Over 40":"Livello "+num(li);$("hPt").textContent=pts+" / "+L.t;$("hTot").textContent=tot;$("hTime").textContent=Math.ceil(time);
- if(L.segreto){$("hLv").textContent="Punti";$("hPt").textContent=pts;$("hEt").textContent="Record";$("hTime").textContent=recordMare;$("hTot").textContent=difese+" / "+DIFESE_MAX;$("hMol").textContent="Difese";$("hMol").classList.toggle("hot",difese>=DIFESE_MAX-1);$("hT").classList.remove("low");$("bar").style.visibility="hidden";return}
- $("hEt").textContent="Tempo";$("bar").style.visibility="";
+ if(L.segreto){$("hLv").textContent="Punti";$("hPt").textContent=pts;$("hEt").textContent=re?"Da battere":"Record";$("hTime").textContent=re?Math.max(re.punti,pts):recordMare;$("hMio").textContent="Record "+recordMare;$("hMio").hidden=!re;$("hTot").textContent=difese+" / "+DIFESE_MAX;$("hMol").textContent="Difese";$("hMol").classList.toggle("hot",difese>=DIFESE_MAX-1);$("hT").classList.remove("low");$("bar").style.display="none";return}
+ $("hEt").textContent="Tempo";$("bar").style.display="";$("hMio").hidden=true;
  $("hMol").textContent=mol>1?"Serie x"+mol:"Totale";$("hMol").classList.toggle("hot",mol>1);
  $("hT").classList.toggle("low",time<=10);$("bar").classList.toggle("ok",pts>=L.t);$("bar").firstChild.style.transform="scaleX("+Math.min(1,pts/L.t)+")";
 }
@@ -2369,12 +2371,13 @@ function schermoLivelli(m=modo()){
  if(m===MODI.serio&&overAperto){const b=document.createElement("button"),t=document.createElement("b"),u=document.createElement("small");b.type="button";b.className="lvbtn segreto";t.textContent=SOPRA40.n;u.textContent="Livello segreto · Obiettivo: "+SOPRA40.t+" tiri";b.append(t,u);b.onclick=apriOver;grid.append(b)}
  btn("Menu",menu);
 }
-// prima di Rimini si legge chi è in testa: subito quello dell'ultima volta, poi quello vero appena il foglio risponde
-async function chiRegna(p){
- const scrivi=r=>{if(r&&r.nome&&p.isConnected)p.textContent="Il re di Viserba "+(nome&&String(r.nome).toLowerCase()===nome.toLowerCase()?"sei tu":"è "+r.nome)+", con "+r.punti+(Number(r.punti)===1?" punto.":" punti.")};
- if(!online()){scrivi(TOP.mare[0]);return}
- scrivi(mem.get("tchouk-re",null));
- try{const [r]=await chiama(null,"mare");mem.set("tchouk-re",r?{nome:r.nome,punti:r.punti}:null);if(r)scrivi(r);else if(p.isConnected)p.textContent="Classifica a parte"}catch(_){} // senza rete resta quello che c'era
+// a Rimini nella barra c'è il primo della classifica: subito quello dell'ultima volta, poi quello vero appena il foglio risponde
+let re=null; // {nome, punti}, oppure niente se la classifica è vuota o non si è mai letta
+async function chiRegna(){
+ const tieni=r=>{re=r&&Number(r.punti)>0?{nome:r.nome,punti:Number(r.punti)}:null;if(L.segreto)hud()};
+ if(!online()){tieni(TOP.mare[0]);return}
+ tieni(mem.get("tchouk-re",null));
+ try{const [r]=await chiama(null,"mare");tieni(r);mem.set("tchouk-re",re)}catch(_){} // senza rete resta quello che c'era
 }
 let ripresa=null; // da dove si può ripartire: livello, punti di partenza, testo del pulsante
 function intro(i){
@@ -2382,7 +2385,7 @@ function intro(i){
  li=i;L=livello(i);posto=null;tiriMare=0;sbornia=1;annuncio=null;if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
  $("hud").hidden=false;hud();schermo();
  difese=0;
- if(L.segreto){chiRegna(el("p","","Classifica a parte"));el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Trascina la palla di lato per scegliere da dove tirare.");el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
+ if(L.segreto){chiRegna();el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Trascina la palla di lato per scegliere da dove tirare.");el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
  else{el("p","",titolo(i)+(runCompleta?"":" · Fuori classifica"));el("h2","",L.n);if(L.posto)el("p","posto",L.posto);vignetta(L.chi,false,L.naz);el("p","",L.d);el("p","compito",(L.passa?"Falla prendere "+L.t+" volte":L.coni.length?"Colpisci "+L.t+" cinesini":"Segna "+L.t+" tiri")+" in 60 secondi");if(L.passa)el("p","","Ogni tiro preso vale 5 punti. Il tempo che avanza non conta.");else if(L.coni.length)el("p","","Ogni tiro segnato vale 5 punti, ogni secondo che avanza ne vale 1.")}
  btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
 }
