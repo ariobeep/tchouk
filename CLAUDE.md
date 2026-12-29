@@ -116,3 +116,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Dimostrazione in spiaggia: difende un personaggio biondo (capelli corti leggermente mossi), di pelle chiara, con due strisce nere tatuate su un braccio e su una gamba (a destra).
 - Torneo a Saronno: difende il 15, capelli castani mossi, senza fascia.
 - Rimini: quando arriva il terzo in difesa (10 punti) piove per 3 tiri (`TIRI_PIOGGIA`), poi torna il sole. Quello con i fiori in testa dice «Con la pioggia io non gioco!» ed esce (`assente`): per quei tiri difendono in due, poi dice «Ha smesso? Allora rientro!», rientra e sono in tre.
+- Crediti: scritta "Credits o come si scrive" in fondo alla prima pagina, apre un foglio con i nomi (`CREDITI`). Solo nomi e frasi dati dall'autore, mai segnaposto.
