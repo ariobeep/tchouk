@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.134"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.135"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1992,7 +1992,7 @@ function magliaDraghi(l){
 const NUMERI={svizzera:[0,-37.4,17,"#fdfcf7","#8f1a1f",[11,23,3]],
  saronno:[0,-41.5,18,"#2347a6","",[15]],uva:[7.4,-44.8,13.5,"#7d1c42","",[57]],stelle:[7,-49,17,"#fdfcf7","#14151b",[99]],
  draghi:[0,-38,15,"#fdfcf7","#8f1a1f",[35,6]],taipei:[1,-38,15,"#14161f","#fdfcf7",[6,18,23]],blu:[0,-47.5,20,"#fdfcf7","",[7]],
- varese:[0,-38,15,"#fdfcf7","",[11,9]],sole:[0,-39.6,14.5,"#2b62c4","",[1,16,19]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,9]]};
+ varese:[0,-38,15,"#fdfcf7","",[11,38]],sole:[0,-39.6,14.5,"#2b62c4","",[1,16,19]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,9]]};
 function numero(M,i){
  const n=NUMERI[M];if(!n)return;const [x,y,g,c,b,q]=n,t=q[i%q.length];cx.save();cx.textAlign="center";cx.textBaseline="alphabetic";cx.lineJoin="round";cx.font="800 "+g+"px "+TESTO;
  if(b){cx.strokeStyle=b;cx.lineWidth=3;cx.strokeText(t,x,y)}cx.fillStyle=c;cx.fillText(t,x,y);cx.restore();
@@ -2032,7 +2032,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
  if(!calm&&td>.35){cx.strokeStyle=INK;cx.lineWidth=1.4;cx.globalAlpha=td*.55;for(const y0 of[-66,-44,-22])seg(cx,[-tDir*30,y0],[-tDir*46,y0+4]);cx.globalAlpha=1}
  const linea=(c,lw,...a)=>{cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();a.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));chinaStroke(cx,l)};
  const termica=L.termica&&d.i===1; // uno solo gioca con la termica lunga nera
- const tw=M==="taipei",tipo=M==="chit"?1:M==="bianca"||(M==="draghi"||M==="svizzera")&&d.i===1?0:d.i%3,pe=(tw?PELLE_TW:PELLE)[tipo];
+ const tw=M==="taipei",tipo=M==="chit"?1:M==="bianca"||(M==="draghi"||M==="svizzera"||M==="varese")&&d.i===1?0:d.i%3,pe=(tw?PELLE_TW:PELLE)[tipo];
  for(const s of[-1,1]){const alza=Math.max(0,s*q)*11+(td>0&&!calm?td*10:0);linea(pe,10,[s*9,-36],[s*21,-21-alza*.4],[s*18-tDir*td*(calm?0:10),-6-alza]);if(L.segreto||L.sabbia){cx.fillStyle=pe;cx.beginPath();cx.ellipse(s*19-tDir*td*(calm?0:10),-2-alza,8.5,4.4,0,0,7);chinaFill(cx,l);continue}linea("#fff",8,[s*18.6-tDir*td*(calm?0:6),-10-alza],[s*18-tDir*td*(calm?0:10),-6-alza]);cx.fillStyle="#f2f2ee";cx.beginPath();cx.ellipse(s*19-tDir*td*(calm?0:10),-2-alza,9,5,0,0,7);chinaFill(cx,l);cx.fillStyle="#d8402c";cx.beginPath();cx.rect(s*19-8-tDir*td*(calm?0:10),-2-alza,16,2);chinaFill(cx,l)}
  const y=t*.6,colP=M==="cuore"?COBALTO:M==="bianca"?"#26262b":M==="chit"?"#a8323a":M==="zeroes"?"#2a2b31":M==="uva"?VINO:M==="stelle"?SPAZIO:M==="fulmini"?NERO:M==="draghi"?MARINA:M==="taipei"?"#1f3f8f":M==="svizzera"?"#26262b":M==="rossa"?"#18203c":M==="saronno"?COBALTO:M==="blu"?"#f6f3ea":M==="varese"?ROSSO:M==="sole"?"#2b62c4":M==="spalla"?"#1b2447":M==="892"?"#d02a20":M==="demo"?"#2f7fd0":M==="natale"?["#b9a67c","#8fa3b8"][d.i%2]:"#3b5fa6";
  linea(colP,19,[-8,-38],[-13,-30]);linea(colP,19,[8,-38],[13,-30]);
@@ -2093,7 +2093,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   for(const [x,y,a,b] of[[-14.4,-101,-13.6,-102],[-14.6,-109.5,-11,-107.5],[-10.6,-114.4,-7.4,-110.8],[-6,-117,-3,-112.4],[-1,-118,1.4,-112.6],[4.4,-117.4,5.6,-111.6],[9.4,-115,9.6,-109],[13.8,-110.4,13,-104],[14.6,-101.6,13.4,-94]]){cx.lineTo(x,y);cx.lineTo(a,b)}
   for(const [x,y] of[[10,-91.5],[7,-92.6],[4,-90],[0,-91.4],[-4,-90],[-7,-92.6],[-10,-91.5]])cx.lineTo(x,y);cx.closePath();chinaFill(cx,l);
   cx.strokeStyle="#b98a2c";cx.lineWidth=1.2;for(const [x,y,a,b] of[[-7.4,-99,-9.6,-106],[-2.8,-100,-4,-109],[2.2,-100,2.8,-109],[7,-99.5,8.8,-106.5]])seg(cx,[x,y],[a,b]);cx.restore();return}
- cx.fillStyle=M==="svizzera"&&d.i===0?"#17110f":(L.over?CAPELLI_OVER:tw?CAPELLI_TW:CAPELLI)[tipo];cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);if(L.over&&d.i===1){const c=cx.fillStyle;cx.fillStyle=pe;cx.beginPath();cx.ellipse(0,-102.5,9.4,7.4,0,0,7);chinaFill(cx,1);cx.fillStyle=c}const coda=M==="svizzera"&&d.i===0; // Ginevra, l'11: mora con la coda
+ cx.fillStyle=M==="svizzera"&&d.i===0||M==="varese"?"#17110f":(L.over?CAPELLI_OVER:tw?CAPELLI_TW:CAPELLI)[tipo];cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);if(L.over&&d.i===1){const c=cx.fillStyle;cx.fillStyle=pe;cx.beginPath();cx.ellipse(0,-102.5,9.4,7.4,0,0,7);chinaFill(cx,1);cx.fillStyle=c}const coda=M==="svizzera"&&d.i===0; // Ginevra, l'11: mora con la coda
  if((d.i%3===0||M==="892")&&M!=="natale"&&!coda){const capelli=cx.fillStyle;cx.fillStyle="#fff";cx.beginPath();cx.rect(-13.5,-98,27,4.5);chinaFill(cx,l);cx.fillStyle=capelli}if(d.i%3===2||coda){cx.beginPath();cx.ellipse(0,-84,5,10,q*.3,0,7);chinaFill(cx,l)}if(M==="natale")cappello(-103,l,1,d.i%2?-1:1);
  cx.restore();
 }
