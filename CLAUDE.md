@@ -111,4 +111,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Serie A a Brembate Sopra: difende il 7, capelli neri mossi e fascetta nera.
 - Serie A a Caronno Pertusella: difendono l'11, capelli neri corti senza fascia, e il 38, capelli neri e pelle chiara.
 - Play-off a Gerenzano: difendono il 5 (capelli neri lisci fino al collo, fascetta bianca), la 13 (pelle chiara, capelli ricci castano chiaro raccolti in una coda) e il 15 (capelli mossi biondo castano, senza fascia).
-- EWC a Traiskirchen: difendono il 13 (biondo, capelli corti, quello con la termica), il 7 e la 12, bionda con la coda alta di lato.
+- EWC a Traiskirchen: difendono il 13 (biondo, capelli corti, quello con la termica), il 7 (biondo, pelle chiara) e la 12, bionda con la coda alta di lato.
