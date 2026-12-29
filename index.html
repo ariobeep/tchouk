@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.117"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.118"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1135,7 +1135,7 @@ const DIFESE_MAX=5;
 // a PUNTI_GINEVRA si tira a turno dai due angoli, a PUNTI_MONDIALI chi difende si scambia di posto a ogni palla
 // e da lì in poi corre il 10% più veloce ogni 5 punti, senza limite; a PUNTI_QUARTO entra il quarto
 let annuncio=null,tiriMare=0,sbornia=1; // 1: appena svegli, 0: del tutto lucidi
-const SVEGLIA=["Per riprenderti, ecco un caffè!","Per migliorare, un altro caffè!","Per lo stomaco, ecco una piadina!","Ecco, adesso hai la mente lucida!"],PASSO_TIRI=5,PASSO_PUNTI=5,PUNTI_TERZO=10,PUNTI_GINEVRA=20,PUNTI_MONDIALI=30,PUNTI_QUARTO=40,MANI_MOLLI=[.45,.35,.3,.22,.15,.08,0]; // quante palle scappano di mano, ogni 5 punti
+const SVEGLIA=["Per riprenderti, ecco un caffè!","Per migliorare, un altro caffè!","Per lo stomaco, ecco una piadina!","Ecco, adesso hai la mente lucida!"],PASSO_TIRI=5,PASSO_PUNTI=5,PUNTI_TERZO=10,PUNTI_GINEVRA=20,PUNTI_MONDIALI=30,PUNTI_QUARTO=30,MANI_MOLLI=[.45,.35,.3,.22,.15,.08,0]; // quante palle scappano di mano, ogni 5 punti
 const mareDa=n=>L.segreto&&pts>=n,maniMolli=()=>MANI_MOLLI[Math.min(MANI_MOLLI.length-1,Math.floor(pts/PASSO_PUNTI))];
 const fretta=()=>mareDa(PUNTI_MONDIALI)?1+.1*(Math.floor((pts-PUNTI_MONDIALI)/PASSO_PUNTI)+1):1;
 const inTre=()=>L.segreto&&dif.length>2;
