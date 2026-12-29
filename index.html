@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.155"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.156"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2084,11 +2084,11 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);cx.fillStyle="#ffffff38";cx.beginPath();cx.ellipse(-4.6,-105,4.4,2.3,-.5,0,7);cx.fill();
   cx.strokeStyle="#20242f66";cx.lineWidth=1.1;for(const y of[-88.6,-86]){cx.beginPath();cx.moveTo(-4,y);cx.quadraticCurveTo(0,y+1.5,4,y);cx.stroke()}
   cx.fillStyle="#fff";cx.beginPath();cx.rect(-13.5,-99,27,4.8);chinaFill(cx,l);cx.restore();return}
- if(M==="svizzera"&&d.i===2||M==="blu"||M==="sole"&&d.i===2){ // capelli mossi fino al collo: il 3 di Ginevra (biondo, fascia), il 7 di Brembate (neri, fascia nera), il 15 di Gerenzano (biondo castano, senza fascia)
-  const nero=M==="blu",cast=M==="sole",o=q*.8;cx.fillStyle=nero?"#2e2829":cast?"#b98a4a":"#e6bd57";cx.beginPath();cx.moveTo(0,-112);cx.bezierCurveTo(9,-113,15,-107,14.6,-99);
+ if(M==="svizzera"&&d.i===2||M==="blu"||M==="sole"&&d.i===2||M==="saronno"){ // capelli mossi fino al collo: il 15 di Saronno (castano, senza fascia), il 3 di Ginevra (biondo, fascia), il 7 di Brembate (neri, fascia nera), il 15 di Gerenzano (biondo castano, senza fascia)
+  const nero=M==="blu",cast=M==="sole"||M==="saronno",o=q*.8;cx.fillStyle=nero?"#2e2829":M==="saronno"?"#7a4e2b":cast?"#b98a4a":"#e6bd57";cx.beginPath();cx.moveTo(0,-112);cx.bezierCurveTo(9,-113,15,-107,14.6,-99);
   for(const [a,b,x,y] of[[18.6,-96,15.4,-91.5],[19,-87.5,14.4,-83],[13.5,-77.5,8.6,-80.5],[5,-75.5,.4,-80],[-4.4,-75.5,-8.4,-80.5],[-13.5,-77.5,-14.4,-83],[-19,-87.5,-15.4,-91.5],[-18.6,-96,-14.6,-99]])cx.quadraticCurveTo(a+(y>-90?o:0),b,x+(y>-90?o:0),y);
   cx.bezierCurveTo(-15,-107,-9,-113,0,-112);cx.closePath();chinaFill(cx,l);
-  cx.strokeStyle=nero?"#6b6164":cast?"#7c5524":"#a97a24";cx.lineWidth=1.2;for(const x of[-9,-3,3,9]){cx.beginPath();cx.moveTo(x,-94);cx.quadraticCurveTo(x+3.4,-91,x,-88);cx.quadraticCurveTo(x-3,-85.4,x+.4,-82.6);cx.stroke()}for(const x of[-5,0,5]){cx.beginPath();cx.moveTo(x*.8,-109);cx.quadraticCurveTo(x*1.7,-106,x*1.3,-102.6);cx.stroke()}
+  cx.strokeStyle=nero?"#6b6164":M==="saronno"?"#4a2c14":cast?"#7c5524":"#a97a24";cx.lineWidth=1.2;for(const x of[-9,-3,3,9]){cx.beginPath();cx.moveTo(x,-94);cx.quadraticCurveTo(x+3.4,-91,x,-88);cx.quadraticCurveTo(x-3,-85.4,x+.4,-82.6);cx.stroke()}for(const x of[-5,0,5]){cx.beginPath();cx.moveTo(x*.8,-109);cx.quadraticCurveTo(x*1.7,-106,x*1.3,-102.6);cx.stroke()}
   if(cast){cx.restore();return}
   cx.fillStyle=nero?"#08080a":"#fff";cx.beginPath();cx.roundRect(-14.8,-100.5,29.6,4.8,1.5);chinaFill(cx,l);if(nero){cx.strokeStyle="#8d8488";cx.lineWidth=.9;cx.beginPath();cx.moveTo(-13.4,-99.4);cx.lineTo(13.4,-99.4);cx.stroke()}cx.restore();return}
  if(M==="varese"&&d.i===0){ // Caronno, l'11: capelli neri corti (nuca scoperta e sfumata)
