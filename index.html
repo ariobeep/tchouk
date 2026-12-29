@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.141"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.142"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2026,7 +2026,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
  const p=P(d.x,0,d.z),k=p[2]*.95/100,v=Math.hypot(d.vx,d.vz),q=calm?0:Math.sin(d.passo)*Math.min(1,v),su=d.presa>0,t=calm?0:Math.sin(clock*3+d.f)*1.5;
  const td=d.tuffo||0,tDir=d.tuffoDir||1;
  ombra([p[0]+(calm?0:tDir*td*12*k),p[1],1],(36+td*10)*k,9*k,.5-td*.1);
- cx.save();cx.translate(p[0]+(calm?0:tDir*td*14*k),p[1]-(calm?0:td*11*k));cx.scale(k,k);if(M==="draghi"&&d.i===0)cx.scale(1.05,1.24); // il 35 dell'EWC è molto alto
+ cx.save();cx.translate(p[0]+(calm?0:tDir*td*14*k),p[1]-(calm?0:td*11*k));cx.scale(k,k);if(M==="draghi"&&d.i===0)cx.scale(1.05,1.24);else if(M==="svizzera"&&d.i===0)cx.scale(.88,.82); // il 35 dell'EWC è molto alto, l'11 di Ginevra è bassa
  cx.rotate(d.blocco>0?-.13:calm?tDir*td*.14:Math.max(-.16,Math.min(.16,d.vx*.09))+tDir*td*.54);
  cx.lineCap="round";cx.lineJoin="round";
  if(!calm&&td>.35){cx.strokeStyle=INK;cx.lineWidth=1.4;cx.globalAlpha=td*.55;for(const y0 of[-66,-44,-22])seg(cx,[-tDir*30,y0],[-tDir*46,y0+4]);cx.globalAlpha=1}
