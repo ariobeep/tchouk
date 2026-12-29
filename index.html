@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.136"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.137"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1992,7 +1992,7 @@ function magliaDraghi(l){
 const NUMERI={svizzera:[0,-37.4,17,"#fdfcf7","#8f1a1f",[11,23,3]],
  saronno:[0,-41.5,18,"#2347a6","",[15]],uva:[7.4,-44.8,13.5,"#7d1c42","",[57]],stelle:[7,-49,17,"#fdfcf7","#14151b",[99]],
  draghi:[0,-38,15,"#fdfcf7","#8f1a1f",[35,6]],taipei:[1,-38,15,"#14161f","#fdfcf7",[6,18,23]],blu:[0,-47.5,20,"#fdfcf7","",[7]],
- varese:[0,-38,15,"#fdfcf7","",[11,38]],sole:[0,-39.6,14.5,"#2b62c4","",[1,16,19]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,9]]};
+ varese:[0,-38,15,"#fdfcf7","",[11,38]],sole:[0,-39.6,14.5,"#2b62c4","",[5,16,19]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,9]]};
 function numero(M,i){
  const n=NUMERI[M];if(!n)return;const [x,y,g,c,b,q]=n,t=q[i%q.length];cx.save();cx.textAlign="center";cx.textBaseline="alphabetic";cx.lineJoin="round";cx.font="800 "+g+"px "+TESTO;
  if(b){cx.strokeStyle=b;cx.lineWidth=3;cx.strokeText(t,x,y)}cx.fillStyle=c;cx.fillText(t,x,y);cx.restore();
@@ -2081,6 +2081,10 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   cx.save();cx.beginPath();cx.arc(0,-97,12.6,0,7);cx.clip();cx.fillStyle="#17110f55";cx.fillRect(-14,-94,28,5.6);cx.restore();
   cx.fillStyle="#17110f";cx.beginPath();cx.moveTo(-13.2,-94.4);cx.bezierCurveTo(-15,-105,-8.5,-111,0,-111);cx.bezierCurveTo(8.5,-111,15,-105,13.2,-94.4);cx.quadraticCurveTo(0,-90.4,-13.2,-94.4);cx.closePath();chinaFill(cx,l);
   cx.restore();return}
+ if(M==="sole"&&d.i===0){ // Gerenzano, il 5: capelli neri lisci, medio lunghi, e fascetta
+  const o=q*1.2;cx.fillStyle="#1d1716";cx.beginPath();cx.moveTo(0,-111.6);cx.bezierCurveTo(10,-112,15.4,-105,15,-96);cx.bezierCurveTo(14.8,-88,17+o,-82,15.4+o,-73.5);cx.quadraticCurveTo(8+o,-70,o,-70.4);cx.quadraticCurveTo(-8+o,-70,-15.4+o,-73.5);cx.bezierCurveTo(-17+o,-82,-14.8,-88,-15,-96);cx.bezierCurveTo(-15.4,-105,-10,-112,0,-111.6);cx.closePath();chinaFill(cx,l);
+  cx.strokeStyle="#5a4f50";cx.lineWidth=1.1;for(const x of[-9.5,-4.7,0,4.7,9.5]){cx.beginPath();cx.moveTo(x*.95,-93);cx.quadraticCurveTo(x*1.02,-84,x*1.12+o,-74.5);cx.stroke()}
+  cx.fillStyle="#fff";cx.beginPath();cx.roundRect(-15.2,-100.5,30.4,4.8,1.5);chinaFill(cx,l);cx.restore();return}
  if(M==="bianca"){ // Rimini: rasato biondo, con i fiori viola disegnati sulla testa e l'orecchino
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
   cx.fillStyle="#ead48f";cx.beginPath();cx.moveTo(-11.6,-90.4);cx.bezierCurveTo(-17.5,-104,-9,-111,0,-110.8);cx.bezierCurveTo(9,-111,17.5,-104,11.6,-90.4);cx.quadraticCurveTo(0,-85.6,-11.6,-90.4);cx.closePath();chinaFill(cx,l);
