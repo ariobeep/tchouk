@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.120"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.121"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2369,13 +2369,20 @@ function schermoLivelli(m=modo()){
  if(m===MODI.serio&&overAperto){const b=document.createElement("button"),t=document.createElement("b"),u=document.createElement("small");b.type="button";b.className="lvbtn segreto";t.textContent=SOPRA40.n;u.textContent="Livello segreto · Obiettivo: "+SOPRA40.t+" tiri";b.append(t,u);b.onclick=apriOver;grid.append(b)}
  btn("Menu",menu);
 }
+// prima di Rimini si legge chi è in testa: subito quello dell'ultima volta, poi quello vero appena il foglio risponde
+async function chiRegna(p){
+ const scrivi=r=>{if(r&&r.nome&&p.isConnected)p.textContent="Il re di Viserba "+(nome&&String(r.nome).toLowerCase()===nome.toLowerCase()?"sei tu":"è "+r.nome)+", con "+r.punti+(Number(r.punti)===1?" punto.":" punti.")};
+ if(!online()){scrivi(TOP.mare[0]);return}
+ scrivi(mem.get("tchouk-re",null));
+ try{const [r]=await chiama(null,"mare");mem.set("tchouk-re",r?{nome:r.nome,punti:r.punti}:null);if(r)scrivi(r);else if(p.isConnected)p.textContent="Classifica a parte"}catch(_){} // senza rete resta quello che c'era
+}
 let ripresa=null; // da dove si può ripartire: livello, punti di partenza, testo del pulsante
 function intro(i){
  if(ripresa&&i!==ripresa.li)ripresa=null;totInizio=tot;bonus=0;coriandoli=[];
  li=i;L=livello(i);posto=null;tiriMare=0;sbornia=1;annuncio=null;if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
  $("hud").hidden=false;hud();schermo();
  difese=0;
- if(L.segreto){el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Trascina la palla di lato per scegliere da dove tirare.");el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
+ if(L.segreto){chiRegna(el("p","","Classifica a parte"));el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Trascina la palla di lato per scegliere da dove tirare.");el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
  else{el("p","",titolo(i)+(runCompleta?"":" · Fuori classifica"));el("h2","",L.n);if(L.posto)el("p","posto",L.posto);vignetta(L.chi,false,L.naz);el("p","",L.d);el("p","compito",(L.passa?"Falla prendere "+L.t+" volte":L.coni.length?"Colpisci "+L.t+" cinesini":"Segna "+L.t+" tiri")+" in 60 secondi");if(L.passa)el("p","","Ogni tiro preso vale 5 punti. Il tempo che avanza non conta.");else if(L.coni.length)el("p","","Ogni tiro segnato vale 5 punti, ogni secondo che avanza ne vale 1.")}
  btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
 }
