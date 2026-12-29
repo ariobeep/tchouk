@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.152"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.153"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2107,7 +2107,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   cx.fillStyle="#a5713f";for(const [x,y,r] of R){cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
   cx.lineWidth=1.1;for(const [x,y,r] of R.slice(1)){cx.beginPath();cx.arc(x,y,r*.55,.6,4.9);cx.stroke()}
   cx.fillStyle="#2b62c4";cx.beginPath();cx.roundRect(-4.2,-2.6,8.4,4,1.8);chinaFill(cx,l);cx.restore();cx.restore();return}
- if(M==="svizzera"&&d.i===0||M==="spalla"&&d.i===2||M==="kaoh"&&d.i===2){ // coda alta, che esce di lato perché si veda: l'11 di Ginevra e il 23 di Kaohsiung (neri) e la 12 di Traiskirchen (bionda)
+ if(M==="svizzera"&&d.i===0||M==="spalla"&&d.i===2){ // coda alta, che esce di lato perché si veda: l'11 di Ginevra (mora) e la 12 di Traiskirchen (bionda)
   const [ca,ci,el]=M==="spalla"?["#ecc866","#b08431","#f0642c"]:["#1b1615","#6a5f62","#e0322e"];
   cx.fillStyle=ca;cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);
   cx.strokeStyle=ci;cx.lineWidth=1.1;for(const [x,y] of[[-10.6,-98],[-7.6,-91],[-1.6,-87.6],[5,-88.6]]){cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(x*.5,y-5,2.6+x*.2,-103+(y+98)*.25);cx.stroke()}
@@ -2136,7 +2136,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   for(const [x,y,a,b] of[[-14.4,-101,-13.6,-102],[-14.6,-109.5,-11,-107.5],[-10.6,-114.4,-7.4,-110.8],[-6,-117,-3,-112.4],[-1,-118,1.4,-112.6],[4.4,-117.4,5.6,-111.6],[9.4,-115,9.6,-109],[13.8,-110.4,13,-104],[14.6,-101.6,13.4,-94]]){cx.lineTo(x,y);cx.lineTo(a,b)}
   for(const [x,y] of[[10,-91.5],[7,-92.6],[4,-90],[0,-91.4],[-4,-90],[-7,-92.6],[-10,-91.5]])cx.lineTo(x,y);cx.closePath();chinaFill(cx,l);
   cx.strokeStyle="#b98a2c";cx.lineWidth=1.2;for(const [x,y,a,b] of[[-7.4,-99,-9.6,-106],[-2.8,-100,-4,-109],[2.2,-100,2.8,-109],[7,-99.5,8.8,-106.5]])seg(cx,[x,y],[a,b]);cx.restore();return}
- cx.fillStyle=M==="varese"||L.oliva?"#141011":(L.over?CAPELLI_OVER:CAPELLI)[tipo];cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);if(L.over&&d.i===1){const c=cx.fillStyle;cx.fillStyle=pe;cx.beginPath();cx.ellipse(0,-102.5,9.4,7.4,0,0,7);chinaFill(cx,1);cx.fillStyle=c}if((d.i%3===0||M==="892")&&M!=="natale"){const capelli=cx.fillStyle;cx.fillStyle="#fff";cx.beginPath();cx.rect(-13.5,-98,27,4.5);chinaFill(cx,l);cx.fillStyle=capelli}if(d.i%3===2){cx.beginPath();cx.ellipse(0,-84,5,10,q*.3,0,7);chinaFill(cx,l)}if(M==="natale")cappello(-103,l,1,d.i%2?-1:1);
+ cx.fillStyle=M==="varese"||L.oliva?"#141011":(L.over?CAPELLI_OVER:CAPELLI)[tipo];cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);if(L.over&&d.i===1){const c=cx.fillStyle;cx.fillStyle=pe;cx.beginPath();cx.ellipse(0,-102.5,9.4,7.4,0,0,7);chinaFill(cx,1);cx.fillStyle=c}if((d.i%3===0||M==="892")&&M!=="natale"&&M!=="kaoh"){const capelli=cx.fillStyle;cx.fillStyle="#fff";cx.beginPath();cx.rect(-13.5,-98,27,4.5);chinaFill(cx,l);cx.fillStyle=capelli}if(d.i%3===2&&M!=="kaoh"){cx.beginPath();cx.ellipse(0,-84,5,10,q*.3,0,7);chinaFill(cx,l)}if(M==="natale")cappello(-103,l,1,d.i%2?-1:1);
  cx.restore();
 }
 const TINTE=["#ee8440","#f7cf3d","#fdfcf7","#7ed05a","#ef6f9f"];
