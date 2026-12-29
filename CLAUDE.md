@@ -110,4 +110,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - EWC di "Per sport" (Düsseldorf): difendono il 35, biondo e molto alto di statura, e il 6, moro di capelli e di pelle chiara.
 - Serie A a Brembate Sopra: difende il 7, capelli neri mossi e fascetta nera.
 - Serie A a Caronno Pertusella: difendono l'11, capelli neri corti senza fascia, e il 38, capelli neri e pelle chiara.
-- Play-off a Gerenzano: difendono il 5 (capelli neri lisci fino al collo, fascetta bianca), la 13 (capelli ricci raccolti in una coda) e il 15 (capelli mossi biondo castano, senza fascia).
+- Play-off a Gerenzano: difendono il 5 (capelli neri lisci fino al collo, fascetta bianca), la 13 (pelle chiara, capelli ricci castano chiaro raccolti in una coda) e il 15 (capelli mossi biondo castano, senza fascia).
