@@ -28,7 +28,7 @@
 - Niente medaglie, scelta del personaggio, cani,
   tempi supplementari o pannello che gira.
 - Niente scritte sulle maglie, tranne quelle già presenti.
-- Chi difende ha il numero, ma non in spiaggia e nei tornei (restano il 15 di Saronno e il 892; a Ginevra il 3, biondo con i capelli mossi e la fascia, l'11, mora con la coda e bassa di statura, e il 23, senza capelli, di pelle chiara e con la fascia bianca).
+- Chi difende ha il numero, ma non in spiaggia e nei tornei (restano il 15 di Saronno e il 892; a Ginevra il 3, biondo con i capelli mossi e la fascia, l'11, mora con la coda alta di lato e bassa di statura, e il 23, senza capelli, di pelle chiara e con la fascia bianca).
 - Rimini: fuori carriera, tre persone nel pubblico. La difesa migliora ogni 5 punti; a 10 entra il terzo difensore, a 20 si tira dagli angoli come a Ginevra, a 30 si scambiano di posto come ai Mondiali. Da 30 in poi corrono anche il 10% più veloci ogni 5 punti, senza limite, e sempre a 30 entra il quarto, con la maglia bianca "Heart Attack" (senza il marchio della ditta). Uno ha la maglia bianca semplice (i fulmini a Rimini sono stati tolti) ed è rasato biondo, con i fiori viola sulla testa e l'orecchino a sinistra. Dopo 5 difese di fila (le azzera solo un punto) la partita finisce; in classifica vanno i punti.
 - PROVA = true apre tutti i livelli: solo per le prove,
   online resta false.
