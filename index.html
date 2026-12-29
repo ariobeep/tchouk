@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.158"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.159"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1168,7 +1168,7 @@ function rinforzo(){
  annuncio={s:"Con la pioggia io non gioco!",t:.3,fiori:1,poi:{s:"Arriva un altro compagno in difesa!",t:2.9}};pioggiaFino=tiriMare+TIRI_PIOGGIA;
 }
 function camminaAssente(dt){
- if(!assente)return;const {d,lato,torna}=assente,p=P(d.x,0,d.z),fuori=lato>0?p[0]>W+OX/S+60:p[0]<-OX/S-60,v=torna?-lato*3.2:fuori?0:lato*1.7;
+ if(!assente)return;const {d,lato,torna}=assente,p=P(d.x,0,d.z),fuori=lato>0?p[0]>W+OX/S+60:p[0]<-OX/S-60,v=torna?-lato*2:fuori?0:lato*1.7;
  d.vx=v;d.vz=0;d.x+=v*dt;d.passo+=Math.abs(v)*dt*7;
  if(torna&&Math.abs(d.x)<=CAMPO-.1){d.vx=0;assente=null;const [o,terzo]=dif;dif=[o,d,terzo];posti(IN_TRE)}
 }
@@ -1624,7 +1624,8 @@ function tick(dt){
   if(time<=0){time=0;mode="buzzer";grace=2.6;ready=null;sw=null;aggiornaControlli();suona("sirena");hud()}
  }else if(mode==="vinto"){grace-=dt;if(grace<=0)fineLivello() // obiettivo raggiunto: un attimo di festa e il livello finisce
  }else if(mode==="buzzer"){grace-=dt;if(grace<=0||!L.segreto&&!balls.some(viva))fineLivello()}
- if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;if(tiriMare>=pioggiaFino){pioggiaFino=0;if(assente)assente.torna=true}if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncio={s:SVEGLIA[tiriMare/PASSO_TIRI-1],t:.8};else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3&&!assente)rinforzo();else if(mareDa(PUNTI_QUARTO)&&dif.length===3)quarto()}
+ if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;const prima=annuncio,smette=pioggiaFino&&tiriMare>=pioggiaFino;if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncio={s:SVEGLIA[tiriMare/PASSO_TIRI-1],t:.8};else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3&&!assente)rinforzo();else if(mareDa(PUNTI_QUARTO)&&dif.length===3)quarto();
+  if(smette){pioggiaFino=0;if(assente){assente.torna=true;annuncio={s:"Ha smesso? Allora rientro!",t:.3,fiori:1,poi:annuncio&&annuncio!==prima?{...annuncio,t:2.9}:null}}}}
  if(annuncio&&(annuncio.t-=dt)<=0){voce={s:annuncio.s,t:0,i:5,fiori:annuncio.fiori};suona("sveglia");annuncio=annuncio.poi||null}
  colpo.t+=dt;gesto.t+=dt;scossa*=Math.exp(-5*dt);
  if(penT>0){penT=Math.max(0,penT-dt);const hp=$("hPen");hp.style.opacity=Math.min(1,penT*2.2);hp.style.transform="translate(-50%,"+(calm?0:(1.1-penT)*10)+"px)"}
