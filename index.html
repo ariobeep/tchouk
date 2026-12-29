@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.148"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.149"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -156,7 +156,7 @@ const LIVELLI=[
  {n:"Serie A",tamburi:1,palla:"verde",posto:"Palasport \"Roberto Banfi\"\nPalamadonna, Rovello Porro",amb:"banfi",maglia:"stelle",pub:3,f:"Campioni d'Italia! In tribuna c'è qualcuno: metà tifa, metà aspetta di capire se l'anno prossimo giocherà in un'altra squadra.",d:"Serie A! Lo dici in ufficio e ti chiedono quanto guadagni. In realtà paghi tu. C'è perfino un arbitro, e sembra sapere le regole.",chi:["tu", "arbitro"],t:7,lato:1,dif:[[0,3.1,.4]],vel:1.4},
  {n:"EWC",posto:"Schlossgymnasium Benrath\nDüsseldorf",amb:"benrath",maglia:"draghi",pub:6,f:"Avete vinto in Europa! In ufficio ti chiedono: «Cosa hai visitato?». Palestre. Poi chiama la nazionale: ti vogliono! Ci sono due infortunati.",d:"Si va in Europa! Dieci ore di pulmino e un solo autogrill. In campo sanno difendere in due.",chi:["amica", "tu", "amico"],t:6,lato:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.1},
  {n:"Torneo di Ginevra",naz:1,palla:"rossa",posto:"Centre sportif de la Queue-d'Arve\nGinevra",amb:"arve",maglia:"svizzera",pub:12,f:"Avete vinto a Ginevra! Zia Erika vi porta a vedere il lago. Dopo un'ora siete ancora nel parcheggio.",d:"Sei in nazionale! A Ginevra hanno inventato il tchoukball, e un panino costa come la trasferta. Zia Erika fa da guida: si è persa due volte. In campo sanno difendere in tre.",chi:["tu", "zia", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:.9},
- {n:"Mondiali",naz:1,delain:1,palla:"mondo",posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il basket nemmeno. Adesso avete vinto i Mondiali, e in ufficio ti chiedono: «Di cosa?».",d:"Finale mondiale: Italia con Chinese Taipei. E pensare che volevi solo provare. In campo sanno difendere tutti, e a ogni tiro si scambiano di posto. In tribuna c'è Delain, che parla solo in maiuscolo.",chi:["mister","amica","tu","delain"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
+ {n:"Mondiali",naz:1,num:[1,4,7],delain:1,palla:"mondo",posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il basket nemmeno. Adesso avete vinto i Mondiali, e in ufficio ti chiedono: «Di cosa?».",d:"Finale mondiale: Italia con Chinese Taipei. E pensare che volevi solo provare. In campo sanno difendere tutti, e a ogni tiro si scambiano di posto. In tribuna c'è Delain, che parla solo in maiuscolo.",chi:["mister","amica","tu","delain"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
 ];
 // "Sul serio": i livelli difficili, numerati da DURO in poi
 const DURO=20,num=i=>i%DURO+1,DURI={
@@ -1994,7 +1994,8 @@ const NUMERI={svizzera:[0,-37.4,17,"#fdfcf7","#8f1a1f",[11,23,3]],
  draghi:[0,-38,15,"#fdfcf7","#8f1a1f",[35,6]],taipei:[1,-38,15,"#14161f","#fdfcf7",[6,18,23]],blu:[0,-47.5,20,"#fdfcf7","",[7]],
  varese:[0,-38,15,"#fdfcf7","",[11,38]],sole:[0,-39.6,14.5,"#2b62c4","",[5,13,15]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,12]]};
 function numero(M,i){
- const n=NUMERI[M];if(!n)return;const [x,y,g,c,b,q]=n,t=q[i%q.length];cx.save();cx.textAlign="center";cx.textBaseline="alphabetic";cx.lineJoin="round";cx.font="800 "+g+"px "+TESTO;
+ const n=NUMERI[M];if(!n)return;const [x,y,g,c,b,q]=n,u=L.num||q,t=u[i%u.length]; // L.num: numeri solo di quel livello
+ cx.save();cx.textAlign="center";cx.textBaseline="alphabetic";cx.lineJoin="round";cx.font="800 "+g+"px "+TESTO;
  if(b){cx.strokeStyle=b;cx.lineWidth=3;cx.strokeText(t,x,y)}cx.fillStyle=c;cx.fillText(t,x,y);cx.restore();
 }
 // spiaggia: quella trovata al mercato, bianca con le maniche blu alla raglan e la scritta

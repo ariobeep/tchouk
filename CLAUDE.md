@@ -112,3 +112,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Serie A a Caronno Pertusella: difendono l'11, capelli neri corti senza fascia, e il 38, capelli neri e pelle chiara.
 - Play-off a Gerenzano: difendono il 5 (capelli neri lisci fino al collo, fascetta bianca), la 13 (pelle chiara, capelli ricci castano chiaro raccolti in una coda) e il 15 (capelli mossi biondo castano, senza fascia).
 - EWC a Traiskirchen: difendono il 13 (quello con la termica) e il 7, con lo stesso taglio preso da una foto (corti e sfumati sulla nuca, più pieni sopra): il 13 castano, il 7 biondo; poi la 12, bionda con la coda alta di lato.
+- Mondiali: a Ferrara difendono 1, 4 e 7 (campo `num` del livello), a Kaohsiung 6, 18 e 23.
