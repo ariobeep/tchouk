@@ -115,4 +115,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Mondiali: a Ferrara difendono 1, 4 e 7, con lo stesso taglio corto nero, il 4 con le mèche bionde (`oliva:1`). A Kaohsiung 6, 18 e 23, capelli neri uguali per tutti, senza fascia né coda (`oliva:2`), maglia dalla foto (`kaoh`: bianca, maniche rosse, spalle blu, senza il marchio della ditta). Tutti di pelle olivastra.
 - Dimostrazione in spiaggia: difende un personaggio biondo (capelli corti leggermente mossi), di pelle chiara, con due strisce nere tatuate su un braccio e su una gamba (a destra).
 - Torneo a Saronno: difende il 15, capelli castani mossi, senza fascia.
-- Rimini: quando arriva il terzo in difesa (10 punti) piove per 3 tiri (`TIRI_PIOGGIA`), poi torna il sole. È solo scenografia, non cambia la difficoltà.
+- Rimini: quando arriva il terzo in difesa (10 punti) piove per 3 tiri (`TIRI_PIOGGIA`), poi torna il sole. Quello con i fiori in testa dice «Con la pioggia io non gioco!» ed esce (`assente`): per quei tiri difendono in due, poi rientra e sono in tre.

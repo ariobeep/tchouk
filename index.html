@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.157"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.158"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1154,18 +1154,29 @@ const mareDa=n=>L.segreto&&pts>=n,maniMolli=()=>MANI_MOLLI[Math.min(MANI_MOLLI.l
 const fretta=()=>mareDa(PUNTI_MONDIALI)?1+.1*(Math.floor((pts-PUNTI_MONDIALI)/PASSO_PUNTI)+1):1;
 const inTre=()=>L.segreto&&dif.length>2;
 const IN_TRE=[[-.95,4,.3],[.95,4,.3],[0,2.4,.4]]; // in tre ognuno copre la sua parte: uno a sinistra, uno a destra, uno in mezzo
-function rinforzo(){ // entra di corsa da sinistra, e gli altri due si spostano per fare posto
- const [x,z]=limitaDif(-9,2.4);
- dif.push({x,z,f:4.2,vx:0,vz:0,passo:2,presa:0,tuffo:0,tuffoDir:1,i:2});
- const liberi=[...IN_TRE.slice(0,2)];if(dif[0].x>dif[1].x)liberi.reverse();
- dif.forEach((d,i)=>{const [hx,hz,a]=i<2?liberi[i]:IN_TRE[2],[X,Z]=limitaDif(hx,hz);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a,cambio:1.6})});
- annuncio={s:"Arriva un altro compagno in difesa!",t:.3};pioggiaFino=tiriMare+TIRI_PIOGGIA;
+function posti(P3){ // ognuno va al suo posto: i primi due restano dalla loro parte
+ const liberi=[...P3.slice(0,2)],[a,b]=dif;if(a.x>b.x)liberi.reverse();
+ dif.forEach((d,i)=>{const [hx,hz,a]=i<2?liberi[i]:P3[2],[X,Z]=limitaDif(hx,hz);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a,cambio:1.6})});
+}
+// comincia a piovere: quello con i fiori in testa non gioca con la pioggia ed esce, e al suo posto entra di corsa il terzo.
+// Quando smette rientra, e da lì sono in tre
+let assente=null; // chi è uscito: {d, lato, torna}
+function rinforzo(){
+ const d=dif.find(q=>q.i===1),o=dif.find(q=>q!==d),lato=d.x<o.x?-1:1,[x,z]=limitaDif(lato*9,2.4);
+ assente={d,lato,torna:false};Object.assign(d,{presa:0,tuffo:0,corre:false});
+ dif=[o,{x,z,f:4.2,vx:0,vz:0,passo:2,presa:0,tuffo:0,tuffoDir:1,i:2}];posti(L.dif);
+ annuncio={s:"Con la pioggia io non gioco!",t:.3,fiori:1,poi:{s:"Arriva un altro compagno in difesa!",t:2.9}};pioggiaFino=tiriMare+TIRI_PIOGGIA;
+}
+function camminaAssente(dt){
+ if(!assente)return;const {d,lato,torna}=assente,p=P(d.x,0,d.z),fuori=lato>0?p[0]>W+OX/S+60:p[0]<-OX/S-60,v=torna?-lato*3.2:fuori?0:lato*1.7;
+ d.vx=v;d.vz=0;d.x+=v*dt;d.passo+=Math.abs(v)*dt*7;
+ if(torna&&Math.abs(d.x)<=CAMPO-.1){d.vx=0;assente=null;const [o,terzo]=dif;dif=[o,d,terzo];posti(IN_TRE)}
 }
 const IN_QUATTRO=[[-.95,4.3,.2],[.95,4.3,.2],[-.8,2,.3],[.8,2,.3]]; // due vicino all'area e due dietro
 function quarto(){ // entra di corsa da destra, e ognuno va al posto più vicino
- const [x,z]=limitaDif(9,2.4),posti=[...IN_QUATTRO];
+ const [x,z]=limitaDif(9,2.4),vuoti=[...IN_QUATTRO];
  dif.push({x,z,f:5.5,vx:0,vz:0,passo:3,presa:0,tuffo:0,tuffoDir:1,i:3});
- dif.forEach(d=>{const p=posti.reduce((a,q)=>Math.hypot(q[0]-d.x,q[1]-d.z)<Math.hypot(a[0]-d.x,a[1]-d.z)?q:a);posti.splice(posti.indexOf(p),1);const [X,Z]=limitaDif(p[0],p[1]);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a:p[2],cambio:1.6})});
+ dif.forEach(d=>{const p=vuoti.reduce((a,q)=>Math.hypot(q[0]-d.x,q[1]-d.z)<Math.hypot(a[0]-d.x,a[1]-d.z)?q:a);vuoti.splice(vuoti.indexOf(p),1);const [X,Z]=limitaDif(p[0],p[1]);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a:p[2],cambio:1.6})});
  annuncio={s:"In difesa adesso sono in quattro!",t:.3};
 }
 // a Rimini, quando arriva il terzo in difesa, piove per TIRI_PIOGGIA tiri. È solo scenografia: tiro e difesa non cambiano
@@ -1283,7 +1294,7 @@ function avviso(){ // unico spazio per le scritte: in alto, sopra il tabellone
  cx.fillStyle=aiuto?"#ffe7a3":"#fffdf6";cx.fill();cx.strokeStyle=INK;cx.lineWidth=2;cx.stroke();
  cx.fillStyle=INK;cx.textAlign="center";cx.fillText(s,W/2+f/2,y+5);
  if(f){ // la faccia di chi parla
-  const p=gente(voce.i),k=1.25,X=x+20,Y=y-1;cx.fillStyle=M.bordo;cx.beginPath();cx.arc(X,Y,21,0,7);cx.fill();cx.strokeStyle=INK;cx.lineWidth=2;cx.stroke();cx.save();cx.beginPath();cx.arc(X,Y,20,0,7);cx.clip();cx.translate(X-p.x*k,Y+2-536*k*(p.t==="bimbo"?1.0167:1));cx.scale(k,k);persona(p,voce.i,1.2);cx.restore();
+  const p=gente(voce.i),k=1.25,X=x+20,Y=y-1;cx.fillStyle=M.bordo;cx.beginPath();cx.arc(X,Y,21,0,7);cx.fill();cx.strokeStyle=INK;cx.lineWidth=2;cx.stroke();cx.save();cx.beginPath();cx.arc(X,Y,20,0,7);cx.clip();if(voce.fiori){const q=P(0,0,2),r=1.15/(q[2]*.95/100);cx.translate(X,Y+111);cx.scale(r,r);cx.translate(-q[0],-q[1]);difensore({x:0,z:2,vx:0,vz:0,f:0,passo:0,presa:0,tuffo:0,i:1})}else{cx.translate(X-p.x*k,Y+2-536*k*(p.t==="bimbo"?1.0167:1));cx.scale(k,k);persona(p,voce.i,1.2)}cx.restore();
  }
  cx.restore();
 }
@@ -1411,6 +1422,7 @@ function limitaDif(x,z){
  return[x,z];
 }
 function schiera(){
+ assente=null;
  dif=L.dif.map(([x,z,a],i)=>{const [lx,lz]=limitaDif(x,z);return{x:lx,z:lz,bx:lx,bz:lz,hx:lx,hz:lz,a,f:i*2.1,vx:0,vz:0,passo:i,presa:0,tuffo:0,tuffoDir:1,i}});
  acciaccoA=5;ultimi=[];coni=L.coni.map(([x,z],i)=>({i,x,z,tx:x,tz:z,giu:9,s:1}));
 }
@@ -1603,7 +1615,7 @@ function battito(s){ // il tempo pulsa, sempre più forte
 }
 function tick(dt){
  if(mode==="pausa")return;
- if(L.segreto)smaltisci(dt);
+ if(L.segreto){smaltisci(dt);camminaAssente(dt)}
  pioggia=pioggiaFino&&L.segreto?Math.min(1,pioggia+dt*.7):Math.max(0,pioggia-dt*.5);
  clock+=dt;for(const b of balls)passo(b,dt*1.15);balls=balls.filter(b=>!b.via);difendi(dt*1.15);
  if(mode==="play"&&!L.segreto){
@@ -1612,8 +1624,8 @@ function tick(dt){
   if(time<=0){time=0;mode="buzzer";grace=2.6;ready=null;sw=null;aggiornaControlli();suona("sirena");hud()}
  }else if(mode==="vinto"){grace-=dt;if(grace<=0)fineLivello() // obiettivo raggiunto: un attimo di festa e il livello finisce
  }else if(mode==="buzzer"){grace-=dt;if(grace<=0||!L.segreto&&!balls.some(viva))fineLivello()}
- if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;if(tiriMare>=pioggiaFino)pioggiaFino=0;if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncio={s:SVEGLIA[tiriMare/PASSO_TIRI-1],t:.8};else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3)rinforzo();else if(mareDa(PUNTI_QUARTO)&&dif.length===3)quarto()}
- if(annuncio&&(annuncio.t-=dt)<=0){voce={s:annuncio.s,t:0,i:5};suona("sveglia");annuncio=null}
+ if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;if(tiriMare>=pioggiaFino){pioggiaFino=0;if(assente)assente.torna=true}if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncio={s:SVEGLIA[tiriMare/PASSO_TIRI-1],t:.8};else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3&&!assente)rinforzo();else if(mareDa(PUNTI_QUARTO)&&dif.length===3)quarto()}
+ if(annuncio&&(annuncio.t-=dt)<=0){voce={s:annuncio.s,t:0,i:5,fiori:annuncio.fiori};suona("sveglia");annuncio=annuncio.poi||null}
  colpo.t+=dt;gesto.t+=dt;scossa*=Math.exp(-5*dt);
  if(penT>0){penT=Math.max(0,penT-dt);const hp=$("hPen");hp.style.opacity=Math.min(1,penT*2.2);hp.style.transform="translate(-50%,"+(calm?0:(1.1-penT)*10)+"px)"}
  muta=Math.max(0,muta-dt);if(voce&&(voce.t+=dt)>(voce.poi?2:2.8))voce=voce.poi?{s:voce.poi[0],t:.15,i:voce.i,poi:voce.poi[1]?voce.poi.slice(1):0}:null; // una frase lunga si dice a pezzi
@@ -2232,7 +2244,7 @@ function disegna(){
  for(const b of balls)if(b.fase!=="mano")ombra(P(b.x,0,b.z),BR*(1+b.y*.12),BR*.42,.55-Math.min(.3,b.y*.1));
  // dal più lontano al più vicino
  const sbronza=L.segreto&&!calm&&sbornia>.02?Math.sin(clock*1.5)*sbornia:0,doppio=(f,m,a,X,Y,l)=>{if(sbronza)fantasma(f,X,Y,l,[[sbronza*m,Math.cos(clock*1.1)*m*.3*sbornia,a*sbornia]])}; // vista doppia
- const cose=[{z:ZP+.2,f:()=>{pannelloVeloce();doppio(pannelloVeloce,13,.34,W/2,308,150)}},...(L.arbitro?[{z:8.45,f:()=>arbitro(1.6)}]:[]),...coni.map(c=>({z:c.z,f:()=>cinesino(c)})),...dif.map(d=>({z:d.z,f:()=>{const p=P(d.x,0,d.z);brillo(()=>difensore(d,1.7),p[0],p[1]-p[2]*.5,p[2]*1.9,14,.34)}})),...balls.map(b=>({z:b.fase==="rete"?ZP-.1:b.fase==="volo"&&b.z>ZP-.45?ZP-.1:b.z,f:()=>{
+ const cose=[{z:ZP+.2,f:()=>{pannelloVeloce();doppio(pannelloVeloce,13,.34,W/2,308,150)}},...(L.arbitro?[{z:8.45,f:()=>arbitro(1.6)}]:[]),...coni.map(c=>({z:c.z,f:()=>cinesino(c)})),...(assente?[...dif,assente.d]:dif).map(d=>({z:d.z,f:()=>{const p=P(d.x,0,d.z);brillo(()=>difensore(d,1.7),p[0],p[1]-p[2]*.5,p[2]*1.9,14,.34)}})),...balls.map(b=>({z:b.fase==="rete"?ZP-.1:b.fase==="volo"&&b.z>ZP-.45?ZP-.1:b.z,f:()=>{
   if(b.t>.9&&b.fase==="morta")cx.globalAlpha=Math.max(0,(1.3-b.t)/.4);
   if(b.fase==="rete"){const q=Math.sin(b.t/.09*Math.PI/2)*.3;palla({...b,z:b.z+q*Math.cos(TILT),y:b.y-q*Math.sin(TILT)})}else{const p=P(b.x,b.y,b.z);brillo(()=>palla(b),p[0],p[1],p[2]*BR*4,10,.42)}cx.globalAlpha=1}}))];
  cose.sort((a,b)=>b.z-a.z).forEach(c=>c.f());
