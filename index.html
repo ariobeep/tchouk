@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.162"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.163"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2526,7 +2526,7 @@ function apriPausa(){
  mode="pausa";sw=null;schermo();
  if(L.segreto){el("h2","","Pausa");el("p","","Tieni gli occhi chiusi un attimo. "+pts+(pts===1?" punto":" punti")+" finora.");btn("Riprendi",riprendiPausa,true).focus();btn("Basta, tutti in acqua",fineMare);btn("Menu",menu);return}
  el("h2","","Pausa");
- el("p","",(L.over?"":"Livello "+num(li)+" — ")+L.n+" · "+pts+" / "+L.t+" punti · "+Math.ceil(time)+"s rimasti.");
+ el("p","",(L.over?"":"Livello "+num(li)+" — ")+L.n+" · "+(pts+" / "+L.t+" punti").replace(/ /g,"\u00a0")+" · "+Math.ceil(time)+"s\u00a0rimasti.");
  btn("Riprendi",riprendiPausa,true).focus();
  btn("Rigioca questo livello",()=>{tot=totInizio;intro(li)});
  btn("Menu",menu);
@@ -2536,6 +2536,7 @@ function riprendiPausa(){
  $("over").hidden=true;mode="play";aggiornaControlli();last=performance.now();acc=0;
 }
 $("pausa").onclick=()=>{audio();apriPausa()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)apriPausa()}); // chiamata, altra app o schermo spento: al ritorno il gioco è in pausa
 addEventListener("keydown",e=>{
  if(e.target&&e.target.tagName==="INPUT")return;
  if(e.key==="p"||e.key==="P"||e.key==="Escape"){
