@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.149"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.150"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -156,7 +156,7 @@ const LIVELLI=[
  {n:"Serie A",tamburi:1,palla:"verde",posto:"Palasport \"Roberto Banfi\"\nPalamadonna, Rovello Porro",amb:"banfi",maglia:"stelle",pub:3,f:"Campioni d'Italia! In tribuna c'è qualcuno: metà tifa, metà aspetta di capire se l'anno prossimo giocherà in un'altra squadra.",d:"Serie A! Lo dici in ufficio e ti chiedono quanto guadagni. In realtà paghi tu. C'è perfino un arbitro, e sembra sapere le regole.",chi:["tu", "arbitro"],t:7,lato:1,dif:[[0,3.1,.4]],vel:1.4},
  {n:"EWC",posto:"Schlossgymnasium Benrath\nDüsseldorf",amb:"benrath",maglia:"draghi",pub:6,f:"Avete vinto in Europa! In ufficio ti chiedono: «Cosa hai visitato?». Palestre. Poi chiama la nazionale: ti vogliono! Ci sono due infortunati.",d:"Si va in Europa! Dieci ore di pulmino e un solo autogrill. In campo sanno difendere in due.",chi:["amica", "tu", "amico"],t:6,lato:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.1},
  {n:"Torneo di Ginevra",naz:1,palla:"rossa",posto:"Centre sportif de la Queue-d'Arve\nGinevra",amb:"arve",maglia:"svizzera",pub:12,f:"Avete vinto a Ginevra! Zia Erika vi porta a vedere il lago. Dopo un'ora siete ancora nel parcheggio.",d:"Sei in nazionale! A Ginevra hanno inventato il tchoukball, e un panino costa come la trasferta. Zia Erika fa da guida: si è persa due volte. In campo sanno difendere in tre.",chi:["tu", "zia", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:.9},
- {n:"Mondiali",naz:1,num:[1,4,7],delain:1,palla:"mondo",posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il basket nemmeno. Adesso avete vinto i Mondiali, e in ufficio ti chiedono: «Di cosa?».",d:"Finale mondiale: Italia con Chinese Taipei. E pensare che volevi solo provare. In campo sanno difendere tutti, e a ogni tiro si scambiano di posto. In tribuna c'è Delain, che parla solo in maiuscolo.",chi:["mister","amica","tu","delain"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
+ {n:"Mondiali",naz:1,num:[1,4,7],oliva:1,delain:1,palla:"mondo",posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il basket nemmeno. Adesso avete vinto i Mondiali, e in ufficio ti chiedono: «Di cosa?».",d:"Finale mondiale: Italia con Chinese Taipei. E pensare che volevi solo provare. In campo sanno difendere tutti, e a ogni tiro si scambiano di posto. In tribuna c'è Delain, che parla solo in maiuscolo.",chi:["mister","amica","tu","delain"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
 ];
 // "Sul serio": i livelli difficili, numerati da DURO in poi
 const DURO=20,num=i=>i%DURO+1,DURI={
@@ -2033,7 +2033,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
  if(!calm&&td>.35){cx.strokeStyle=INK;cx.lineWidth=1.4;cx.globalAlpha=td*.55;for(const y0 of[-66,-44,-22])seg(cx,[-tDir*30,y0],[-tDir*46,y0+4]);cx.globalAlpha=1}
  const linea=(c,lw,...a)=>{cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();a.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));chinaStroke(cx,l)};
  const termica=L.termica&&d.i===0; // uno solo gioca con la termica lunga nera
- const tw=M==="taipei",tipo=M==="chit"?1:M==="bianca"||(M==="draghi"||M==="svizzera"||M==="varese"||M==="sole"||M==="spalla")&&d.i===1?0:d.i%3,pe=(tw?PELLE_TW:PELLE)[tipo];
+ const tw=M==="taipei",tipo=M==="chit"?1:M==="bianca"||(M==="draghi"||M==="svizzera"||M==="varese"||M==="sole"||M==="spalla")&&d.i===1?0:d.i%3,pe=L.oliva?"#c49a63":(tw?PELLE_TW:PELLE)[tipo];
  for(const s of[-1,1]){const alza=Math.max(0,s*q)*11+(td>0&&!calm?td*10:0);linea(pe,10,[s*9,-36],[s*21,-21-alza*.4],[s*18-tDir*td*(calm?0:10),-6-alza]);if(L.segreto||L.sabbia){cx.fillStyle=pe;cx.beginPath();cx.ellipse(s*19-tDir*td*(calm?0:10),-2-alza,8.5,4.4,0,0,7);chinaFill(cx,l);continue}linea("#fff",8,[s*18.6-tDir*td*(calm?0:6),-10-alza],[s*18-tDir*td*(calm?0:10),-6-alza]);cx.fillStyle="#f2f2ee";cx.beginPath();cx.ellipse(s*19-tDir*td*(calm?0:10),-2-alza,9,5,0,0,7);chinaFill(cx,l);cx.fillStyle="#d8402c";cx.beginPath();cx.rect(s*19-8-tDir*td*(calm?0:10),-2-alza,16,2);chinaFill(cx,l)}
  const y=t*.6,colP=M==="cuore"?COBALTO:M==="bianca"?"#26262b":M==="chit"?"#a8323a":M==="zeroes"?"#2a2b31":M==="uva"?VINO:M==="stelle"?SPAZIO:M==="fulmini"?NERO:M==="draghi"?MARINA:M==="taipei"?"#1f3f8f":M==="svizzera"?"#26262b":M==="rossa"?"#18203c":M==="saronno"?COBALTO:M==="blu"?"#f6f3ea":M==="varese"?ROSSO:M==="sole"?"#2b62c4":M==="spalla"?"#1b2447":M==="892"?"#d02a20":M==="demo"?"#2f7fd0":M==="natale"?["#b9a67c","#8fa3b8"][d.i%2]:"#3b5fa6";
  linea(colP,19,[-8,-38],[-13,-30]);linea(colP,19,[8,-38],[13,-30]);
@@ -2096,7 +2096,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   cx.fillStyle="#a5713f";for(const [x,y,r] of R){cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
   cx.lineWidth=1.1;for(const [x,y,r] of R.slice(1)){cx.beginPath();cx.arc(x,y,r*.55,.6,4.9);cx.stroke()}
   cx.fillStyle="#2b62c4";cx.beginPath();cx.roundRect(-4.2,-2.6,8.4,4,1.8);chinaFill(cx,l);cx.restore();cx.restore();return}
- if(M==="svizzera"&&d.i===0||M==="spalla"&&d.i===2){ // coda alta, che esce di lato perché si veda: l'11 di Ginevra (mora) e la 12 di Traiskirchen (bionda)
+ if(M==="svizzera"&&d.i===0||M==="spalla"&&d.i===2||L.oliva&&d.i===2){ // coda alta, che esce di lato perché si veda: l'11 di Ginevra e il 7 di Ferrara (neri) e la 12 di Traiskirchen (bionda)
   const [ca,ci,el]=M==="spalla"?["#ecc866","#b08431","#f0642c"]:["#1b1615","#6a5f62","#e0322e"];
   cx.fillStyle=ca;cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);
   cx.strokeStyle=ci;cx.lineWidth=1.1;for(const [x,y] of[[-10.6,-98],[-7.6,-91],[-1.6,-87.6],[5,-88.6]]){cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(x*.5,y-5,2.6+x*.2,-103+(y+98)*.25);cx.stroke()}
@@ -2124,7 +2124,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   for(const [x,y,a,b] of[[-14.4,-101,-13.6,-102],[-14.6,-109.5,-11,-107.5],[-10.6,-114.4,-7.4,-110.8],[-6,-117,-3,-112.4],[-1,-118,1.4,-112.6],[4.4,-117.4,5.6,-111.6],[9.4,-115,9.6,-109],[13.8,-110.4,13,-104],[14.6,-101.6,13.4,-94]]){cx.lineTo(x,y);cx.lineTo(a,b)}
   for(const [x,y] of[[10,-91.5],[7,-92.6],[4,-90],[0,-91.4],[-4,-90],[-7,-92.6],[-10,-91.5]])cx.lineTo(x,y);cx.closePath();chinaFill(cx,l);
   cx.strokeStyle="#b98a2c";cx.lineWidth=1.2;for(const [x,y,a,b] of[[-7.4,-99,-9.6,-106],[-2.8,-100,-4,-109],[2.2,-100,2.8,-109],[7,-99.5,8.8,-106.5]])seg(cx,[x,y],[a,b]);cx.restore();return}
- cx.fillStyle=M==="varese"?"#17110f":(L.over?CAPELLI_OVER:tw?CAPELLI_TW:CAPELLI)[tipo];cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);if(L.over&&d.i===1){const c=cx.fillStyle;cx.fillStyle=pe;cx.beginPath();cx.ellipse(0,-102.5,9.4,7.4,0,0,7);chinaFill(cx,1);cx.fillStyle=c}if((d.i%3===0||M==="892")&&M!=="natale"){const capelli=cx.fillStyle;cx.fillStyle="#fff";cx.beginPath();cx.rect(-13.5,-98,27,4.5);chinaFill(cx,l);cx.fillStyle=capelli}if(d.i%3===2){cx.beginPath();cx.ellipse(0,-84,5,10,q*.3,0,7);chinaFill(cx,l)}if(M==="natale")cappello(-103,l,1,d.i%2?-1:1);
+ cx.fillStyle=M==="varese"||L.oliva?"#141011":(L.over?CAPELLI_OVER:tw?CAPELLI_TW:CAPELLI)[tipo];cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);if(L.over&&d.i===1){const c=cx.fillStyle;cx.fillStyle=pe;cx.beginPath();cx.ellipse(0,-102.5,9.4,7.4,0,0,7);chinaFill(cx,1);cx.fillStyle=c}if((d.i%3===0||M==="892")&&M!=="natale"){const capelli=cx.fillStyle;cx.fillStyle="#fff";cx.beginPath();cx.rect(-13.5,-98,27,4.5);chinaFill(cx,l);cx.fillStyle=capelli}if(d.i%3===2){cx.beginPath();cx.ellipse(0,-84,5,10,q*.3,0,7);chinaFill(cx,l)}if(M==="natale")cappello(-103,l,1,d.i%2?-1:1);
  cx.restore();
 }
 const TINTE=["#ee8440","#f7cf3d","#fdfcf7","#7ed05a","#ef6f9f"];
