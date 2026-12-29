@@ -109,4 +109,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Mondiali (Ferrara e Kaohsiung): durante lo scambio di posto chi corre sulla palla tiene la velocità dello scambio. Prima rallentava e i tiri velocissimi entravano sempre.
 - EWC di "Per sport" (Düsseldorf): difendono il 35, biondo e molto alto di statura, e il 6, moro di capelli e di pelle chiara.
 - Serie A a Brembate Sopra: difende il 7, capelli neri mossi e fascetta nera.
-- Serie A a Caronno Pertusella: difendono l'11, capelli neri corti e fascia bianca, e il 38, capelli neri e pelle chiara.
+- Serie A a Caronno Pertusella: difendono l'11, capelli neri corti senza fascia, e il 38, capelli neri e pelle chiara.
