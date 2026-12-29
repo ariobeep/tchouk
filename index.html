@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.124"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.125"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1940,14 +1940,15 @@ function magliaRossa(l){
  cx.fillStyle="#fdfcf7";for(const d of[-1,1]){cx.beginPath();cx.moveTo(d*5,-81);cx.lineTo(d*21,-81);cx.lineTo(d*21,-68);cx.quadraticCurveTo(d*14,-74.5,d*6,-76.5);cx.closePath();cx.fill()}
  cx.fillStyle="#ffffff2e";cx.beginPath();cx.ellipse(-9,-60,5,12,.2,0,7);cx.fill();cx.strokeStyle="#7d141c90";cx.lineWidth=1.1;for(let h=0;h<4;h++)seg(cx,[8+h*2.4,-37-h],[14+h,-47-h*2]);cx.restore();
 }
-function magliaSvizzera(l){
+function magliaSvizzera(l,i=2){ // con il numero lo stemma è più piccolo e sta in alto
+ const [sy,sr]=i<2?[-62.5,9.6]:[-54,15.2];
  cx.fillStyle="#e0322e";cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
  cx.save();cx.beginPath();cx.roundRect(-19.2,-79.2,38.4,44.4,13.4);cx.clip();
  cx.fillStyle="#fdfcf7";cx.beginPath();cx.moveTo(-21,-81);cx.lineTo(21,-81);cx.lineTo(21,-63);cx.quadraticCurveTo(11,-74,0,-74);cx.quadraticCurveTo(-11,-74,-21,-63);cx.closePath();cx.fill();
  cx.strokeStyle="#8f2029";cx.lineWidth=3;for(const d of[-1,1]){cx.beginPath();cx.moveTo(d*13,-81);cx.quadraticCurveTo(d*18,-76,d*20.4,-66);cx.stroke()}
  cx.restore();
- cx.fillStyle="#fff";cx.beginPath();cx.arc(0,-54,15.2,0,7);cx.fill();
- cx.save();cx.translate(0,-54);cx.scale(15.2/381,15.2/381);cx.translate(-578,-469);for(const [c,p] of LOGO_CH){cx.fillStyle=c;cx.fill(p)}cx.restore();
+ cx.fillStyle="#fff";cx.beginPath();cx.arc(0,sy,sr,0,7);cx.fill();
+ cx.save();cx.translate(0,sy);cx.scale(sr/381,sr/381);cx.translate(-578,-469);for(const [c,p] of LOGO_CH){cx.fillStyle=c;cx.fill(p)}cx.restore();
 }
 // maglia di Rimini: nera con i fulmini verdi
 const NERO="#171b1c",FULMINI=[
@@ -1988,7 +1989,7 @@ function magliaDraghi(l){
  cx.restore();
 }
 // il numero di chi difende: x, base, grandezza, colore, contorno e i numeri di chi è in campo. In spiaggia e nei tornei niente (tranne Saronno, dove c'è sulla maglia vera)
-const NUMERI={
+const NUMERI={svizzera:[0,-37.4,17,"#fdfcf7","#8f1a1f",[35,6,""]],
  saronno:[0,-41.5,18,"#2347a6","",[15]],uva:[7.4,-44.8,13.5,"#7d1c42","",[57]],stelle:[7,-49,17,"#fdfcf7","#14151b",[99]],
  draghi:[0,-38,15,"#fdfcf7","#8f1a1f",[4,17]],taipei:[1,-38,15,"#14161f","#fdfcf7",[6,18,23]],blu:[0,-47.5,20,"#fdfcf7","",[5]],
  varese:[0,-38,15,"#fdfcf7","",[2,13]],sole:[0,-39.6,14.5,"#2b62c4","",[1,16,19]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,9]]};
@@ -2050,7 +2051,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   if(M==="blu"){cx.lineCap="butt";linea("#fdfcf7",12,mx(.7),mx(.78));cx.lineCap="round";cx.strokeStyle="#fdfcf7";cx.lineWidth=1.1;const a=mx(.05),b=mx(.64),k=Math.hypot(b[0]-a[0],b[1]-a[1])||1,X=(b[1]-a[1])/k*s,Y=-(b[0]-a[0])/k*s;for(const g of[.2,2.3,4.4])seg(cx,[a[0]+X*g,a[1]+Y*g],[b[0]+X*g,b[1]+Y*g])}
   if(M==="stelle"){cx.fillStyle="#fff";for(const [u,g] of[[.1,2],[.3,-3],[.48,2.5],[.62,-1]]){const q=mx(u);cx.beginPath();cx.arc(q[0]+g*.6,q[1]+g,.75,0,7);cx.fill()}}
   if(M==="taipei"){cx.lineCap="butt";linea("#1f4fae",12,mx(.6),mx(.95));linea("#d3342c",12,mx(.42),mx(.62));cx.lineCap="round"}cx.fillStyle=pe;cx.beginPath();cx.arc(mani[i][0],mani[i][1],6,0,7);chinaFill(cx,l)}
- if(M==="cuore")magliaCuore(l);else if(M==="bianca")magliaBianca(l);else if(M==="taipei")magliaTaipei(l);else if(M==="uva")magliaUva(l);else if(M==="stelle")magliaStelle(l);else if(M==="saronno")magliaSaronno(l);else if(M==="blu")magliaBlu(l);else if(M==="varese")magliaVarese(l);else if(M==="sole")magliaSole(l);else if(M==="spalla")magliaSpalla(l);else if(M==="892")canotta892(l,pe);else if(M==="natale")magliaNatale(l,d.i);else if(M==="fulmini")magliaFulmini(l);else if(M==="draghi")magliaDraghi(l);else if(M==="svizzera")magliaSvizzera(l);else if(M==="rossa")magliaRossa(l);else if(M==="chit")canottaChit(l,pe);else if(M==="zeroes")canottaZeroes(l,pe);else if(M==="demo")magliaDemo(l);else{
+ if(M==="cuore")magliaCuore(l);else if(M==="bianca")magliaBianca(l);else if(M==="taipei")magliaTaipei(l);else if(M==="uva")magliaUva(l);else if(M==="stelle")magliaStelle(l);else if(M==="saronno")magliaSaronno(l);else if(M==="blu")magliaBlu(l);else if(M==="varese")magliaVarese(l);else if(M==="sole")magliaSole(l);else if(M==="spalla")magliaSpalla(l);else if(M==="892")canotta892(l,pe);else if(M==="natale")magliaNatale(l,d.i);else if(M==="fulmini")magliaFulmini(l);else if(M==="draghi")magliaDraghi(l);else if(M==="svizzera")magliaSvizzera(l,d.i);else if(M==="rossa")magliaRossa(l);else if(M==="chit")canottaChit(l,pe);else if(M==="zeroes")canottaZeroes(l,pe);else if(M==="demo")magliaDemo(l);else{
  cx.fillStyle="#dc4f42";cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
  cx.fillStyle="#fff3";cx.beginPath();cx.ellipse(-9,-64,6,13,.2,0,7);cx.fill();cx.strokeStyle="#5e150fa0";cx.lineWidth=1.1;for(let h=0;h<5;h++)seg(cx,[9+h*2.2,-44+h*-1],[15+h*.9,-58-h*2]);
  }
@@ -2059,6 +2060,11 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   linea(pe,8.5,[31,-52],[9,-46]);cx.fillStyle=pe;cx.beginPath();cx.arc(7,-45,6,0,7);chinaFill(cx,l);
   const g=calm?1:1+Math.sin(clock*9)*.12;for(const [c,w] of[["#fffdf6",5.5],["#d0342c",3]]){cx.strokeStyle=c;cx.lineWidth=w;for(const [a,b,e,f] of[[-6,-55,-13,-62],[-9,-46,-19,-46],[-6,-37,-13,-31]])seg(cx,[a*g,b],[e*g,f])}}
  cx.fillStyle=termica?"#1c1e24":pe;cx.beginPath();cx.rect(-5,-88,10,11);chinaFill(cx,l);cx.fillStyle=pe;if(M==="892")baffi();if(M&&!CANOTTE.includes(M))linea(M==="bianca"||M==="uva"||M==="natale"||M==="varese"?"#fdfcf7":M==="stelle"||M==="spalla"?SPAZIO:M==="fulmini"?"#2c3330":M==="draghi"?"#fdfcf7":M==="svizzera"?"#26262b":M==="rossa"?"#fdfcf7":M==="demo"||M==="saronno"?COBALTO:"#1f4fae",3.4,[-7,-79],[0,-76.5],[7,-79]);cx.beginPath();cx.arc(0,-95,13,0,7);chinaFill(cx,l);for(const s of[-1,1]){cx.beginPath();cx.arc(s*13,-94,3.6,0,7);chinaFill(cx,l)}
+ if(M==="svizzera"&&d.i===0){ // Ginevra, il 35: biondo, con i capelli alti
+  cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
+  cx.fillStyle="#ecc355";cx.beginPath();cx.moveTo(-12.4,-91.6);cx.bezierCurveTo(-15.5,-99,-16.5,-108,-15.4,-116);cx.bezierCurveTo(-14,-124.5,-6,-125,-1,-123.4);cx.bezierCurveTo(5,-127.5,15.4,-125,16,-115.5);cx.bezierCurveTo(16.6,-107,15.4,-99,12.4,-91.6);cx.quadraticCurveTo(0,-87,-12.4,-91.6);cx.closePath();chinaFill(cx,l);
+  cx.strokeStyle="#b98a2c";cx.lineWidth=1.2;for(const [x,y,h,c] of[[-9,-100,17,-1.5],[-3.5,-98,20,-.6],[3,-98,20,1],[9,-100,17,2]]){cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(x+c*2,y-h*.6,x+c,y-h);cx.stroke()}
+  cx.fillStyle="#fff5";cx.beginPath();cx.ellipse(-7,-116.5,4.6,2.6,-.5,0,7);cx.fill();cx.restore();return}
  if(M==="bianca"){ // Rimini: rasato biondo, con i fiori viola disegnati sulla testa e l'orecchino
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
   cx.fillStyle="#ead48f";cx.beginPath();cx.moveTo(-11.6,-90.4);cx.bezierCurveTo(-17.5,-104,-9,-111,0,-110.8);cx.bezierCurveTo(9,-111,17.5,-104,11.6,-90.4);cx.quadraticCurveTo(0,-85.6,-11.6,-90.4);cx.closePath();chinaFill(cx,l);
