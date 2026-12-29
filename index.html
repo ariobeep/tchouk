@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.169"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.170"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1003,7 +1003,7 @@ const GENTE=[
  {x:234,p:"#e2ab84",c:"#8d8d92",m:"#93a58a",t:"custode"},{x:284,p:"#8a5a3c",c:"#17110e",m:"#dd7a62",t:"giornale"},{x:332,p:"#e9b48c",c:"#6b3a1f",m:"#8a78c0",t:""}
 ];
 // Mario, educatore e professore: all'oratorio prende il posto del custode
-const BAGNANTI={1:{x:140,p:"#c98d63",c:"#241a16",m:"#6fb0a5",t:"",mare:"#d9692c"},4:{x:284,p:"#8a5a3c",c:"#17110e",m:"#dd7a62",t:"giornale",mare:"#2f7fd0"},5:{x:332,p:"#e9b48c",c:"#6b3a1f",m:"#1b1e26",t:"domanda",mare:"#e0a92e"}}; // i tre che guardano a Rimini: costume e piedi nudi
+const BAGNANTI={1:{x:140,p:"#c98d63",c:"#241a16",m:"#fdfcf7",t:"camicia",mare:"#d9692c"},4:{x:284,p:"#8a5a3c",c:"#17110e",m:"#dd7a62",t:"giornale",mare:"#2f7fd0"},5:{x:332,p:"#e9b48c",c:"#6b3a1f",m:"#1b1e26",t:"domanda",mare:"#e0a92e"}}; // i tre che guardano a Rimini: costume e piedi nudi
 const CHRIS={x:332,p:"#bd9461",c:"#17161b",m:"#7d5aa6",t:"chris"}, // ai Mondiali di "Sul serio": ha da ridire su tutto
  DELAIN={x:332,p:"#bd9461",c:"#17161b",m:"#c8453a",t:"delain",largo:1.2}; // ai Mondiali di "Per sport": parla solo in maiuscolo
 const TAMBURINI={4:{x:284,p:"#e2ab84",c:"#8a4b22",m:"#3f7fc0",t:"tamburo",tam:"#d0342c"},5:{x:332,p:"#c98d63",c:"#241a16",m:"#4f9a68",t:"tamburo",tam:"#f0b429"}}; // in Serie A ("Per sport"): due persone con il tamburo
@@ -1036,6 +1036,10 @@ function persona(s,i,l=1.3,seduto=false){
   // busto
   cx.fillStyle=s.m;cx.beginPath();cx.roundRect(-13,-33,26,35,10);chinaFill(cx,l);cx.fillStyle="#ffffff40";cx.beginPath();cx.ellipse(-6,-19,4,10,.15,0,7);cx.fill();cx.strokeStyle="#20242f80";cx.lineWidth=1;for(let h=0;h<4;h++)seg(cx,[5+h*1.6,-3-h],[9+h*.8,-15-h*2]);
   if(s.t==="mario"){cx.fillStyle="#fdfcf7";poly(cx,[[-7,-33],[0,-25],[-9,-26]]);chinaFill(cx,1);poly(cx,[[7,-33],[0,-25],[9,-26]]);chinaFill(cx,1);cx.strokeStyle="#d8402c";cx.lineWidth=2;seg(cx,[7,-20],[7,-13])}
+  if(s.t==="camicia"){ // a Rimini: camicia bianca, aperta sul collo
+   cx.fillStyle=s.p;poly(cx,[[-3.6,-33.4],[3.6,-33.4],[0,-24.6]]);cx.fill();cx.strokeStyle=INK;cx.lineWidth=1.1;seg(cx,[0,-24.6],[0,1.6]);
+   cx.fillStyle="#fdfcf7";for(const d of[-1,1]){poly(cx,[[d*3.2,-34.4],[d*8.6,-31.6],[d*6.4,-25.4],[0,-24.8]]);chinaFill(cx,1)}
+   cx.fillStyle="#8b93a3";for(const y of[-20.6,-14.6,-8.6,-2.6]){cx.beginPath();cx.arc(2.3,y,.95,0,7);cx.fill()}}
   if(s.t==="domanda"){ // a Rimini: "Are you good at tchoukball?", con la X che non sta in nessuna delle due caselle
    cx.save();cx.textAlign="center";cx.textBaseline="alphabetic";cx.fillStyle="#fdfcf7";
    for(const [w,y,k,m] of[["ARE YOU",-23.6,5.2,12],["GOOD AT",-18.4,5.4,15.6],["TCHOUKBALL",-13,5.6,20.6],["YES",-1.6,3.4,7],["NO",-1.6,3.4,6]]){cx.font="800 "+k+"px "+TESTO;const x=w==="YES"?-7.4:w==="NO"?7.4:0;cx.save();cx.translate(x,y);cx.scale(m/Math.max(1,cx.measureText(w).width),1);cx.fillText(w,0,0);cx.restore()}
@@ -1094,7 +1098,10 @@ function persona(s,i,l=1.3,seduto=false){
   if(L.natale&&(s===CHIARA||babbo||GENTE.includes(s)))cappello(testa-5.5,l,.78,i%2?-1:1);
   cx.fillStyle="#1a1210";for(const d of[-1,1]){cx.beginPath();cx.arc(d*3.7,testa,1.35,0,7);chinaFill(cx,l)}
   if(s.t==="chris"&&su<.2){cx.strokeStyle=s.c;cx.lineWidth=1.5;seg(cx,[-6.2,testa-4.6],[-2.2,testa-4.2]);cx.beginPath();cx.moveTo(1.8,testa-5.2);cx.quadraticCurveTo(4,testa-7.2,6.6,testa-5.4);cx.stroke()} // un sopracciglio alzato: non è d'accordo
-  if(L.segreto||s.t==="bagnino"){cx.fillStyle="#1a1210";for(const d of[-1,1]){cx.beginPath();cx.roundRect(d*4-3.4,testa-2.6,6.8,5,2);cx.fill()}cx.strokeStyle="#1a1210";cx.lineWidth=1.4;seg(cx,[-9,testa-1],[9,testa-1])}
+  if(s.t==="camicia"){ // occhiali rossi da festa, con le righe al posto delle lenti
+   for(const d of[-1,1]){const x=d*4.9-4.5,y=testa-5.4;cx.fillStyle="#f3c9a6";cx.beginPath();cx.roundRect(x,y,9,8,2.4);cx.fill();cx.save();cx.clip();cx.fillStyle="#e0242c";for(let q=0;q<4;q++)cx.fillRect(x,y+.1+q*2.25,9,1.35);cx.restore();
+    cx.strokeStyle=INK;cx.lineWidth=2.5;cx.beginPath();cx.roundRect(x,y,9,8,2.4);cx.stroke();cx.strokeStyle="#e0242c";cx.lineWidth=1.5;cx.stroke()}
+  }else if(L.segreto||s.t==="bagnino"){cx.fillStyle="#1a1210";for(const d of[-1,1]){cx.beginPath();cx.roundRect(d*4-3.4,testa-2.6,6.8,5,2);cx.fill()}cx.strokeStyle="#1a1210";cx.lineWidth=1.4;seg(cx,[-9,testa-1],[9,testa-1])}
   else if(s.t==="nonna"||s.t==="zia"||s.t==="giornale"||s.t==="mario"||s.t==="fabrizio"||s.t==="chris"){cx.strokeStyle="#2a2a33";cx.lineWidth=1;for(const d of[-1,1]){cx.beginPath();cx.arc(d*3.8,testa,3.2,0,7);cx.stroke()}}
   cx.strokeStyle="#5a2018";cx.fillStyle="#5a2018";cx.lineWidth=1.5;cx.beginPath();
   if(babbo){cx.strokeStyle="#d98a7c";cx.fillStyle="#7a2620"} // sul nero della barba la bocca scura sparirebbe
