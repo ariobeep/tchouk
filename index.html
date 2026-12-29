@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.114"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.115"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2032,6 +2032,12 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","fulmini","zeroes","cuore
   linea(pe,8.5,[31,-52],[9,-46]);cx.fillStyle=pe;cx.beginPath();cx.arc(7,-45,6,0,7);chinaFill(cx,l);
   const g=calm?1:1+Math.sin(clock*9)*.12;for(const [c,w] of[["#fffdf6",5.5],["#d0342c",3]]){cx.strokeStyle=c;cx.lineWidth=w;for(const [a,b,e,f] of[[-6,-55,-13,-62],[-9,-46,-19,-46],[-6,-37,-13,-31]])seg(cx,[a*g,b],[e*g,f])}}
  cx.fillStyle=termica?"#1c1e24":pe;cx.beginPath();cx.rect(-5,-88,10,11);chinaFill(cx,l);cx.fillStyle=pe;if(M==="892")baffi();if(M&&!CANOTTE.includes(M))linea(M==="uva"||M==="natale"||M==="varese"?"#fdfcf7":M==="stelle"||M==="spalla"?SPAZIO:M==="fulmini"?"#2c3330":M==="draghi"?"#fdfcf7":M==="svizzera"?"#26262b":M==="rossa"?"#fdfcf7":M==="demo"||M==="saronno"?COBALTO:"#1f4fae",3.4,[-7,-79],[0,-76.5],[7,-79]);cx.beginPath();cx.arc(0,-95,13,0,7);chinaFill(cx,l);for(const s of[-1,1]){cx.beginPath();cx.arc(s*13,-94,3.6,0,7);chinaFill(cx,l)}
+ if(M==="chit"){ // Rimini: rasato biondo, con i fiori viola disegnati sulla testa e l'orecchino
+  cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
+  cx.fillStyle="#ead48f";cx.beginPath();cx.moveTo(-11.6,-90.4);cx.bezierCurveTo(-17.5,-104,-9,-111,0,-110.8);cx.bezierCurveTo(9,-111,17.5,-104,11.6,-90.4);cx.quadraticCurveTo(0,-85.6,-11.6,-90.4);cx.closePath();chinaFill(cx,l);
+  cx.save();cx.clip();cx.fillStyle="#5b2f94";
+  for(const [x,y,r,g] of[[-2,-98.6,4.9,.2],[10.6,-108,4.6,.9]])for(let i=0;i<5;i++){const a=g+i*Math.PI*.4;cx.save();cx.translate(x+Math.cos(a)*r,y+Math.sin(a)*r);cx.rotate(a);cx.beginPath();cx.ellipse(0,0,2.9,1.9,0,0,7);cx.fill();cx.restore()}
+  cx.restore();cx.strokeStyle=INK;cx.lineWidth=1.3;cx.beginPath();cx.arc(-15,-90.6,2,0,7);cx.stroke();cx.restore();return}
  if(M==="stelle"){ // il 99: biondo, capelli corti e dritti, nuca scoperta e niente fascetta
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.2,0,7);chinaFill(cx,l);
   cx.fillStyle="#ecc355";cx.beginPath();cx.moveTo(-13.4,-94); // ciocche dritte in su, con il gel
