@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.128"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.129"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1941,7 +1941,7 @@ function magliaRossa(l){
  cx.fillStyle="#ffffff2e";cx.beginPath();cx.ellipse(-9,-60,5,12,.2,0,7);cx.fill();cx.strokeStyle="#7d141c90";cx.lineWidth=1.1;for(let h=0;h<4;h++)seg(cx,[8+h*2.4,-37-h],[14+h,-47-h*2]);cx.restore();
 }
 function magliaSvizzera(l,i=0){ // con il numero lo stemma è più piccolo e sta in alto
- const [sy,sr]=i===2?[-62.5,9.6]:[-54,15.2];
+ const [sy,sr]=i!==1?[-62.5,9.6]:[-54,15.2];
  cx.fillStyle="#e0322e";cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
  cx.save();cx.beginPath();cx.roundRect(-19.2,-79.2,38.4,44.4,13.4);cx.clip();
  cx.fillStyle="#fdfcf7";cx.beginPath();cx.moveTo(-21,-81);cx.lineTo(21,-81);cx.lineTo(21,-63);cx.quadraticCurveTo(11,-74,0,-74);cx.quadraticCurveTo(-11,-74,-21,-63);cx.closePath();cx.fill();
@@ -1989,7 +1989,7 @@ function magliaDraghi(l){
  cx.restore();
 }
 // il numero di chi difende: x, base, grandezza, colore, contorno e i numeri di chi è in campo. In spiaggia e nei tornei niente (tranne Saronno, dove c'è sulla maglia vera)
-const NUMERI={svizzera:[0,-37.4,17,"#fdfcf7","#8f1a1f",["","",3]],
+const NUMERI={svizzera:[0,-37.4,17,"#fdfcf7","#8f1a1f",[11,"",3]],
  saronno:[0,-41.5,18,"#2347a6","",[15]],uva:[7.4,-44.8,13.5,"#7d1c42","",[57]],stelle:[7,-49,17,"#fdfcf7","#14151b",[99]],
  draghi:[0,-38,15,"#fdfcf7","#8f1a1f",[35,6]],taipei:[1,-38,15,"#14161f","#fdfcf7",[6,18,23]],blu:[0,-47.5,20,"#fdfcf7","",[5]],
  varese:[0,-38,15,"#fdfcf7","",[2,13]],sole:[0,-39.6,14.5,"#2b62c4","",[1,16,19]],spalla:[0,-38.6,16,"#fdfcf7","",[13,7,9]]};
@@ -2084,7 +2084,8 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   for(const [x,y,a,b] of[[-14.4,-101,-13.6,-102],[-14.6,-109.5,-11,-107.5],[-10.6,-114.4,-7.4,-110.8],[-6,-117,-3,-112.4],[-1,-118,1.4,-112.6],[4.4,-117.4,5.6,-111.6],[9.4,-115,9.6,-109],[13.8,-110.4,13,-104],[14.6,-101.6,13.4,-94]]){cx.lineTo(x,y);cx.lineTo(a,b)}
   for(const [x,y] of[[10,-91.5],[7,-92.6],[4,-90],[0,-91.4],[-4,-90],[-7,-92.6],[-10,-91.5]])cx.lineTo(x,y);cx.closePath();chinaFill(cx,l);
   cx.strokeStyle="#b98a2c";cx.lineWidth=1.2;for(const [x,y,a,b] of[[-7.4,-99,-9.6,-106],[-2.8,-100,-4,-109],[2.2,-100,2.8,-109],[7,-99.5,8.8,-106.5]])seg(cx,[x,y],[a,b]);cx.restore();return}
- cx.fillStyle=(L.over?CAPELLI_OVER:tw?CAPELLI_TW:CAPELLI)[tipo];cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);if(L.over&&d.i===1){const c=cx.fillStyle;cx.fillStyle=pe;cx.beginPath();cx.ellipse(0,-102.5,9.4,7.4,0,0,7);chinaFill(cx,1);cx.fillStyle=c}if((d.i%3===0||M==="892")&&M!=="natale"){const capelli=cx.fillStyle;cx.fillStyle="#fff";cx.beginPath();cx.rect(-13.5,-98,27,4.5);chinaFill(cx,l);cx.fillStyle=capelli}if(d.i%3===2){cx.beginPath();cx.ellipse(0,-84,5,10,q*.3,0,7);chinaFill(cx,l)}if(M==="natale")cappello(-103,l,1,d.i%2?-1:1);
+ cx.fillStyle=(L.over?CAPELLI_OVER:tw?CAPELLI_TW:CAPELLI)[tipo];cx.beginPath();cx.arc(0,-97,13.6,0,7);chinaFill(cx,l);if(L.over&&d.i===1){const c=cx.fillStyle;cx.fillStyle=pe;cx.beginPath();cx.ellipse(0,-102.5,9.4,7.4,0,0,7);chinaFill(cx,1);cx.fillStyle=c}const coda=M==="svizzera"&&d.i===0; // Ginevra, l'11: mora con la coda
+ if((d.i%3===0||M==="892")&&M!=="natale"&&!coda){const capelli=cx.fillStyle;cx.fillStyle="#fff";cx.beginPath();cx.rect(-13.5,-98,27,4.5);chinaFill(cx,l);cx.fillStyle=capelli}if(d.i%3===2||coda){cx.beginPath();cx.ellipse(0,-84,5,10,q*.3,0,7);chinaFill(cx,l)}if(M==="natale")cappello(-103,l,1,d.i%2?-1:1);
  cx.restore();
 }
 const TINTE=["#ee8440","#f7cf3d","#fdfcf7","#7ed05a","#ef6f9f"];
