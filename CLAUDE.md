@@ -68,6 +68,7 @@
 - In spiaggia (Pesaro e Rimini) tutti hanno le maniche corte.
 - Con la nazionale (livelli con naz) la squadra ha la divisa della foto: blu, riga verticale con tricolore
   e trattini bianchi, pantaloncini blu scuro, calzettoni blu.
+  A Kaohsiung (naz:2) la maglia è un'altra: strisce bianche su spalle e fianchi, scudetto tricolore, "ITALIA" dorato, numero piccolo in alto, pantaloncini blu.
 - Zia Erika: svizzera, sta a Forlì, bionda con i capelli
   mossi, crede che sia pallamano. Solo in "Per sport".
 - Ad Asti c'è lo striscione rovinato "Palahit", tra l'albero e le bottiglie.
