@@ -119,7 +119,7 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Crediti: scritta "Credits o come si scrive" in fondo alla prima pagina, apre un foglio con i nomi (`CREDITI`). Solo nomi e frasi dati dall'autore, mai segnaposto.
 - Se si esce dal gioco durante i tiri (chiamata, altra app, schermo spento) va in pausa da solo.
 - Limbiate (892): tutti e tre di pelle chiara, capelli corti e mossi, senza fascia né baffi: castano, nero (con meno capelli), castano chiaro.
-- Rimini, pubblico: la prima persona a sinistra ha la camicia bianca molto aperta, i pantaloni lunghi neri (scalza), poca barba, baffi sottili e gli occhiali rossi da festa, a righe.
+- Rimini, pubblico: la prima persona a sinistra ha la maglietta turchese "l'ultima cena / Forlì NoStop" con la tavolata e il gallo (dalla foto, senza i marchi), i pantaloni lunghi neri (scalza), poca barba, baffi sottili e gli occhiali rossi da festa, a righe.
 - Zia Erika arriva al livello 2 di "Per sport": prima non compare e non se ne parla. Nella pagina "Per sport" ci sono l'amica, chi gioca e l'allenatore.
 - Vinti i Mondiali (di tutte e due le carriere) prima si salva o no il punteggio, poi si sceglie, come a Rimini: così non si perde.
 - Brembate (Bergamo), pubblico: accanto al custode una persona con gli occhiali e la maglietta nera, rossa e giallo acido con la scritta "RICAMBI" (senza il nome della ditta).
