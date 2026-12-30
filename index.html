@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.186"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.187"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2111,7 +2111,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
  if(!calm&&td>.35){cx.strokeStyle=INK;cx.lineWidth=1.4;cx.globalAlpha=td*.55;for(const y0 of[-66,-44,-22])seg(cx,[-tDir*30,y0],[-tDir*46,y0+4]);cx.globalAlpha=1}
  const linea=(c,lw,...a)=>{cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();a.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));chinaStroke(cx,l)};
  const termica=L.termica&&d.i===0; // uno solo gioca con la termica lunga nera
- const tipo=M==="chit"?1:M==="bianca"||(M==="draghi"||M==="svizzera"||M==="varese"||M==="sole"||M==="spalla")&&d.i===1?0:d.i%3,pe=L.oliva?"#c49a63":M==="demo"||M==="892"?PELLE[2]:PELLE[tipo];
+ const tipo=M==="chit"?2:M==="bianca"||(M==="draghi"||M==="svizzera"||M==="varese"||M==="sole"||M==="spalla")&&d.i===1?0:d.i%3,pe=L.oliva?"#c49a63":M==="demo"||M==="892"?PELLE[2]:PELLE[tipo];
  const strisce=(a,b,w)=>{cx.save();cx.lineCap="butt";cx.strokeStyle="#16161a";cx.lineWidth=w;for(const u of[.2,.5])seg(cx,[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],[a[0]+(b[0]-a[0])*(u+.15),a[1]+(b[1]-a[1])*(u+.15)]);cx.restore()}; // tatuaggio: due strisce nere (la dimostrazione)
  for(const s of[-1,1]){const alza=Math.max(0,s*q)*11+(td>0&&!calm?td*10:0);linea(pe,10,[s*9,-36],[s*21,-21-alza*.4],[s*18-tDir*td*(calm?0:10),-6-alza]);if(M==="demo"&&s>0)strisce([s*21,-21-alza*.4],[s*18-tDir*td*(calm?0:10),-6-alza],10);if(L.segreto||L.sabbia){cx.fillStyle=pe;cx.beginPath();cx.ellipse(s*19-tDir*td*(calm?0:10),-2-alza,8.5,4.4,0,0,7);chinaFill(cx,l);continue}linea("#fff",8,[s*18.6-tDir*td*(calm?0:6),-10-alza],[s*18-tDir*td*(calm?0:10),-6-alza]);cx.fillStyle="#f2f2ee";cx.beginPath();cx.ellipse(s*19-tDir*td*(calm?0:10),-2-alza,9,5,0,0,7);chinaFill(cx,l);cx.fillStyle="#d8402c";cx.beginPath();cx.rect(s*19-8-tDir*td*(calm?0:10),-2-alza,16,2);chinaFill(cx,l)}
  const y=t*.6,colP=M==="cuore"?COBALTO:M==="bianca"?"#26262b":M==="chit"?"#a8323a":M==="zeroes"?"#2a2b31":M==="uva"?VINO:M==="stelle"?SPAZIO:M==="fulmini"?NERO:M==="draghi"?MARINA:M==="taipei"||M==="kaoh"?"#1f3f8f":M==="svizzera"?"#26262b":M==="rossa"?"#18203c":M==="saronno"?COBALTO:M==="blu"?"#f6f3ea":M==="varese"?ROSSO:M==="sole"?"#2b62c4":M==="spalla"?"#1b2447":M==="892"?"#d02a20":M==="demo"?"#2f7fd0":M==="natale"?["#b9a67c","#8fa3b8"][d.i%2]:"#3b5fa6";
@@ -2171,7 +2171,7 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   cx.fillStyle="#a9adb3";cx.beginPath();cx.moveTo(-13.2,-94.4);cx.bezierCurveTo(-15,-105,-8.5,-111.4,0,-111.4);cx.bezierCurveTo(8.5,-111.4,15,-105,13.2,-94.4);cx.quadraticCurveTo(0,-90.4,-13.2,-94.4);cx.closePath();chinaFill(cx,l);
   cx.lineCap="round";cx.lineWidth=1.1;for(const [x,y,c] of[[-9,-103,"#7d8289"],[-5,-107,"#d6d9dc"],[-3.6,-101,"#7d8289"],[1,-106,"#7d8289"],[2,-99.4,"#d6d9dc"],[5.6,-104,"#d6d9dc"],[8.6,-100.6,"#7d8289"],[-8,-97.6,"#d6d9dc"],[6.4,-96.6,"#7d8289"],[-2,-95.6,"#7d8289"]]){cx.strokeStyle=c;seg(cx,[x,y],[x*1.06,y+3.2])}
   cx.restore();return}
- if(M==="varese"&&d.i===0){ // Caronno, l'11: capelli neri corti (nuca scoperta e sfumata)
+ if(M==="varese"&&d.i===0||M==="chit"){ // Rimini, I play like a chit, e Caronno, l'11: capelli neri corti (nuca scoperta e sfumata)
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
   cx.save();cx.beginPath();cx.arc(0,-97,12.6,0,7);cx.clip();cx.fillStyle="#17110f55";cx.fillRect(-14,-94,28,5.6);cx.restore();
   cx.fillStyle="#17110f";cx.beginPath();cx.moveTo(-13.2,-94.4);cx.bezierCurveTo(-15,-105,-8.5,-111,0,-111);cx.bezierCurveTo(8.5,-111,15,-105,13.2,-94.4);cx.quadraticCurveTo(0,-90.4,-13.2,-94.4);cx.closePath();chinaFill(cx,l);
