@@ -119,5 +119,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Crediti: scritta "Credits o come si scrive" in fondo alla prima pagina, apre un foglio con i nomi (`CREDITI`). Solo nomi e frasi dati dall'autore, mai segnaposto.
 - Se si esce dal gioco durante i tiri (chiamata, altra app, schermo spento) va in pausa da solo.
 - Limbiate (892): tutti e tre di pelle chiara, capelli corti e mossi, senza fascia né baffi: castano, nero (con meno capelli), castano chiaro.
-- Rimini, pubblico: la persona più vicina al pannello ha la maglia nera "Are you good at tchoukball", con la X verde fuori dalle due caselle; tiene le braccia lungo i fianchi, così si legge.
 - Rimini, pubblico: la prima persona a sinistra ha la camicia bianca molto aperta, i pantaloni lunghi neri (scalza), poca barba, baffi sottili e gli occhiali rossi da festa, a righe.
