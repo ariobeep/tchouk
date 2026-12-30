@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.189"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.190"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1887,7 +1887,7 @@ function magliaUva(l){
  cx.restore();
 }
 function arbitro(l=1.6){ // accanto al pannello, rivolto verso il campo: guarda la palla e segnala
- const p=P(-1.1,0,8.45),k=p[2]/100,g=gesto.t<1.5?gesto.k:"",e=Math.min(1,gesto.t*6)*Math.min(1,(1.5-gesto.t)*4),b=balls.find(viva)||ready,q=b?P(b.x,b.y,b.z):[W/2,650];
+ const p=P(-1.1,0,8.45),k=p[2]/100,g=gesto.t<1.5&&gesto.k!=="presa"?gesto.k:"",e=Math.min(1,gesto.t*6)*Math.min(1,(1.5-gesto.t)*4),b=balls.find(viva)||ready,q=b?P(b.x,b.y,b.z):[W/2,650];
  const ox=Math.max(-1.6,Math.min(1.6,(q[0]-p[0])/70)),oy=Math.max(-1.2,Math.min(1.4,(q[1]-p[1]+80*k)/160)),r=calm?0:Math.sin(clock*1.7)*.8;
  ombra([p[0],p[1],1],25*k,6*k,.5);
  cx.save();cx.translate(p[0],p[1]);cx.scale(k,k);cx.lineCap=cx.lineJoin="round";
@@ -1902,7 +1902,7 @@ function arbitro(l=1.6){ // accanto al pannello, rivolto verso il campo: guarda 
  const y=-97+r;cx.fillStyle="#e0a87f";cx.beginPath();cx.rect(-4,-88,8,8);chinaFill(cx,l);for(const s of[-1,1]){cx.beginPath();cx.arc(s*12,y+1,3,0,7);chinaFill(cx,l)}cx.beginPath();cx.ellipse(0,y,11.5,12.5,0,0,7);chinaFill(cx,l);
  cx.fillStyle="#7a7a80";cx.beginPath();cx.arc(0,y-3,12.2,Math.PI*1.04,-.12);cx.quadraticCurveTo(0,y-9,-12,y-4);chinaFill(cx,l);
  cx.fillStyle="#fffdf6";for(const s of[-1,1]){cx.beginPath();cx.ellipse(s*4.4,y,3.1,3.4,0,0,7);cx.fill()}cx.fillStyle="#1a1210";for(const s of[-1,1]){cx.beginPath();cx.arc(s*4.4+ox,y+oy,1.6,0,7);cx.fill()}
- const f=g&&g!=="si"&&g!=="presa"&&gesto.t<.5;cx.strokeStyle="#1a1210";cx.lineWidth=1.3;
+ const f=g&&g!=="si"&&gesto.t<.5;cx.strokeStyle="#1a1210";cx.lineWidth=1.3;
  if(f){cx.fillStyle="#d3342c";cx.beginPath();cx.roundRect(-3,y+5,8,5,2);chinaFill(cx,l);for(const [a,c] of[[[9,y+3],[14,y]],[[10,y+7],[16,y+7]],[[9,y+11],[14,y+14]]])seg(cx,a,c)}
  else{cx.beginPath();cx.moveTo(-3.2,y+7.2);cx.lineTo(3.2,y+7.2);cx.stroke();cx.fillStyle="#d3342c";cx.beginPath();cx.roundRect(-3,-68,7,4.5,2);chinaFill(cx,l);cx.lineWidth=.9;cx.beginPath();cx.moveTo(-6,-81);cx.lineTo(0,-68);cx.lineTo(6,-81);cx.stroke()}
  cx.restore();
