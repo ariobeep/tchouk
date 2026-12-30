@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.209"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.210"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -123,6 +123,10 @@ textarea.copia{width:100%;min-height:90px;margin-top:10px;font:600 15px var(--te
 #card p.firma{font-size:12.5px;line-height:1;margin:11px 0 0}
 #card .crediti{display:block;margin:0 auto -14px;padding:13px 24px;border:0;background:none;font-family:inherit;font-size:14px;font-weight:800;line-height:1;color:#2a55b0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-height:680px){#over:has(.crediti){padding-top:12px;padding-bottom:8px}#card:has(.crediti){padding-top:12px}#card .crediti{padding:10px 24px}#card p.firma{margin-top:8px}}
+#titoli{height:min(46vh,330px);overflow:hidden;margin:4px 0 6px;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
+#titoli>div{animation:titoli 17s linear forwards}#titoli h1{font-size:58px;margin:0 0 8px}
+@keyframes titoli{from{transform:translateY(min(46vh,330px))}to{transform:translateY(-100%)}}
+#card .cr-n a{color:var(--blu);display:inline-block;padding:4px 10px}
 #card p.cr-t{font-size:14px;line-height:1.25;margin:14px 0 2px}#card p.cr-n{font-size:19px;font-weight:800;line-height:1.3;margin:0 0 6px;white-space:pre-line;text-wrap:balance}
 </style>
 </head>
@@ -2542,10 +2546,11 @@ function menu(){
  const c=el("button","crediti",TITOLO_CREDITI);c.type="button";c.onclick=()=>{audio();crediti()};
 }
 // i nomi: [riga piccola, riga grande]
-const TITOLO_CREDITI="Credits o come si scrive",CREDITI=[["Pensato troppo e real-IA-zzato da","Ario"],["L'hanno provato (forse) e hanno trovato qualcosa da dire","Briga, Brighino, Dolzo5, Sabo, Marco, Arma, John"],["Ha ispirato i personaggi","il tchoukball degli ultimi 15 anni, anzi 20"],["Grazie a","chi ci ha creduto, e a chi ancora chiede che sport è, che poi, basterebbe cercare su Google"]];
+const TITOLO_CREDITI="Credits o come si scrive",CREDITI=[["Pensato troppo e real-IA-zzato da","Ario"],["L'hanno provato (forse) e hanno trovato qualcosa da dire","Briga, Brighino, Dolzo5, Sabo, Marco, Arma, John"],["Ha ispirato i personaggi","il tchoukball degli ultimi 15 anni, anzi 20"],["Grazie a","chi ci ha creduto, e a chi chiede ancora che sport è"],["La risposta è su","tchoukball.it"]];
+const nomeCrediti=n=>{const p=document.createElement("p");p.className="cr-n";if(n==="tchoukball.it"){const a=document.createElement("a");a.href="https://www.tchoukball.it";a.target="_blank";a.rel="noopener";a.textContent=n;p.append(a)}else p.textContent=n;return p};
 function crediti(){
  mode="menu";schermo();el("h2","",TITOLO_CREDITI);
- for(const [t,n] of CREDITI){el("p","cr-t",t);el("p","cr-n",n)}
+ for(const [t,n] of CREDITI){el("p","cr-t",t);card.append(nomeCrediti(n))}
  btn("Menu",menu,true).focus();
 }
 // chi non ha ancora niente parte subito; altrimenti sceglie se riprendere, ricominciare o rigiocare un livello
@@ -2636,9 +2641,17 @@ function campione(){
  balls=[];ready=null;sw=null;mode="festa";if(runCompleta)mem.set(modo().salva,null);$("hud").hidden=true;schermo();$("over").classList.add("festa");voce=null;evento=null;
  coriandoli=Array.from({length:calm?0:90},(_,i)=>({x:-40+Math.random()*(W+80),y:-Math.random()*H,v:70+Math.random()*90,f:Math.random()*6,c:["#d9463c","#fbc02f","#3a479c","#5fae6f","#6f9fd4"][i%5]}));
  el("h2","",L.over?"Campioni d'Europa, con calma!":li>=DURO?"Campioni del mondo, sul serio!":"Campioni del mondo!");vignetta(L.chi,true,L.naz);
- preparaSfida("vinto");btnSfida();el("p","",L.f);el("p","compito",punti(tot));ripresa=null;if(L.over)btn("Un'altra, ma piano",apriOver,true);else if(tot>0&&runCompleta){modulo(false,sceltaMondiali);btn("Non salvare",()=>sceltaMondiali())}else{modulo();affianca(avanti(),btn("Menu",menu))}if(L.over)affianca(btn("Livelli",()=>schermoLivelli()),btn("Menu",menu));folla(true);
+ preparaSfida("vinto");btnSfida();el("p","",L.f);el("p","compito",punti(tot));ripresa=null;if(L.over)btn("Un'altra, ma piano",apriOver,true);else if(tot>0&&runCompleta){const poi=li>=DURO?titoliDiCoda:sceltaMondiali;modulo(false,poi);btn("Non salvare",()=>poi())}else{modulo();affianca(avanti(),btn("Menu",menu))}if(L.over)affianca(btn("Livelli",()=>schermoLivelli()),btn("Menu",menu));folla(true);
 }
 // come a Rimini: prima il punteggio, poi la scelta, così non si perde con un tocco sbagliato
+// titoli di coda, solo vinti i Mondiali di "Sul serio": scorrono una volta, poi si sceglie; con le animazioni ridotte si va dritti alla scelta
+function titoliDiCoda(top){
+ if(calm)return sceltaMondiali(top);
+ schermo();$("over").classList.add("festa");const q=el("div",""),d=document.createElement("div");q.id="titoli";q.append(d);
+ const h=document.createElement("h1");h.textContent="TCHOUK";d.append(h);
+ for(const [t,n] of CREDITI){const p=document.createElement("p");p.className="cr-t";p.textContent=t;d.append(p,nomeCrediti(n))}
+ d.onanimationend=()=>{if(q.isConnected)sceltaMondiali(top)};btn("Avanti",()=>sceltaMondiali(top));
+}
 function sceltaMondiali(top){schermo();$("over").classList.add("festa");el("h2","","E adesso?");if(top)el("p","","Salvato in classifica: "+nome+", "+punti(tot)+".");bottoniMondiali(top)}
 const avanti=go=>li>=DURO?btn("20 anni dopo…",apriOver,go):btn("Ora sul serio",()=>scegli(MODI.serio),go);
 function bottoniMondiali(top){avanti(true).focus();btn("Guarda la classifica",()=>classifica(top||null));btn("Menu",menu)}

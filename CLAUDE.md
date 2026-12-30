@@ -136,3 +136,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - anteprima.jpg (1200x630) ha lo stesso stile dell'icona: logo, raggi rossi, onda azzurra e le due frasi. Se cambia, alzare il ?3 nel link in index.html.
 - Record per livello: nella pagina "Livelli" in blu "Il tuo record", solo sul telefono ("tchouk-livelli"), solo a livello superato, in carriera o no. Non nella Dimostrazione (punti sempre uguali). Niente classifica online per livello.
 - Over 40: 6 tiri e difesa lenta (vel 1.25). È fuori classifica ed è voluto che sia più facile dei Mondiali.
+- Crediti: dal menu e, vinta la carriera di "Sul serio", come titoli di coda (`titoliDiCoda`) tra il salvataggio e la scelta: scorrono 17 secondi, "Avanti" li salta. Un nome in `CREDITI` compare in tutti e due i posti. In fondo il collegamento a tchoukball.it.
