@@ -73,7 +73,7 @@
   mossi, crede che sia pallamano. Solo in "Per sport".
 - Ad Asti c'è lo striscione rovinato "Palahit", tra l'albero e le bottiglie.
 - Livello segreto "Europei Over 40" (numero interno 40): si apre solo vincendo i Mondiali di "Sul serio".
-  Centro sportivo di Macolin/Magglingen, Svizzera, dieci anni dopo: capelli grigi, fuori classifica.
+  Centro sportivo di Macolin/Magglingen, Svizzera, vent'anni dopo: capelli grigi, fuori classifica.
   Gli avversari sono inglesi (non svizzeri): hanno la maglia rossa con le spalle bianche (dalla foto) e nessun numero.
   Ogni tanto a chi difende si blocca la schiena: per 3 secondi non corre e non prende.
 - Giacomo: il capitano, testa rasata, numero 15, con la fascia gialla, in forma come sempre (niente capelli grigi). Solo negli Over 40.
@@ -121,3 +121,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Limbiate (892): tutti e tre di pelle chiara, capelli corti e mossi, senza fascia né baffi: castano, nero (con meno capelli), castano chiaro.
 - Rimini, pubblico: la prima persona a sinistra ha la camicia bianca molto aperta, i pantaloni lunghi neri (scalza), poca barba, baffi sottili e gli occhiali rossi da festa, a righe.
 - Zia Erika arriva al livello 2 di "Per sport": prima non compare e non se ne parla. Nella pagina "Per sport" ci sono l'amica, chi gioca e l'allenatore.
+- Vinti i Mondiali (di tutte e due le carriere) prima si salva o no il punteggio, poi si sceglie, come a Rimini: così non si perde.

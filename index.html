@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.176"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.177"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -177,9 +177,9 @@ const DURO=20,num=i=>i%DURO+1,DURI={
 // Rimini, alternativa alla carriera: un passatempo, senza tempo, senza obiettivo e fuori classifica
 const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:3,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1.5,
  d:"Ieri sera hai bevuto, hai un livido e non sai perché. Vedi tutto un po' sfocato. Ogni tanto i compagni ti offrono un caffè e vedi meglio. Purtroppo, più segni e più si svegliano anche quelli che difendono."};
-// il livello segreto: si apre vincendo i Mondiali di "Sul serio". Europei over 40 a Macolin, dieci anni dopo; fuori classifica
+// il livello segreto: si apre vincendo i Mondiali di "Sul serio". Europei over 40 a Macolin, vent'anni dopo; fuori classifica
 const OVER=40,SOPRA40={n:"Europei Over 40",over:1,naz:1,posto:"Centro sportivo\nMacolin/Magglingen, Svizzera",amb:"macolin",maglia:"rossa",arbitro:true,pub:6,chi:["mister","giacomo","tu","amica"],t:8,lato:1,latoAngolo:1,dif:[[-.7,4.4,.35],[0,2.3,.5],[.7,4.4,.35]],vel:1.45,
- d:"Dieci anni dopo ritrovi le stesse sensazioni di una volta. Giacomo, il tuo capitano, è in forma come sempre, e anche qui ci sono dei problemi con gli allenatori. Giocate con l'Inghilterra: in campo difendono in tre, e ogni tanto a qualcuno si blocca la schiena. Approfittane.",
+ d:"Vent'anni dopo ritrovi le stesse sensazioni di una volta. Giacomo, il tuo capitano, è in forma come sempre, e anche qui ci sono dei problemi con gli allenatori. Giocate con l'Inghilterra: in campo difendono in tre, e ogni tanto a qualcuno si blocca la schiena. Approfittane.",
  f:"Avete vinto ancora, e per festeggiare siete a letto alle dieci. I tuoi parenti finalmente hanno capito che sport fai: «Ah, quello con il trampolino!»."};
 // le due carriere: "da" è il numero interno del primo livello, il resto dice dove si salva
 const PROVA=false; // true solo per le prove: tutti i livelli aperti. Online resta false
@@ -1016,7 +1016,7 @@ function tamburella(dt){
 }
 const MARIO={x:234,p:"#e9b48c",c:"#3a2417",m:"#5b8fc9",t:"mario"},FABRIZIO={x:234,p:"#ecbd98",c:"#1b1a1f",m:"#d0342c",t:"fabrizio"},CHIARA={x:92,p:"#f0c6a4",c:"#f0cd68",m:"#2f7fd0",t:"chiara"}, // in "Sul serio" prende il posto di zia Erika: il tchoukball in Italia arriva da qui
  BAGNINO={x:234,p:"#c98d63",c:"#3a2417",m:"#d8402c",t:"bagnino",mare:"#d8402c"},gente=i=>L.segreto?BAGNANTI[i]:L.passa&&i===3?BAGNINO:L.mario&&i===3?MARIO:L.fabrizio&&i===3?FABRIZIO:L.tamburi&&i>3?TAMBURINI[i]:L.chris&&i===5?CHRIS:L.delain&&i===5?DELAIN:i===0&&li>=DURO?CHIARA:L.over?DOPO[i]:GENTE[i],
- DOPO=GENTE.map(p=>p.t==="bimbo"?{...p,t:""}:{...p,c:"#b9bcc2"}); // dieci anni dopo: capelli grigi, e il bambino è cresciuto
+ DOPO=GENTE.map(p=>p.t==="bimbo"?{...p,t:""}:{...p,c:"#b9bcc2"}); // vent'anni dopo: capelli grigi, e il bambino è cresciuto
 function persona(s,i,l=1.3,seduto=false){
   const t=calm?0:clock;
   const babbo=s.t==="fabrizio"; // vestito da Babbo Natale
@@ -1356,12 +1356,12 @@ const VOCI={
  mancaD:["STAI GIÀ SUPERTAGLIANDO TROPPO!","TIMEOUT"],
  fineD:["TIMEOUT"],
 // agli Europei over 40
- siO:["Punto! E adesso chi la raccoglie?","Che tiro! Domani lo sente la spalla.","Punto! Un minuto per il fiato!","Dieci anni dopo, stesso tiro!","Bravi! Chi ha portato la pomata?","Punto! Senza neanche gli occhiali!"],
+ siO:["Punto! E adesso chi la raccoglie?","Che tiro! Domani lo sente la spalla.","Punto! Un minuto per il fiato!","Vent'anni dopo, stesso tiro!","Bravi! Chi ha portato la pomata?","Punto! Senza neanche gli occhiali!"],
  presaO:["Presa! Ha scricchiolato qualcosa.","Presa! Per rialzarsi serve una mano.","Presa! E ha pure detto «sorry»."],
  zonaO:["Vietato! Lo dice anche il fisioterapista!","La zona rossa è sempre quella. Da anni!"],
  fuoriO:["Fuori! E chi si china a prenderla?","Fuori! Servono gli occhiali da lontano."],
  paloO:["SBOOONG! No, non era il ginocchio.","Bel rumore. Anche la schiena fa così."],
- mancaO:["Il pannello è quello sfocato!","Mancato! Dieci anni fa era più grande?"],
+ mancaO:["Il pannello è quello sfocato!","Mancato! Vent'anni fa era più grande?"],
  fineO:["Dai che alle dieci si dorme!","Forza, che poi c'è la tisana!"],
  persaO:["Avete perso, ma nessuno si è fatto male. A questa età vale doppio.","Hai perso, però le scarpe te le sei allacciate senza aiuto."],
 // in spiaggia parla il bagnino
@@ -2566,8 +2566,12 @@ function campione(){
  balls=[];ready=null;sw=null;mode="festa";if(runCompleta)mem.set(modo().salva,null);$("hud").hidden=true;schermo();$("over").classList.add("festa");voce=null;evento=null;
  coriandoli=Array.from({length:calm?0:90},(_,i)=>({x:-40+Math.random()*(W+80),y:-Math.random()*H,v:70+Math.random()*90,f:Math.random()*6,c:["#d9463c","#fbc02f","#3a479c","#5fae6f","#6f9fd4"][i%5]}));
  el("h2","",L.over?"Campioni d'Europa, con calma!":li>=DURO?"Campioni del mondo, sul serio!":"Campioni del mondo!");vignetta(L.chi,true,L.naz);
- preparaSfida("vinto");btnSfida();el("p","",L.f);el("p","compito",punti(tot));ripresa=null;if(L.over)btn("Un'altra, ma piano",apriOver,true);else modulo();affianca(L.over?btn("Livelli",()=>schermoLivelli()):li>=DURO?btn("10 anni dopo…",apriOver):btn("Ora sul serio",()=>scegli(MODI.serio)),btn("Menu",menu));folla(true);
+ preparaSfida("vinto");btnSfida();el("p","",L.f);el("p","compito",punti(tot));ripresa=null;if(L.over)btn("Un'altra, ma piano",apriOver,true);else if(tot>0&&runCompleta){modulo(false,sceltaMondiali);btn("Non salvare",()=>sceltaMondiali())}else{modulo();affianca(avanti(),btn("Menu",menu))}if(L.over)affianca(btn("Livelli",()=>schermoLivelli()),btn("Menu",menu));folla(true);
 }
+// come a Rimini: prima il punteggio, poi la scelta, così non si perde con un tocco sbagliato
+function sceltaMondiali(top){schermo();$("over").classList.add("festa");el("h2","","E adesso?");if(top)el("p","","Salvato in classifica: "+nome+", "+punti(tot)+".");bottoniMondiali(top)}
+const avanti=go=>li>=DURO?btn("20 anni dopo…",apriOver,go):btn("Ora sul serio",()=>scegli(MODI.serio),go);
+function bottoniMondiali(top){avanti(true).focus();btn("Guarda la classifica",()=>classifica(top||null));btn("Menu",menu)}
 function coppa(c){ // una coppa vera, con dentro la palla
  const vero=cx;cx=c.getContext("2d");
  try{cx.translate(120,112);cx.scale(1.75,1.75);cx.lineCap=cx.lineJoin="round";
@@ -2649,7 +2653,7 @@ async function classifica(top,g=li===MARE?"mare":modo().k){
  const mare=g==="mare",m=MODI[g];mode="menu";sw=null;$("hud").hidden=true;schermo();el("h2","",mare?"Il re di Viserba":"Classifica");
  const lin=(t,k)=>{const b=btn(t,()=>classifica(null,k));b.classList.add("lin");b.setAttribute("aria-pressed",g===k);return b};affianca(lin("Per sport","sport"),lin("Sul serio","serio"),lin("Rimini","mare"));
  const st=el("p","",online()?"Carico i punteggi…":"Punteggi salvati solo su questo dispositivo.");
- const ol=el("ol");if(mare)btn("Vai a Rimini",apriMare,true);else{if(sfida)btnSfida();if(ripresa&&modo(ripresa.li)===m)btn(ripresa.t,riprendi,true);else if(top&&li===29&&overAperto)btn("10 anni dopo…",apriOver,true);else btn(salvata(m)?"Riprendi la carriera":"Inizia la carriera",()=>riprendiCarriera(m),true)}btn("Menu",menu);
+ const ol=el("ol");if(mare)btn("Vai a Rimini",apriMare,true);else{if(sfida)btnSfida();if(ripresa&&modo(ripresa.li)===m)btn(ripresa.t,riprendi,true);else if(top&&li===29&&overAperto)btn("20 anni dopo…",apriOver,true);else btn(salvata(m)?"Riprendi la carriera":"Inizia la carriera",()=>riprendiCarriera(m),true)}btn("Menu",menu);
  try{top=top||(online()?await chiama(null,g):TOP[g])}catch(x){st.textContent=x.message==="vecchio"?SPENTA:"La classifica non risponde. Riprova tra poco.";return}
  if(!st.isConnected)return;
  if(online())st.textContent="Il miglior punteggio di ogni giocatore.";
