@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.181"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.182"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1200,7 +1200,7 @@ function rinforzo(){
  assente={d,lato,torna:false,fermo:Infinity};Object.assign(d,{presa:0,tuffo:0,corre:false});
  dif=[o,{x,z,f:4.2,vx:0,vz:0,passo:2,presa:0,tuffo:0,tuffoDir:1,i:2}];posti(L.dif);
  const c=assente;if(voce&&voce.t<1.2)coda.unshift({s:voce.s,t:.1});voce=null; // la sua frase passa davanti a tutte: prima parla, poi si avvia
- coda.unshift({s:"Con la pioggia io non gioco!",t:.2,fiori:1,via:()=>c.fermo=.6},{s:"Arriva un altro compagno in difesa!",t:.1,arriva:1});pioggiaFino=tiriMare+TIRI_PIOGGIA;
+ coda.unshift({s:"Con la pioggia io non gioco!",t:.2,fiori:1,via:()=>c.fermo=.6},{s:"Arriva un altro compagno in difesa!",t:.1,arriva:1});pioggiaFino=pts+PUNTI_PIOGGIA;
 }
 function camminaAssente(dt){
  if(!assente)return;const {d,lato,torna}=assente,p=P(d.x,0,d.z),fuori=lato>0?p[0]>W+OX/S+60:p[0]<-OX/S-60,v=torna?-lato*2:fuori||assente.fermo>0?0:lato*1.7;assente.fermo-=dt;
@@ -1214,8 +1214,8 @@ function quarto(){ // entra di corsa da destra, e ognuno va al posto più vicino
  dif.forEach(d=>{const p=vuoti.reduce((a,q)=>Math.hypot(q[0]-d.x,q[1]-d.z)<Math.hypot(a[0]-d.x,a[1]-d.z)?q:a);vuoti.splice(vuoti.indexOf(p),1);const [X,Z]=limitaDif(p[0],p[1]);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a:p[2],cambio:1.6})});
  annuncia("In difesa adesso sono in quattro!",.3);
 }
-// a Rimini, quando arriva il terzo in difesa, piove per TIRI_PIOGGIA tiri. È solo scenografia: tiro e difesa non cambiano
-const TIRI_PIOGGIA=3;let pioggiaFino=0,pioggia=0; // a che tiro smette; quanto piove adesso, da 0 a 1
+// a Rimini, quando arriva il terzo in difesa, piove finché non si segnano altri PUNTI_PIOGGIA punti, e intanto difendono in due
+const PUNTI_PIOGGIA=5;let pioggiaFino=0,pioggia=0; // a quanti punti smette; quanto piove adesso, da 0 a 1
 const GOCCE=Array.from({length:90},(_,i)=>({x:(i*.6180339)%1,y:(i*.7548777)%1,v:.85+(i*.5698403)%1*.4,l:15+(i*.3819)%1*13}));
 function pioveDietro(){ // il cielo si scurisce e le gocce schizzano sulla sabbia
  if(pioggia<.01)return;const x0=-OX/S,y0=-OY/S,w=W-2*x0,h=H-2*y0;
@@ -1659,7 +1659,7 @@ function tick(dt){
   if(time<=0){time=0;mode="buzzer";grace=2.6;ready=null;sw=null;aggiornaControlli();suona("sirena");hud()}
  }else if(mode==="vinto"){grace-=dt;if(grace<=0)fineLivello() // obiettivo raggiunto: un attimo di festa e il livello finisce
  }else if(mode==="buzzer"){grace-=dt;if(grace<=0||!L.segreto&&!balls.some(viva))fineLivello()}
- if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;const smette=pioggiaFino&&tiriMare>=pioggiaFino;if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncia(SVEGLIA[tiriMare/PASSO_TIRI-1],.8);else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3&&!assente)rinforzo();else if(mareDa(PUNTI_QUARTO)&&dif.length===3)quarto();
+ if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;const smette=pioggiaFino&&pts>=pioggiaFino;if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncia(SVEGLIA[tiriMare/PASSO_TIRI-1],.8);else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3&&!assente)rinforzo();else if(mareDa(PUNTI_QUARTO)&&dif.length===3)quarto();
   if(smette){pioggiaFino=0;if(assente){const c=assente;coda=coda.filter(a=>!a.arriva);coda.unshift({s:"Ha smesso? Allora rientro!",t:.3,fiori:1,via:()=>c.torna=true})}}}
  if(coda.length&&(coda[0].t-=dt)<=0&&!voce){const a=coda.shift();voce={s:a.s,t:0,i:5,fiori:a.fiori};suona("sveglia");if(a.via)a.via()}
  colpo.t+=dt;gesto.t+=dt;scossa*=Math.exp(-5*dt);
