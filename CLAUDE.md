@@ -134,3 +134,5 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - "Swipe verso il pannello" resta per i primi 2 tiri nel primo livello delle due carriere e a Rimini. Finché c'è, la spiegazione di un errore non si consuma: compare all'errore successivo.
 - Crediti, prima riga: "Pensato troppo e real-IA-zzato da Ario", tutto dello stesso colore. È voluto, non è un errore.
 - anteprima.jpg (1200x630) ha lo stesso stile dell'icona: logo, raggi rossi, onda azzurra e le due frasi. Se cambia, alzare il ?3 nel link in index.html.
+- Record per livello: nella pagina "Livelli" in blu "Il tuo record", solo sul telefono ("tchouk-livelli"), solo a livello superato, in carriera o no. Non nella Dimostrazione (punti sempre uguali). Niente classifica online per livello.
+- Over 40: 6 tiri e difesa lenta (vel 1.25). È fuori classifica ed è voluto che sia più facile dei Mondiali.

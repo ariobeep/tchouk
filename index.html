@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.207"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.208"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -67,6 +67,7 @@ h2{font:400 34px/1.1 var(--pennello);margin-bottom:8px;text-wrap:balance}
 .lvbtn{min-height:60px;padding:5px 10px;border-radius:18px 10px 20px 12px/10px 18px 12px 20px;border:2px solid var(--ink);background:#fffdf6;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .lvbtn b{font:800 15.5px/1.15 var(--testo);color:var(--ink)}
 .lvbtn small{font-size:13px;line-height:1.15;color:var(--dim)}
+.lvbtn small.rec{color:var(--blu);font-weight:800}
 .lvbtn.segreto{grid-column:1/-1;background:#ffe7a3}
 .lvbtn:hover{transform:rotate(-.8deg)}
 .lvbtn:disabled{opacity:.48;background:#ede9de;border-style:dashed;cursor:default;transform:none}
@@ -178,7 +179,7 @@ const DURO=20,num=i=>i%DURO+1,DURI={
 const MARE=6,SEGRETO={n:"Beach Tchoukball Festival",posto:"Viserba di Rimini",amb:"mare",segreto:1,arbitro:false,maglia:"fulmini",pub:3,chi:["amica","tu","amico"],t:Infinity,dif:[[-.7,2.4,.5],[.7,3.6,.5]],vel:1.5,
  d:"Ieri sera hai bevuto, hai un livido e non sai perché. Vedi tutto un po' sfocato. Ogni tanto i compagni ti offrono un caffè e vedi meglio. Purtroppo, più segni e più si svegliano anche quelli che difendono."};
 // il livello segreto: si apre vincendo i Mondiali di "Sul serio". Europei over 40 a Macolin, vent'anni dopo; fuori classifica
-const OVER=40,SOPRA40={n:"Europei Over 40",over:1,naz:1,posto:"Centro sportivo\nMacolin/Magglingen, Svizzera",amb:"macolin",maglia:"rossa",arbitro:true,pub:6,chi:["mister","giacomo","tu","amica"],t:8,lato:1,latoAngolo:1,dif:[[-.7,4.4,.35],[0,2.3,.5],[.7,4.4,.35]],vel:1.45,
+const OVER=40,SOPRA40={n:"Europei Over 40",over:1,naz:1,posto:"Centro sportivo\nMacolin/Magglingen, Svizzera",amb:"macolin",maglia:"rossa",arbitro:true,pub:6,chi:["mister","giacomo","tu","amica"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.4,.35],[0,2.3,.5],[.7,4.4,.35]],vel:1.25,
  d:"Vent'anni dopo ritrovi le stesse sensazioni di una volta. Giacomo, il tuo capitano, è in forma come sempre, e anche qui ci sono dei problemi con gli allenatori. Giocate con l'Inghilterra: in campo difendono in tre, e ogni tanto a qualcuno si blocca la schiena. Approfittane.",
  f:"Avete vinto ancora, e per festeggiare siete a letto alle dieci. I tuoi parenti finalmente hanno capito che sport fai: «Ah, quello con il trampolino!»."};
 // le due carriere: "da" è il numero interno del primo livello, il resto dice dove si salva
@@ -2557,6 +2558,11 @@ function scegli(m){
  else{btn("Inizia la carriera",()=>carriera(m),true).focus()}
  affianca(btn("Livelli",()=>schermoLivelli(m)),btn("Menu",menu));
 }
+// il tuo record in ogni livello: solo su questo telefono, solo a livello superato, in carriera o no
+const recordLivelli=()=>{const q=mem.get("tchouk-livelli",null);return q&&typeof q==="object"?q:{}};
+let nuovoRecord=false;
+function segnaRecord(){const q=recordLivelli(),n=tot-totInizio,v=Number(q[li])||0;nuovoRecord=v>0&&n>v;if(n>v){q[li]=n;mem.set("tchouk-livelli",q)}}
+function scriviRecord(sub,i){const v=Number(recordLivelli()[i])||0;if(v&&!livello(i).passa){sub.textContent="Il tuo record: "+v;sub.className="rec"}} // nella dimostrazione i punti sono sempre gli stessi
 function schermoLivelli(m=modo()){
  mode="menu";sw=null;$("hud").hidden=true;schermo();
  el("h2","",m.n);
@@ -2566,12 +2572,12 @@ function schermoLivelli(m=modo()){
   const bloccato=i>=m.aperti,b=document.createElement("button");b.type="button";b.className="lvbtn";
   const tit=document.createElement("b");tit.textContent=(i+1)+". "+lv.n;
   const sub=document.createElement("small");sub.textContent=bloccato?"Bloccato":"Obiettivo: "+lv.t+" tiri";
-  b.append(tit,sub);
+  if(!bloccato)scriviRecord(sub,m.da+i);b.append(tit,sub);
   if(bloccato){b.disabled=true;b.setAttribute("aria-disabled","true")}
   else b.onclick=()=>{audio();runCompleta=false;ripresa=null;tot=0;tries=0;intro(m.da+i)};
   grid.append(b);
  });
- if(m===MODI.serio&&overAperto){const b=document.createElement("button"),t=document.createElement("b"),u=document.createElement("small");b.type="button";b.className="lvbtn segreto";t.textContent=SOPRA40.n;u.textContent="Livello segreto · Obiettivo: "+SOPRA40.t+" tiri";b.append(t,u);b.onclick=apriOver;grid.append(b)}
+ if(m===MODI.serio&&overAperto){const b=document.createElement("button"),t=document.createElement("b"),u=document.createElement("small");b.type="button";b.className="lvbtn segreto";t.textContent=SOPRA40.n;u.textContent="Livello segreto · Obiettivo: "+SOPRA40.t+" tiri";scriviRecord(u,OVER);b.append(t,u);b.onclick=apriOver;grid.append(b)}
  btn("Menu",menu);
 }
 // a Rimini nella barra c'è il primo della classifica: subito quello dell'ultima volta, poi quello vero appena il foglio risponde
@@ -2652,9 +2658,9 @@ const conto=()=>L.passa?"Tutti con i tiri.":(tot-totInizio-bonus)+" con i tiri"+
 function fineLivello(){
  balls=[];if(L.segreto){fineMare();return}
  if(pts>=L.t){
-  sblocca(li);
+  sblocca(li);segnaRecord();
   if(L.over||ultimo(li))campione();
-  else{mode="intro";schermo();testata("Livello superato!");el("p","posto",L.n);vignetta(L.chi,false,L.naz);el("p","",L.f);el("p","compito",punti(tot-totInizio));el("p","",conto()+" Totale: "+tot+".");btn("Prossimo livello",()=>intro(li+1),true).focus()}
+  else{mode="intro";schermo();testata("Livello superato!");el("p","posto",L.n);vignetta(L.chi,false,L.naz);el("p","",L.f);el("p","compito",punti(tot-totInizio)+(nuovoRecord?": nuovo record!":""));el("p","",conto()+" Totale: "+tot+".");btn("Prossimo livello",()=>intro(li+1),true).focus()}
  }else fine();
 }
 function fine(){
