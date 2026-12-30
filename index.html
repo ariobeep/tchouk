@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.206"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.207"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1223,27 +1223,29 @@ function posti(P3){ // ognuno va al suo posto: i primi due restano dalla loro pa
 let assente=null; // chi è uscito: {d, lato, torna}
 // Gli avvisi di Rimini aspettano in coda e si leggono uno alla volta; "via" parte insieme alla frase
 function annuncia(s,t,altro){coda.push({s,t,...altro})}
+// Poi ripiove ogni OGNI_PIOGGIA punti, sempre per PUNTI_PIOGGIA: esce di nuovo e restano gli altri
 function rinforzo(){
- const d=dif.find(q=>q.i===1),o=dif.find(q=>q!==d),lato=d.x<o.x?-1:1,[x,z]=limitaDif(lato*9,2.4);
+ const primo=dif.length<3,d=dif.find(q=>q.i===1),o=dif.find(q=>q!==d),lato=primo?d.x<o.x?-1:1:d.x<0?-1:1,[x,z]=limitaDif(lato*9,2.4);prossimaPioggia+=OGNI_PIOGGIA;
  assente={d,lato,torna:false,fermo:Infinity};Object.assign(d,{presa:0,tuffo:0,corre:false});
- dif=[o,{x,z,f:4.2,vx:0,vz:0,passo:2,presa:0,tuffo:0,tuffoDir:1,i:2}];posti(L.dif);
+ if(primo){dif=[o,{x,z,f:4.2,vx:0,vz:0,passo:2,presa:0,tuffo:0,tuffoDir:1,i:2}];posti(L.dif)}else{dif=dif.filter(q=>q!==d);piuVicino(dif.length>2?IN_TRE:L.dif)}
  const c=assente;if(voce&&voce.t<1.2)coda.unshift({s:voce.s,t:.1});voce=null; // la sua frase passa davanti a tutte: prima parla, poi si avvia
- coda.unshift({s:"Con la pioggia io non gioco!",t:.2,fiori:1,via:()=>c.fermo=.6},{s:"Arriva un altro compagno in difesa!",t:.1,arriva:1});pioggiaFino=pts+PUNTI_PIOGGIA;
+ coda.unshift({s:"Con la pioggia io non gioco!",t:.2,fiori:1,via:()=>c.fermo=.6},...primo?[{s:"Arriva un altro compagno in difesa!",t:.1,arriva:1}]:[]);pioggiaFino=pts+PUNTI_PIOGGIA;
 }
 function camminaAssente(dt){
  if(!assente)return;const {d,lato,torna}=assente,p=P(d.x,0,d.z),fuori=lato>0?p[0]>W+OX/S+60:p[0]<-OX/S-60,v=torna?-lato*2:fuori||assente.fermo>0?0:lato*1.7;assente.fermo-=dt;
  d.vx=v;d.vz=0;d.x+=v*dt;d.passo+=Math.abs(v)*dt*7;
- if(torna&&Math.abs(d.x)<=CAMPO-.1){d.vx=0;assente=null;const [o,terzo]=dif;dif=[o,d,terzo];posti(IN_TRE)}
+ if(torna&&Math.abs(d.x)<=CAMPO-.1){d.vx=0;assente=null;const [o,...altri]=dif;dif=[o,d,...altri];if(dif.length>3)piuVicino(IN_QUATTRO);else posti(IN_TRE)}
 }
 const IN_QUATTRO=[[-.95,4.3,.2],[.95,4.3,.2],[-.8,2,.3],[.8,2,.3]]; // due vicino all'area e due dietro
+function piuVicino(P){const vuoti=[...P]; // ognuno va al posto più vicino
+ dif.forEach(d=>{const p=vuoti.reduce((a,q)=>Math.hypot(q[0]-d.x,q[1]-d.z)<Math.hypot(a[0]-d.x,a[1]-d.z)?q:a);vuoti.splice(vuoti.indexOf(p),1);const [X,Z]=limitaDif(p[0],p[1]);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a:p[2],cambio:1.6})})}
 function quarto(){ // entra di corsa da destra, e ognuno va al posto più vicino
- const [x,z]=limitaDif(9,2.4),vuoti=[...IN_QUATTRO];
- dif.push({x,z,f:5.5,vx:0,vz:0,passo:3,presa:0,tuffo:0,tuffoDir:1,i:3});
- dif.forEach(d=>{const p=vuoti.reduce((a,q)=>Math.hypot(q[0]-d.x,q[1]-d.z)<Math.hypot(a[0]-d.x,a[1]-d.z)?q:a);vuoti.splice(vuoti.indexOf(p),1);const [X,Z]=limitaDif(p[0],p[1]);Object.assign(d,{hx:X,hz:Z,bx:X,bz:Z,a:p[2],cambio:1.6})});
+ const [x,z]=limitaDif(9,2.4);
+ dif.push({x,z,f:5.5,vx:0,vz:0,passo:3,presa:0,tuffo:0,tuffoDir:1,i:3});piuVicino(IN_QUATTRO);
  annuncia("In difesa adesso sono in quattro!",.3);
 }
 // a Rimini, quando arriva il terzo in difesa, piove finché non si segnano altri PUNTI_PIOGGIA punti, e intanto difendono in due
-const PUNTI_PIOGGIA=5;let pioggiaFino=0,pioggia=0; // a quanti punti smette; quanto piove adesso, da 0 a 1
+const PUNTI_PIOGGIA=5,OGNI_PIOGGIA=15;let prossimaPioggia=PUNTI_TERZO,pioggiaFino=0,pioggia=0; // a quanti punti smette; quanto piove adesso, da 0 a 1
 const GOCCE=Array.from({length:90},(_,i)=>({x:(i*.6180339)%1,y:(i*.7548777)%1,v:.85+(i*.5698403)%1*.4,l:15+(i*.3819)%1*13}));
 function pioveDietro(){ // il cielo si scurisce e le gocce schizzano sulla sabbia
  if(pioggia<.01)return;const x0=-OX/S,y0=-OY/S,w=W-2*x0,h=H-2*y0;
@@ -1688,7 +1690,7 @@ function tick(dt){
   if(time<=0){time=0;mode="buzzer";grace=2.6;ready=null;sw=null;aggiornaControlli();suona("sirena");hud()}
  }else if(mode==="vinto"){grace-=dt;if(grace<=0)fineLivello() // obiettivo raggiunto: un attimo di festa e il livello finisce
  }else if(mode==="buzzer"){grace-=dt;if(grace<=0||!L.segreto&&!balls.some(viva))fineLivello()}
- if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;const smette=pioggiaFino&&pts>=pioggiaFino;if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncia(SVEGLIA[tiriMare/PASSO_TIRI-1],.8);else if(L.segreto&&pts>=PUNTI_TERZO&&dif.length<3&&!assente)rinforzo();else if(mareDa(PUNTI_QUARTO)&&dif.length===3)quarto();
+ if(!ready&&mode==="play"&&!balls.some(viva)){ready=newBall();ready.nata=clock;const smette=pioggiaFino&&pts>=pioggiaFino;if(L.scambio||inTre()&&mareDa(PUNTI_MONDIALI))scambia();if(L.segreto&&tiriMare&&tiriMare%PASSO_TIRI===0&&SVEGLIA[tiriMare/PASSO_TIRI-1])annuncia(SVEGLIA[tiriMare/PASSO_TIRI-1],.8);else if(L.segreto&&pts>=prossimaPioggia&&!assente&&!pioggiaFino)rinforzo();else if(mareDa(PUNTI_QUARTO)&&!assente&&dif.length===3)quarto();
   if(smette){pioggiaFino=0;if(assente){const c=assente;coda=coda.filter(a=>!a.arriva);coda.unshift({s:"Ha smesso? Allora rientro!",t:.3,fiori:1,via:()=>c.torna=true})}}}
  if(coda.length&&(coda[0].t-=dt)<=0&&!voce){const a=coda.shift();voce={s:a.s,t:0,i:5,fiori:a.fiori};suona("sveglia");if(a.via)a.via()}
  colpo.t+=dt;gesto.t+=dt;scossa*=Math.exp(-5*dt);
@@ -2583,7 +2585,7 @@ async function chiRegna(){
 let ripresa=null; // da dove si può ripartire: livello, punti di partenza, testo del pulsante
 function intro(i){
  if(ripresa&&i!==ripresa.li)ripresa=null;totInizio=tot;bonus=0;coriandoli=[];
- li=i;L=livello(i);posto=null;tiriMare=0;pioggiaFino=pioggia=0;sbornia=1;coda=[];if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
+ li=i;L=livello(i);posto=null;tiriMare=0;pioggiaFino=pioggia=0;prossimaPioggia=PUNTI_TERZO;sbornia=1;coda=[];if(!L.segreto)nebbia=misto=null;if(runCompleta&&!L.segreto&&num(i)>1)mem.set(modo(i).salva,{li:i,tot});sfida="";voce=null;evento=null;eventoA=Infinity;muta=6;mode="intro";pts=0;combo=0;penT=0;$("hPen").style.opacity=0;balls=[];ready=null;sw=null;pops=[];segni=[];time=DURATA;schiera();
  $("hud").hidden=false;hud();schermo();
  difese=0;
  if(L.segreto){chiRegna();el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Trascina la palla di lato per scegliere da dove tirare.");el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
