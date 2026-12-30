@@ -125,3 +125,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Brembate (Bergamo), pubblico: accanto al custode una persona con gli occhiali e la maglietta nera, rossa e giallo acido con la scritta "RICAMBI" (senza il nome della ditta).
 - Caronno, pubblico: accanto al custode una persona con i capelli neri e la maglietta nera con il panda arrabbiato, senza scritte.
 - Rimini, avvisi: una coda (`coda`), mai due insieme e nessuno si perde. Chi esce per la pioggia parla per primo e si avvia solo dopo che la sua frase è comparsa; rientra quando dice la sua.
+- Lendinara: chi difende con il 57 ha i capelli rasati corti, castano scuro, senza fascetta. I tre degli Over 40 restano come sono.

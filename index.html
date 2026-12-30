@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.182"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.183"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2159,6 +2159,12 @@ function difensore(d,l=1.7){ const M=L.segreto?["chit","bianca","zeroes","cuore"
   cx.strokeStyle=nero?"#6b6164":M==="saronno"?"#4a2c14":cast?"#7c5524":"#a97a24";cx.lineWidth=1.2;for(const x of[-9,-3,3,9]){cx.beginPath();cx.moveTo(x,-94);cx.quadraticCurveTo(x+3.4,-91,x,-88);cx.quadraticCurveTo(x-3,-85.4,x+.4,-82.6);cx.stroke()}for(const x of[-5,0,5]){cx.beginPath();cx.moveTo(x*.8,-109);cx.quadraticCurveTo(x*1.7,-106,x*1.3,-102.6);cx.stroke()}
   if(cast){cx.restore();return}
   cx.fillStyle=nero?"#08080a":"#fff";cx.beginPath();cx.roundRect(-14.8,-100.5,29.6,4.8,1.5);chinaFill(cx,l);if(nero){cx.strokeStyle="#8d8488";cx.lineWidth=.9;cx.beginPath();cx.moveTo(-13.4,-99.4);cx.lineTo(13.4,-99.4);cx.stroke()}cx.restore();return}
+ if(M==="uva"){ // Lendinara, il 57: rasato corto, castano scuro, senza fascetta: la pelle si intravede e la nuca sfuma
+  cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.3,0,7);chinaFill(cx,l);
+  cx.save();cx.beginPath();cx.arc(0,-97,12.6,0,7);cx.clip();cx.fillStyle="#3a241748";cx.fillRect(-14,-112,28,24.4);
+  cx.fillStyle="#3a2417a8";cx.beginPath();cx.moveTo(-14,-91.6);cx.quadraticCurveTo(0,-87.6,14,-91.6);cx.lineTo(14,-112);cx.lineTo(-14,-112);cx.closePath();cx.fill();
+  cx.fillStyle="#2a190fb0";for(let i=0;i<58;i++){const a=i*2.4,r=1.62*Math.sqrt(i);cx.beginPath();cx.arc(Math.cos(a)*r,-97.6+Math.sin(a)*r*.95,.5,0,7);cx.fill()}
+  cx.restore();cx.restore();return}
  if(M==="varese"&&d.i===0){ // Caronno, l'11: capelli neri corti (nuca scoperta e sfumata)
   cx.fillStyle=pe;cx.beginPath();cx.arc(0,-97,13.4,0,7);chinaFill(cx,l);
   cx.save();cx.beginPath();cx.arc(0,-97,12.6,0,7);cx.clip();cx.fillStyle="#17110f55";cx.fillRect(-14,-94,28,5.6);cx.restore();
