@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.195"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.196"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2519,7 +2519,7 @@ function menu(){
  const c=el("button","crediti",TITOLO_CREDITI);c.type="button";c.onclick=()=>{audio();crediti()};
 }
 // i nomi: [riga piccola, riga grande]
-const TITOLO_CREDITI="Credits o come si scrive",CREDITI=[["Pensato e realizzato da","AI(Ario)"],["L'hanno provato (forse) e hanno trovato qualcosa da dire","Briga, Brighino, Dolzo5, Sabo, Marco, Arma"],["Ha ispirato i personaggi","il tchoukball degli ultimi 15 anni, anzi 20"],["Grazie a","chi ci ha creduto, e a chi ancora chiede che sport è, che poi, basterebbe cercare su Google"]];
+const TITOLO_CREDITI="Credits o come si scrive",CREDITI=[["Pensato e realizzato da","AI(Ario)"],["L'hanno provato (forse) e hanno trovato qualcosa da dire","Briga, Brighino, Dolzo5, Sabo, Marco, Arma"],["Ha ispirato i personaggi","il tchoukball degli ultimi 15 anni, anzi 20"],["Grazie a","John, chi ci ha creduto, e a chi ancora chiede che sport è, che poi, basterebbe cercare su Google"]];
 function crediti(){
  mode="menu";schermo();el("h2","",TITOLO_CREDITI);
  for(const [t,n] of CREDITI){el("p","cr-t",t);el("p","cr-n",n)}
