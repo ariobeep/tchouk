@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.203"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.204"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1040,10 +1040,12 @@ function persona(s,i,l=1.3,seduto=false){
   // busto
   cx.fillStyle=s.m;cx.beginPath();cx.roundRect(-13,-33,26,35,10);chinaFill(cx,l);cx.fillStyle="#ffffff40";cx.beginPath();cx.ellipse(-6,-19,4,10,.15,0,7);cx.fill();cx.strokeStyle="#20242f80";cx.lineWidth=1;for(let h=0;h<4;h++)seg(cx,[5+h*1.6,-3-h],[9+h*.8,-15-h*2]);
   if(s.t==="mario"){cx.fillStyle="#fdfcf7";poly(cx,[[-7,-33],[0,-25],[-9,-26]]);chinaFill(cx,1);poly(cx,[[7,-33],[0,-25],[9,-26]]);chinaFill(cx,1);cx.strokeStyle="#d8402c";cx.lineWidth=2;seg(cx,[7,-20],[7,-13])}
-  if(s.t==="camicia"){ // a Rimini: maglietta turchese "l'ultima cena, Forlì NoStop", con la tavolata e il gallo (senza i marchi)
-   cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();cx.textAlign="center";cx.textBaseline="alphabetic";
+  if(s.t==="camicia"){ // a Rimini: canotta turchese "l'ultima cena, Forlì NoStop, Tosca Bagno 64", con la tavolata e il gallo
+   cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();
+   for(const d of[-1,1]){cx.fillStyle=s.p;cx.beginPath();cx.moveTo(d*8.4,-34);cx.quadraticCurveTo(d*7.6,-24,d*14,-19.5);cx.lineTo(d*15,-35);cx.closePath();chinaFill(cx,1.1)}cx.beginPath();cx.ellipse(0,-33,5.2,4.7,0,0,7);chinaFill(cx,1.1); // spalle e collo scoperti
+   cx.textAlign="center";cx.textBaseline="alphabetic";
    const riga=(t,x,y,w,k,c,b)=>{cx.save();cx.translate(x,y);cx.rotate(-.13);cx.font="400 "+k+"px "+LOGO;cx.scale(w/Math.max(1,cx.measureText(t).width),1);if(b){cx.strokeStyle=b;cx.lineWidth=1.1;cx.lineJoin="round";cx.strokeText(t,0,0)}cx.fillStyle=c;cx.fillText(t,0,0);cx.restore()};
-   riga("l'ultima",0,-22.4,12.4,7,"#fff");riga("cena",.8,-17.4,8.6,6.4,"#fff");
+   riga("l'ultima",-.4,-22.7,13.4,5.8,"#fff");riga("cena",.6,-17.9,9.4,5.6,"#fff");cx.save();cx.translate(0,-3.5);cx.scale(1,.74);
    const abiti=["#a9794f","#22242c","#8a3a8c","#c8402f","#4f6b45","#e8e4d4","#d9b93c","#7d95ab","#5b4a3a","#b0672f"];
    abiti.forEach((c,q)=>{const x=-10.4+q*2.3,y=-14.6-(q%3)*.5;cx.fillStyle=c;cx.beginPath();cx.ellipse(x,y+1.6,1.5,1.9,0,0,7);cx.fill();cx.fillStyle=q%4===1?"#8a5a3c":"#e6b48e";cx.beginPath();cx.arc(x,y-.7,.95,0,7);cx.fill();cx.fillStyle=q===5?"#fff":"#2a1c16";cx.beginPath();cx.arc(x,y-1,1,Math.PI,0);cx.fill()});
    cx.fillStyle="#3a2320";cx.fillRect(-11.6,-10.6,23.2,3.6);cx.fillStyle="#d3bd8c";cx.fillRect(-12,-13,24,2.8);
@@ -1052,7 +1054,8 @@ function persona(s,i,l=1.3,seduto=false){
    cx.fillStyle="#f4fafc";cx.strokeStyle="#10131c";cx.lineWidth=1;cx.beginPath();cx.moveTo(1.2,-13.6);cx.quadraticCurveTo(4.8,-15,5.4,-11.6);cx.quadraticCurveTo(5,-8.6,7.4,-5.4);cx.quadraticCurveTo(8.4,.4,3,1);cx.quadraticCurveTo(-3.4,1,-2.6,-4.4);cx.quadraticCurveTo(.6,-7.4,1.2,-13.6);cx.closePath();cx.fill();cx.stroke();
    cx.fillStyle="#2f86b8";cx.beginPath();cx.moveTo(.8,-12.6);for(const [x,y] of[[-.4,-15.2],[1.2,-14.8],[1.8,-17],[3.2,-15.4],[4.8,-16.6],[4.8,-13.8]])cx.lineTo(x,y);cx.closePath();cx.fill();cx.lineWidth=.7;cx.stroke();
    cx.fillStyle="#10131c";poly(cx,[[5,-12.8],[8,-11.4],[5.2,-10.6]]);cx.fill();cx.beginPath();cx.arc(3.6,-12.3,.65,0,7);cx.fill();cx.fillStyle="#2f86b8";cx.beginPath();cx.ellipse(4.6,-9.2,1,1.5,0,0,7);cx.fill();
-   riga("Forlì NoStop",0,-2.9,22,7.4,"#ffd23a","#10131c");cx.restore()}
+   cx.restore();riga("Forlì NoStop",0,-5.2,22,6.8,"#ffd23a","#10131c");
+   cx.fillStyle="#fff";cx.strokeStyle="#10131c";cx.lineWidth=.7;cx.lineJoin="round";for(const [t,y,k,w] of[["TOSCA",-1.7,4.2,15],["Bagno 64",.9,2.7,10.5]]){cx.save();cx.translate(0,y);cx.font="800 "+k+"px "+TESTO;cx.scale(w/Math.max(1,cx.measureText(t).width),1);cx.strokeText(t,0,0);cx.fillText(t,0,0);cx.restore()}cx.restore()}
   if(s.t==="lettore"){ // camicia azzurra a righine, con il colletto e i bottoni
    cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();cx.strokeStyle="#6f97c4";cx.lineWidth=.8;for(const x of[-10,-7,-4,4,7,10])seg(cx,[x,-33],[x,2]);cx.restore();
    cx.strokeStyle="#4f739c";cx.lineWidth=1;seg(cx,[0,-28],[0,1]);
@@ -1089,8 +1092,8 @@ function persona(s,i,l=1.3,seduto=false){
   if(s.t==="custode"){cx.fillStyle="#d9b23a";cx.beginPath();cx.arc(8,-4,3,0,7);chinaFill(cx,l);cx.beginPath();cx.rect(7,-2,2,7);chinaFill(cx,l)}
   if(seduto)gambe();
   // braccia
-  const corte=s.italia||s.t==="ricambi"||s.t==="panda"||s.mare&&s.t!=="bagnino"; // maniche corte: con la nazionale e in spiaggia
-  cx.strokeStyle=s.t==="bagnino"||corte?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(s.t==="lettore"){ex=d*15.4;ey=-15;mx=d*8.6;my=-13}else if(su&&s.t!=="tamburo"){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15&&s.t!=="tamburo"){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="ricambi"||s.t==="panda"||s.t==="camicia"){ex=d*17.4;ey=-15;mx=d*17.6;my=-3}else if(s.t==="giornale"){mx=d*13;my=-20}else if(s.t==="tamburo"){const c=calm?1:Math.min(1,tam.colpo[d>0?1:0]*7);ex=d*17;ey=-17;mx=d*12;my=-16-7*Math.sin(Math.PI*Math.min(1,c))-(c<1?0:3)}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
+  const corte=s.italia||s.t==="ricambi"||s.t==="panda"||s.mare&&s.t!=="bagnino"&&s.t!=="camicia"; // maniche corte: con la nazionale e in spiaggia
+  cx.strokeStyle=s.t==="bagnino"||s.t==="camicia"||corte?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(s.t==="lettore"){ex=d*15.4;ey=-15;mx=d*8.6;my=-13}else if(su&&s.t!=="tamburo"){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15&&s.t!=="tamburo"){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="ricambi"||s.t==="panda"||s.t==="camicia"){ex=d*17.4;ey=-15;mx=d*17.6;my=-3}else if(s.t==="giornale"){mx=d*13;my=-20}else if(s.t==="tamburo"){const c=calm?1:Math.min(1,tam.colpo[d>0?1:0]*7);ex=d*17;ey=-17;mx=d*12;my=-16-7*Math.sin(Math.PI*Math.min(1,c))-(c<1?0:3)}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
    if(seduto&&d>0&&su<=0&&guarda()){ex=18;ey=-19;mx=5;my=-27}
    cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(corte){cx.save();cx.strokeStyle=s.m;cx.lineWidth=7.6;cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(d*11+(ex-d*11)*.8,-27+(ey+27)*.8);chinaStroke(cx,l);if(s.italia===2){const n=Math.hypot(ex-d*11,ey+27),ux=(ex-d*11)/n,uy=(ey+27)/n,B=u=>[d*11+(ex-d*11)*u,-27+(ey+27)*u],a=B(.02),b=B(.42),f=B(.98);cx.strokeStyle="#fdfcf7";cx.lineCap="butt";cx.lineWidth=2.4;seg(cx,a,b);cx.lineWidth=1.3;seg(cx,[f[0]-uy*3.4,f[1]+ux*3.4],[f[0]+uy*3.4,f[1]-ux*3.4])}cx.restore()}if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
   if(s.largo){cx.restore();for(const m of mano)m[0]*=s.largo}
