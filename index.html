@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.172"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.173"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1099,7 +1099,9 @@ function persona(s,i,l=1.3,seduto=false){
   if(L.natale&&(s===CHIARA||babbo||GENTE.includes(s)))cappello(testa-5.5,l,.78,i%2?-1:1);
   cx.fillStyle="#1a1210";for(const d of[-1,1]){cx.beginPath();cx.arc(d*3.7,testa,1.35,0,7);chinaFill(cx,l)}
   if(s.t==="chris"&&su<.2){cx.strokeStyle=s.c;cx.lineWidth=1.5;seg(cx,[-6.2,testa-4.6],[-2.2,testa-4.2]);cx.beginPath();cx.moveTo(1.8,testa-5.2);cx.quadraticCurveTo(4,testa-7.2,6.6,testa-5.4);cx.stroke()} // un sopracciglio alzato: non è d'accordo
-  if(s.t==="camicia"){ // occhiali rossi da festa, con le righe al posto delle lenti
+  if(s.t==="camicia"){ // barba corta e baffi sottili, poi gli occhiali rossi da festa, con le righe al posto delle lenti
+   cx.save();cx.beginPath();cx.ellipse(0,testa,8.8,9.8,0,0,7);cx.clip();cx.fillStyle="#241a1666";cx.beginPath();cx.moveTo(-10,testa+.6);cx.quadraticCurveTo(-7.4,testa+3,-5.6,testa+4);cx.quadraticCurveTo(-4.6,testa+7.4,0,testa+7.2);cx.quadraticCurveTo(4.6,testa+7.4,5.6,testa+4);cx.quadraticCurveTo(7.4,testa+3,10,testa+.6);cx.lineTo(10,testa+12);cx.lineTo(-10,testa+12);cx.closePath();cx.fill();cx.restore();
+   cx.strokeStyle="#241a16";cx.lineWidth=1.1;for(const d of[-1,1]){cx.beginPath();cx.moveTo(d*.5,testa+3.3);cx.quadraticCurveTo(d*2.8,testa+3.2,d*4.4,testa+4.7);cx.stroke()}
    for(const d of[-1,1]){const x=d*3.9-3.3,y=testa-3.2,lente=()=>{cx.beginPath();cx.roundRect(x,y,6.6,5.6,1.7)};cx.fillStyle="#f3c9a6";lente();cx.fill();cx.save();cx.clip();cx.fillStyle="#e0242c";for(const q of[1.3,3.2])cx.fillRect(x,y+q,6.6,1.1);cx.restore();
     lente();cx.strokeStyle=INK;cx.lineWidth=1.9;cx.stroke();cx.strokeStyle="#e0242c";cx.lineWidth=1.15;cx.stroke()}
    cx.strokeStyle="#e0242c";cx.lineWidth=1.2;for(const d of[-1,1])seg(cx,[d*7.4,testa-1.4],[d*9,testa-1.6]);
