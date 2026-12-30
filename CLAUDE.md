@@ -120,3 +120,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Se si esce dal gioco durante i tiri (chiamata, altra app, schermo spento) va in pausa da solo.
 - Limbiate (892): tutti e tre di pelle chiara, capelli corti e mossi, senza fascia né baffi: castano, nero (con meno capelli), castano chiaro.
 - Rimini, pubblico: la prima persona a sinistra ha la camicia bianca molto aperta, i pantaloni lunghi neri (scalza), poca barba, baffi sottili e gli occhiali rossi da festa, a righe.
+- Zia Erika arriva al livello 2 di "Per sport": prima non compare e non se ne parla. Nella pagina "Per sport" ci sono l'amica, chi gioca e l'allenatore.

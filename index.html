@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.175"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.176"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2487,7 +2487,7 @@ function crediti(){
 function scegli(m){
  const q=salvata(m);if(!q&&m.aperti<2)return carriera(m);
  mode="menu";sw=null;$("hud").hidden=true;schermo();el("h2","",m.n);const l=q&&livello(q.li);
- vignetta(m===MODI.sport?["amica","tu","zia"]:["mister","tu","chiara"],false,l&&l.naz);
+ vignetta(m===MODI.sport?["amica","tu","mister"]:["mister","tu","chiara"],false,l&&l.naz);
  el("p","",(m===MODI.sport?FRASI.sport:FRASI.serio).replace("\n"," "));
  if(q){el("p","compito","Sei al livello "+num(q.li)+", con "+q.tot+(q.tot===1?" punto":" punti"));btn("Riprendi la carriera",()=>riprendiCarriera(m),true).focus();btn("Nuova carriera da zero",()=>carriera(m))}
  else{btn("Inizia la carriera",()=>carriera(m),true).focus()}
@@ -2591,7 +2591,8 @@ function fineLivello(){
 }
 function fine(){
  mode="over";schermo();$("over").classList.add("persa");const m=L.t-pts;
- testata("Partita finita");el("p","",(m===1?"Mancava 1 tiro":"Mancavano "+m+" tiri")+" per superare il livello.");preparaSfida("perso");btnSfida();el("p","",caso("persa"));el("p","compito",punti(tot)+(tot===1?" totale":" totali"));
+ testata("Partita finita");el("p","",(m===1?"Mancava 1 tiro":"Mancavano "+m+" tiri")+" per superare il livello.");preparaSfida("perso");btnSfida();let frase=caso("persa");while(li===0&&/^Zia Erika/.test(frase))frase=caso("persa"); // al primo allenamento zia Erika non è ancora arrivata
+ el("p","",frase);el("p","compito",punti(tot)+(tot===1?" totale":" totali"));
  ripresa={li,tot:totInizio,t:"Rigioca questo livello"};modulo();
  btn(ripresa.t,riprendi,tot===0||!runCompleta);affianca(btn("Nuova carriera",()=>carriera()),btn("Livelli",()=>schermoLivelli()));
 }
