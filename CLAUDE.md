@@ -133,3 +133,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Arbitro: con la presa della difesa non fa nessun gesto; palla in area (punto regalato): un braccio teso di lato; cattivo rimbalzo: gesto ufficiale n. 19 (regola 11.2), avambracci in alto sopra la testa, palmi aperti, dita piegate ad angolo retto con le punte che si toccano, come il bordo alto del pannello. Gli altri gesti si cambiano solo su indicazione, non si inventano.
 - "Swipe verso il pannello" resta per i primi 2 tiri nel primo livello delle due carriere e a Rimini. Finché c'è, la spiegazione di un errore non si consuma: compare all'errore successivo.
 - Crediti, prima riga: "Pensato troppo e real-IA-zzato da Ario", tutto dello stesso colore. È voluto, non è un errore.
+- anteprima.jpg (1200x630) ha lo stesso stile dell'icona: logo, raggi rossi, onda azzurra e le due frasi. Se cambia, alzare il ?3 nel link in index.html.
