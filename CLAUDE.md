@@ -127,3 +127,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Rimini, avvisi: una coda (`coda`), mai due insieme e nessuno si perde. Chi esce per la pioggia parla per primo e si avvia solo dopo che la sua frase è comparsa; rientra quando dice la sua.
 - Lendinara: chi difende con il 57 ha i capelli rasati cortissimi (si vede la pelle), castano scuro, senza fascetta. I tre degli Over 40 restano come sono.
 - Rimini: chi ha la canotta The Zeroes ha gli stessi capelli rasati del 57 di Lendinara, senza coda. I due di Asti restano come sono.
+- Rimini: chi ha la maglietta Heart Attack ha i capelli grigi corti, senza fascetta.
