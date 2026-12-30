@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.188"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.189"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1047,7 +1047,7 @@ function persona(s,i,l=1.3,seduto=false){
   if(s.t==="lettore"){ // camicia azzurra a righine, con il colletto e i bottoni
    cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();cx.strokeStyle="#6f97c4";cx.lineWidth=.8;for(const x of[-10,-7,-4,4,7,10])seg(cx,[x,-33],[x,2]);cx.restore();
    cx.strokeStyle="#4f739c";cx.lineWidth=1;seg(cx,[0,-28],[0,1]);
-   cx.fillStyle="#fdfcf7";for(const d of[-1,1]){poly(cx,[[0,-28],[d*4.6,-33.4],[d*8,-30.4],[d*4.4,-25.6]]);chinaFill(cx,1.1)}}
+   cx.fillStyle=s.m;for(const d of[-1,1]){poly(cx,[[0,-28],[d*4.6,-33.4],[d*8,-30.4],[d*4.4,-25.6]]);chinaFill(cx,1.1)}}
   if(s.t==="ricambi"){ // fasce rosse e giallo acido, forme inclinate nere e la scritta
    const RO="#ea3524",GI="#dbe050";cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();
    cx.fillStyle=RO;cx.fillRect(-13,-25.4,26,2.2);cx.fillStyle=GI;cx.fillRect(-13,-21.8,26,1.1);cx.fillStyle=RO;cx.fillRect(-13,-19.4,26,12.6);
