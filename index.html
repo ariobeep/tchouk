@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.191"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.192"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1896,8 +1896,8 @@ function arbitro(l=1.6){ // accanto al pannello, rivolto verso il campo: guarda 
  // maglia gialla con il taschino dei cartellini
  cx.fillStyle="#f4c93c";cx.beginPath();cx.roundRect(-15,-83+r*.4,30,42,10);chinaFill(cx,l);cx.fillStyle="#2a2d3a";cx.beginPath();cx.rect(-15,-45,30,3.5);chinaFill(cx,l);cx.fillStyle="#d3342c";cx.beginPath();cx.rect(5,-73,5.5,7);chinaFill(cx,l);
  const m=(a,z)=>a.map((v,i)=>v+(z[i]-v)*e),giu=[[[-21,-60],[-14,-46]],[[21,-60],[14,-46]]];
- const su=g==="si"?[giu[0],[[21,-94],[17,-118]]]:g==="palo"?[[[-22,-74],[-32,-88]],[[25,-82],[42,-94]]]:g?[[[-30,-76],[-46,-78]],giu[1]]:giu;
- for(const i of[0,1]){const s=i?1:-1,a=g?m(giu[i][0],su[i][0]):giu[i][0],z=g?m(giu[i][1],su[i][1]):giu[i][1],d=[s*13,-76];linea("#e0a87f",6.5,d,a,z);linea("#f4c93c",9,d,[d[0]+(a[0]-d[0])*.7,d[1]+(a[1]-d[1])*.7]);cx.fillStyle="#e0a87f";cx.beginPath();cx.arc(z[0],z[1],4.6,0,7);chinaFill(cx,l)}
+ const su=g==="si"?[giu[0],[[21,-94],[17,-118]]]:g==="palo"?[[[-24,-91],[-15,-115]],[[24,-91],[15,-115]]]:g?[[[-30,-76],[-46,-78]],giu[1]]:giu;
+ for(const i of[0,1]){const s=i?1:-1,a=g?m(giu[i][0],su[i][0]):giu[i][0],z=g?m(giu[i][1],su[i][1]):giu[i][1],d=[s*13,-76];linea("#e0a87f",6.5,d,a,z);linea("#f4c93c",9,d,[d[0]+(a[0]-d[0])*.7,d[1]+(a[1]-d[1])*.7]);if(g==="palo"&&e>.5)linea("#e0a87f",5.6,z,[z[0],z[1]-11],[s*1.6,z[1]-11]);else{cx.fillStyle="#e0a87f";cx.beginPath();cx.arc(z[0],z[1],4.6,0,7);chinaFill(cx,l)}} // cattivo rimbalzo, gesto ufficiale n. 19: le dita piegate si toccano e fanno il bordo alto del pannello
  // testa, occhi che seguono la palla, fischietto
  const y=-97+r;cx.fillStyle="#e0a87f";cx.beginPath();cx.rect(-4,-88,8,8);chinaFill(cx,l);for(const s of[-1,1]){cx.beginPath();cx.arc(s*12,y+1,3,0,7);chinaFill(cx,l)}cx.beginPath();cx.ellipse(0,y,11.5,12.5,0,0,7);chinaFill(cx,l);
  cx.fillStyle="#7a7a80";cx.beginPath();cx.arc(0,y-3,12.2,Math.PI*1.04,-.12);cx.quadraticCurveTo(0,y-9,-12,y-4);chinaFill(cx,l);

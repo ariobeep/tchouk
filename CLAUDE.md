@@ -130,4 +130,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Rimini: chi ha la maglietta Heart Attack ha i capelli grigi corti, senza fascetta.
 - Rimini: chi ha la canotta I play like a chit ha la pelle chiara e i capelli neri corti, senza fascetta.
 - Rovello Porro, pubblico: tra la sciarpa e l'arbitro una persona in camicia, con gli occhiali, che legge un lettore di libri elettronici (senza marchio). Non alza mai gli occhi, nemmeno quando gli altri esultano, e non dice frasi.
-- Arbitro: con la presa della difesa non fa nessun gesto; palla in area (punto regalato): un braccio teso di lato. Gli altri gesti si cambiano solo su indicazione, non si inventano.
+- Arbitro: con la presa della difesa non fa nessun gesto; palla in area (punto regalato): un braccio teso di lato; cattivo rimbalzo: gesto ufficiale n. 19 (regola 11.2), avambracci in alto sopra la testa, palmi aperti, dita piegate ad angolo retto con le punte che si toccano, come il bordo alto del pannello. Gli altri gesti si cambiano solo su indicazione, non si inventano.
