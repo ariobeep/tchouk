@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.178"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.179"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1004,7 +1004,7 @@ const GENTE=[
 ];
 // Mario, educatore e professore: all'oratorio prende il posto del custode
 const BAGNANTI={1:{x:140,p:"#c98d63",c:"#241a16",m:"#fdfcf7",t:"camicia",mare:"#23242b"},4:{x:284,p:"#8a5a3c",c:"#17110e",m:"#dd7a62",t:"giornale",mare:"#2f7fd0"},5:{x:332,p:"#e9b48c",c:"#6b3a1f",m:"#fdfcf7",t:"",mare:"#e0a92e"}}; // i tre che guardano a Rimini: costume e piedi nudi
-const CHIAVE={x:284,p:"#ecbd98",c:"#5a3a20",m:"#2b303c",t:"chiave"}; // a Brembate: occhiali e maglietta con la chiave inglese
+const CHIAVE={x:284,p:"#ecbd98",c:"#5a3a20",m:"#17181d",t:"ricambi"}; // a Brembate: occhiali e maglietta nera, rossa e giallo acido da negozio di ricambi (senza il nome della ditta)
 const CHRIS={x:332,p:"#bd9461",c:"#17161b",m:"#7d5aa6",t:"chris"}, // ai Mondiali di "Sul serio": ha da ridire su tutto
  DELAIN={x:332,p:"#bd9461",c:"#17161b",m:"#c8453a",t:"delain",largo:1.2}; // ai Mondiali di "Per sport": parla solo in maiuscolo
 const TAMBURINI={4:{x:284,p:"#e2ab84",c:"#8a4b22",m:"#3f7fc0",t:"tamburo",tam:"#d0342c"},5:{x:332,p:"#c98d63",c:"#241a16",m:"#4f9a68",t:"tamburo",tam:"#f0b429"}}; // in Serie A ("Per sport"): due persone con il tamburo
@@ -1042,9 +1042,13 @@ function persona(s,i,l=1.3,seduto=false){
    cx.fillStyle=s.p;poly(cx,[[-6,-33.6],[6,-33.6],[0,-14]]);chinaFill(cx,1.1);cx.strokeStyle="#8d5a38";cx.lineWidth=1;seg(cx,[0,-25],[0,-19.5]);cx.strokeStyle=INK;cx.lineWidth=1.1;seg(cx,[0,-14],[0,1.6]);
    cx.fillStyle="#fdfcf7";for(const d of[-1,1]){poly(cx,[[d*4.6,-34.2],[d*8.4,-32.4],[d*9,-24.6],[d*5.4,-25.4],[d*1.2,-15.8]]);chinaFill(cx,1)}
    cx.fillStyle="#8b93a3";for(const y of[-11,-6.4,-1.8]){cx.beginPath();cx.arc(2.3,y,.95,0,7);cx.fill()}}
-  if(s.t==="chiave"){ // la chiave inglese: da una parte aperta, dall'altra ad anello
-   cx.save();cx.translate(-.6,-14);cx.rotate(.34);cx.scale(1.04,1.04);const c=new Path2D("M-2-5.6C-5.4-6.8-6-11-3.4-13.6L-1.9-12.4L-1.9-9.4L0-8.2L1.9-9.4L1.9-12.4L3.4-13.6C6-11 5.4-6.8 2-5.6L2 5.4A4.5 4.5 0 1 1-2 5.4ZM0 7.2A2.1 2.1 0 1 0 0 11.400A2.1 2.1 0 1 0 0 7.2Z");
-   cx.fillStyle="#f6c935";cx.fill(c,"evenodd");cx.restore()}
+  if(s.t==="ricambi"){ // fasce rosse e giallo acido, forme inclinate nere e la scritta
+   const RO="#ea3524",GI="#dbe050";cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();
+   cx.fillStyle=RO;cx.fillRect(-13,-25.4,26,2.2);cx.fillStyle=GI;cx.fillRect(-13,-21.8,26,1.1);cx.fillStyle=RO;cx.fillRect(-13,-19.4,26,12.6);
+   cx.fillStyle="#17181d";poly(cx,[[-8.6,-18],[-.4,-18],[-3.9,-8.2],[-12.1,-8.2]]);cx.fill();poly(cx,[[1.4,-18],[6.2,-18],[2.7,-8.2],[-2.1,-8.2]]);cx.fill();
+   cx.fillStyle=RO;poly(cx,[[-6.6,-15.6],[-3.4,-15.6],[-4,-13.8],[-7.2,-13.8]]);cx.fill();poly(cx,[[-7.9,-12],[-4.700,-12],[-5.3,-10.2],[-8.5,-10.2]]);cx.fill();
+   cx.fillStyle=GI;poly(cx,[[7,-18],[13,-18],[13,-14.6],[8.6,-8.2],[5.400,-8.2],[9.4,-15.2],[6,-15.2]]);cx.fill();
+   cx.font="800 5.8px "+TESTO;cx.textAlign="center";cx.textBaseline="alphabetic";cx.save();cx.translate(0,-1.6);cx.scale(18.6/Math.max(1,cx.measureText("RICAMBI").width),1);cx.fillText("RICAMBI",0,0);cx.restore();cx.restore()}
   if(s.italia===2){ // a Kaohsiung: spalle e fianchi con le strisce bianche, scudetto e scritta dorata
    cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();cx.lineCap="butt";cx.strokeStyle="#fdfcf7";
    for(const d of[-1,1]){cx.lineWidth=2.6;seg(cx,[d*6.2,-33.5],[d*12.6,-25.5]);cx.lineWidth=1.7;cx.beginPath();cx.moveTo(d*13,-22);cx.quadraticCurveTo(d*8.6,-13,d*10.6,2);cx.stroke()}
@@ -1061,8 +1065,8 @@ function persona(s,i,l=1.3,seduto=false){
   if(s.t==="custode"){cx.fillStyle="#d9b23a";cx.beginPath();cx.arc(8,-4,3,0,7);chinaFill(cx,l);cx.beginPath();cx.rect(7,-2,2,7);chinaFill(cx,l)}
   if(seduto)gambe();
   // braccia
-  const corte=s.italia||s.t==="chiave"||s.mare&&s.t!=="bagnino"; // maniche corte: con la nazionale e in spiaggia
-  cx.strokeStyle=s.t==="bagnino"||corte?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(su&&s.t!=="tamburo"){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15&&s.t!=="tamburo"){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="chiave"){ex=d*17.4;ey=-15;mx=d*17.6;my=-3}else if(s.t==="giornale"){mx=d*13;my=-20}else if(s.t==="tamburo"){const c=calm?1:Math.min(1,tam.colpo[d>0?1:0]*7);ex=d*17;ey=-17;mx=d*12;my=-16-7*Math.sin(Math.PI*Math.min(1,c))-(c<1?0:3)}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
+  const corte=s.italia||s.t==="ricambi"||s.mare&&s.t!=="bagnino"; // maniche corte: con la nazionale e in spiaggia
+  cx.strokeStyle=s.t==="bagnino"||corte?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(su&&s.t!=="tamburo"){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15&&s.t!=="tamburo"){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="ricambi"){ex=d*17.4;ey=-15;mx=d*17.6;my=-3}else if(s.t==="giornale"){mx=d*13;my=-20}else if(s.t==="tamburo"){const c=calm?1:Math.min(1,tam.colpo[d>0?1:0]*7);ex=d*17;ey=-17;mx=d*12;my=-16-7*Math.sin(Math.PI*Math.min(1,c))-(c<1?0:3)}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
    if(seduto&&d>0&&su<=0&&guarda()){ex=18;ey=-19;mx=5;my=-27}
    cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(corte){cx.save();cx.strokeStyle=s.m;cx.lineWidth=7.6;cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(d*11+(ex-d*11)*.8,-27+(ey+27)*.8);chinaStroke(cx,l);if(s.italia===2){const n=Math.hypot(ex-d*11,ey+27),ux=(ex-d*11)/n,uy=(ey+27)/n,B=u=>[d*11+(ex-d*11)*u,-27+(ey+27)*u],a=B(.02),b=B(.42),f=B(.98);cx.strokeStyle="#fdfcf7";cx.lineCap="butt";cx.lineWidth=2.4;seg(cx,a,b);cx.lineWidth=1.3;seg(cx,[f[0]-uy*3.4,f[1]+ux*3.4],[f[0]+uy*3.4,f[1]-ux*3.4])}cx.restore()}if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
   if(s.largo){cx.restore();for(const m of mano)m[0]*=s.largo}
@@ -1105,7 +1109,7 @@ function persona(s,i,l=1.3,seduto=false){
     lente();cx.strokeStyle=INK;cx.lineWidth=1.9;cx.stroke();cx.strokeStyle="#e0242c";cx.lineWidth=1.15;cx.stroke()}
    cx.strokeStyle="#e0242c";cx.lineWidth=1.2;for(const d of[-1,1])seg(cx,[d*7.4,testa-1.4],[d*9,testa-1.6]);
   }else if(L.segreto||s.t==="bagnino"){cx.fillStyle="#1a1210";for(const d of[-1,1]){cx.beginPath();cx.roundRect(d*4-3.4,testa-2.6,6.8,5,2);cx.fill()}cx.strokeStyle="#1a1210";cx.lineWidth=1.4;seg(cx,[-9,testa-1],[9,testa-1])}
-  else if(s.t==="nonna"||s.t==="zia"||s.t==="chiave"||s.t==="giornale"||s.t==="mario"||s.t==="fabrizio"||s.t==="chris"){cx.strokeStyle="#2a2a33";cx.lineWidth=1;for(const d of[-1,1]){cx.beginPath();cx.arc(d*3.8,testa,3.2,0,7);cx.stroke()}}
+  else if(s.t==="nonna"||s.t==="zia"||s.t==="ricambi"||s.t==="giornale"||s.t==="mario"||s.t==="fabrizio"||s.t==="chris"){cx.strokeStyle="#2a2a33";cx.lineWidth=1;for(const d of[-1,1]){cx.beginPath();cx.arc(d*3.8,testa,3.2,0,7);cx.stroke()}}
   cx.strokeStyle="#5a2018";cx.fillStyle="#5a2018";cx.lineWidth=1.5;cx.beginPath();
   if(babbo){cx.strokeStyle="#d98a7c";cx.fillStyle="#7a2620"} // sul nero della barba la bocca scura sparirebbe
   if(parla||su>.2){cx.ellipse(0,testa+5.4,3.2,parla?1.2+Math.abs(Math.sin(t*14))*2.4:2.8,0,0,7);chinaFill(cx,l)}else if(giu>.15){cx.arc(0,testa+8,3,Math.PI*1.15,-.45);cx.stroke()}else{cx.moveTo(-2.6,testa+5);cx.lineTo(2.6,testa+5);cx.stroke()}

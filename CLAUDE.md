@@ -122,4 +122,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Rimini, pubblico: la prima persona a sinistra ha la camicia bianca molto aperta, i pantaloni lunghi neri (scalza), poca barba, baffi sottili e gli occhiali rossi da festa, a righe.
 - Zia Erika arriva al livello 2 di "Per sport": prima non compare e non se ne parla. Nella pagina "Per sport" ci sono l'amica, chi gioca e l'allenatore.
 - Vinti i Mondiali (di tutte e due le carriere) prima si salva o no il punteggio, poi si sceglie, come a Rimini: così non si perde.
-- Brembate (Bergamo), pubblico: accanto al custode una persona con gli occhiali e la maglietta con la chiave inglese.
+- Brembate (Bergamo), pubblico: accanto al custode una persona con gli occhiali e la maglietta nera, rossa e giallo acido con la scritta "RICAMBI" (senza il nome della ditta).
