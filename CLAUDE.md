@@ -129,3 +129,4 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Rimini: chi ha la canotta The Zeroes ha gli stessi capelli rasati del 57 di Lendinara, senza coda. I due di Asti restano come sono.
 - Rimini: chi ha la maglietta Heart Attack ha i capelli grigi corti, senza fascetta.
 - Rimini: chi ha la canotta I play like a chit ha la pelle chiara e i capelli neri corti, senza fascetta.
+- Rovello Porro, pubblico: tra la sciarpa e l'arbitro una persona in camicia, con gli occhiali, che legge un lettore di libri elettronici (senza marchio). Non alza mai gli occhi, nemmeno quando gli altri esultano, e non dice frasi.
