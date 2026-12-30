@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.205"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.206"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1026,8 +1026,8 @@ function persona(s,i,l=1.3,seduto=false){
   const legge=s.t==="lettore",su=tifo>0&&!legge?tifo:0,giu=tifo<0&&!legge?-tifo:0,parla=voce&&voce.i===i,k=s.t==="bimbo"?.8:1;
   cx.save();cx.translate(s.x,580);cx.scale(k,k);cx.lineCap="round";cx.lineJoin="round";
   const testa=-44+giu*4+Math.sin(t*1.6+i)*.8;
-  // Rimini, la canotta turchese: ogni 12 secondi, per 2 e mezzo, fa le corna con gli indici ai lati della testa
-  const giro12=(t+7)%12,corna=s.t==="camicia"&&!calm&&su<=0&&giu<=0?Math.max(0,Math.min(1,giro12/.25,(2.5-giro12)/.25)):0;
+  // Rimini, la canotta turchese: ogni 12 secondi, per 2 e mezzo, fa le corna con gli indici ai lati della testa; e a ogni punto, al posto delle braccia alzate
+  const giro12=(t+7)%12,corna=s.t==="camicia"&&giu<=0?Math.max(Math.min(1,su*4),calm?0:Math.max(0,Math.min(1,giro12/.25,(2.5-giro12)/.25))):0;
   if(s.largo){cx.save();cx.scale(s.largo,1)} // corporatura robusta: si allarga il corpo, non la testa
   // gambe e scarpe
   if(s.mare){ // in spiaggia: costume e piedi nudi
@@ -1095,7 +1095,7 @@ function persona(s,i,l=1.3,seduto=false){
   if(seduto)gambe();
   // braccia
   const corte=s.italia||s.t==="ricambi"||s.t==="panda"||s.mare&&s.t!=="bagnino"&&s.t!=="camicia"; // maniche corte: con la nazionale e in spiaggia
-  cx.strokeStyle=s.t==="bagnino"||s.t==="camicia"||corte?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(s.t==="lettore"){ex=d*15.4;ey=-15;mx=d*8.6;my=-13}else if(su&&s.t!=="tamburo"){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15&&s.t!=="tamburo"){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="ricambi"||s.t==="panda"||s.t==="camicia"){ex=d*(17.4+3.6*corna);ey=-15-14*corna;mx=d*(17.6-4.4*corna);my=-3+(testa+.5)*corna}else if(s.t==="giornale"){mx=d*13;my=-20}else if(s.t==="tamburo"){const c=calm?1:Math.min(1,tam.colpo[d>0?1:0]*7);ex=d*17;ey=-17;mx=d*12;my=-16-7*Math.sin(Math.PI*Math.min(1,c))-(c<1?0:3)}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
+  cx.strokeStyle=s.t==="bagnino"||s.t==="camicia"||corte?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(s.t==="lettore"){ex=d*15.4;ey=-15;mx=d*8.6;my=-13}else if(su&&s.t!=="tamburo"&&s.t!=="camicia"){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15&&s.t!=="tamburo"){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="ricambi"||s.t==="panda"||s.t==="camicia"){ex=d*(17.4+3.6*corna);ey=-15-14*corna;mx=d*(17.6-4.4*corna);my=-3+(testa+.5)*corna}else if(s.t==="giornale"){mx=d*13;my=-20}else if(s.t==="tamburo"){const c=calm?1:Math.min(1,tam.colpo[d>0?1:0]*7);ex=d*17;ey=-17;mx=d*12;my=-16-7*Math.sin(Math.PI*Math.min(1,c))-(c<1?0:3)}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
    if(seduto&&d>0&&su<=0&&guarda()){ex=18;ey=-19;mx=5;my=-27}
    cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(corte){cx.save();cx.strokeStyle=s.m;cx.lineWidth=7.6;cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(d*11+(ex-d*11)*.8,-27+(ey+27)*.8);chinaStroke(cx,l);if(s.italia===2){const n=Math.hypot(ex-d*11,ey+27),ux=(ex-d*11)/n,uy=(ey+27)/n,B=u=>[d*11+(ex-d*11)*u,-27+(ey+27)*u],a=B(.02),b=B(.42),f=B(.98);cx.strokeStyle="#fdfcf7";cx.lineCap="butt";cx.lineWidth=2.4;seg(cx,a,b);cx.lineWidth=1.3;seg(cx,[f[0]-uy*3.4,f[1]+ux*3.4],[f[0]+uy*3.4,f[1]-ux*3.4])}cx.restore()}if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
   if(s.largo){cx.restore();for(const m of mano)m[0]*=s.largo}
