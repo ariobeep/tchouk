@@ -23,6 +23,7 @@ s('Chi ha i fiori in testa','Rimini',faccia(0,1),[['Quando piove',['Con la piogg
 s('Chi guarda in maglietta bianca','Rimini',faccia(BAGNANTI[5]),[['Ogni 5 tiri',SVEGLIA],['Avvisi',['Arriva un altro compagno in difesa!','In difesa adesso sono in quattro!','Ancora una difesa ed è finita!']]]);
 s('Il gioco, quando perdi','Nella schermata finale',null,[['Per sport',V.persa],['Sul serio, al posto della prima',V.persaS.filter(x=>!V.persa.includes(x))],['Dove c\'è Chiara',DI_CHIARA.persa]]);
 s('Le spiegazioni','La prima volta che sbagli, dette da chi capita',null,[['',Object.values(MOTIVI)]]);
+s('Il pubblico dei play-off','Gerenzano, insieme alle frasi comuni',faccia(G[5]),[['Punto',V.siG],['Presa',V.presaG],['Fuori',V.fuoriG],['Bordo del pannello',V.paloG],['Pannello mancato',V.mancaG],['Ultimi secondi',V.fineG]]);
 s('Il pubblico, vent\'anni dopo','Europei Over 40: livello segreto',faccia(DOPO[4]),[['Punto',V.siO],['Presa',V.presaO],['Zona vietata',V.zonaO],['Fuori',V.fuoriO],['Bordo del pannello',V.paloO],['Pannello mancato',V.mancaO],['Ultimi secondi',V.fineO],['Imprevisto: la mucca',[imp('macolin')]],['Quando perdi, lo dice il gioco',V.persaO]]);
 // controllo: ogni frase del codice deve esserci
 const dentro=new Set(S.flatMap(x=>x.gr.flatMap(g=>g[1]))),testo=[...dentro].join('\n');const manc=[...Object.values(V).flat(),...Object.values(I).map(q=>q.s).filter(Boolean)].filter(x=>!testo.includes(x));

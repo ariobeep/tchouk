@@ -84,6 +84,7 @@
   e negli ultimi dieci secondi.
   Al terzo punto chi ha la sciarpa dice «Questo è proprio forte, facciamolo allenare da noi prima
   che finisca la stagione».
+- Play-off a Gerenzano (`pranzo:1`): 4 volte su 10 il pubblico dice frasi sullo scudetto e sul pranzo che si fredda (`siG`, `presaG`...). Chiara lì è in tribuna ma non dice le sue.
 - Chris: occhiali, capelli neri. In tribuna ha da ridire su tutto: arbitro,
   pannello, righe e biglietto. Nel disegno e in tribuna ai Mondiali, solo in "Sul serio"; metà delle battute sono sue.
 - Delain: capelli neri, senza occhiali. Ai Mondiali di "Per sport", nel disegno

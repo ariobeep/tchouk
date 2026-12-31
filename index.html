@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.214"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.215"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -175,7 +175,7 @@ const DURO=20,num=i=>i%DURO+1,DURI={
  24:{n:"Winy Christmas",posto:"Palestra del Liceo Scientifico \"Vercelli\"\nAsti",amb:"asti",maglia:"natale",natale:1,fabrizio:1,arbitro:false,pub:6,f:"Avete vinto il Winy Christmas! Il premio è una cassa di vino. A casa arriva solo la cassa.",d:"Torneo amatoriale di Natale ad Asti. Si chiama Winy Christmas, e non è un errore di battitura. In campo difendono in due, con la lucidità che resta. In tribuna c'è Fabrizio: barba, occhiali e vestito da Babbo Natale.",chi:["amica","tu","fabrizio"],t:7,lato:1,latoAngolo:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.4},
  25:{n:"Serie A, giornata 2",palla:"verde",posto:"Palazzetto dello sport \"Giulio Visconti\"\nCaronno Pertusella",amb:"caronno",panda:1,maglia:"varese",arbitro:true,pub:6,f:"Avete vinto! In casa o in trasferta, non l'ha capito neanche chi segnava i punti. Adesso si va a giocare l'EWC in Austria: quella è trasferta di sicuro.",d:"Seconda giornata. Incontri il Varese Tchoukball, ma a Caronno Pertusella. Inizi a giocare di più, e a capire sempre meno chi è in casa e chi è fuori. In campo difendono in due, e corrono.",chi:["amica","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,2.7,.35],[.8,3.7,.35]],vel:1.6},
  26:{n:"EWC",posto:"Lions Dome\nTraiskirchen",termica:1,amb:"lions",maglia:"spalla",arbitro:true,pub:12,f:"Avete vinto in Austria! Di Vienna hai visto solo l'uscita dell'autostrada. Si torna a casa: ci sono i play-off.",d:"Coppa europea in Austria, al Lions Dome. In campo difendono in tre, e c'è uno che gioca con la termica lunga anche in spiaggia, forte ma un po' strano.",chi:["amica","tu","amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.15},
- 27:{n:"Serie A, play-off",palla:"verde",posto:"Palazzetto dello sport\nGerenzano",amb:"gerenzano",maglia:"sole",arbitro:true,pub:12,f:"Campioni d'Italia! Il pranzo si è freddato, ma non se ne accorge nessuno. Qualcuno propone già un torneo d'estate, di sera, sull'erba finta.",d:"Play-off, e se va bene anche la finale. Chi perde la guarda, e in panchina pensano già al pranzo. In campo difendono in tre.",chi:["amico","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.25},
+ 27:{n:"Serie A, play-off",pranzo:1,palla:"verde",posto:"Palazzetto dello sport\nGerenzano",amb:"gerenzano",maglia:"sole",arbitro:true,pub:12,f:"Campioni d'Italia! Il pranzo si è freddato, ma non se ne accorge nessuno. Qualcuno propone già un torneo d'estate, di sera, sull'erba finta.",d:"Play-off, e se va bene anche la finale. Chi perde la guarda, e in panchina pensano già al pranzo. In campo difendono in tre.",chi:["amico","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.25},
  28:{n:"Torneo sotto le Stelle",posto:"Centro sportivo comunale\nLimbiate",amb:"limbiate",maglia:"892",arbitro:false,pub:12,f:"Avete vinto sotto le stelle! In premio salamella, patatine e cento punture di zanzara. Mentre aspetti di lavarti, squilla il telefono: è la nazionale.",d:"Eccolo, il torneo d'estate. Le stelle sono in cielo: in campo ci siete voi. Difendono in tre: li hai già visti, ma non ricordi dove.",chi:["amica","tu","chiara"],t:5,lato:1,latoAngolo:1,dif:[[-.8,4.2,.45],[0,2,.65],[.8,4.2,.45]],vel:1.05},
  29:{n:"Mondiali",naz:2,chris:1,posto:"Kaohsiung",amb:"kaohsiung",chiara:1,oliva:2,maglia:"kaoh",arbitro:true,pub:18,f:"E pensare che volevi solo prendere il sole. A Kaohsiung ti chiedono l'autografo, ti chiamano \"the Devil\" ma comunque i tuoi parenti non hanno ancora capito che sport fai. Chiara dice solo: «Finalmente».",d:"Mondiali a Kaohsiung: Italia con Chinese Taipei, in casa dei più forti. Il palazzetto è pieno, e sono venuti tutti apposta per il tchoukball. In campo difendono in tre, e a ogni tiro si scambiano di posto. In tribuna c'è Chris, che ha da ridire su tutto.",chi:["mister","amica","tu","chris"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.45],[0,2.2,.65],[.7,4.6,.45]],vel:1.15,scambio:1}
 };
@@ -1420,6 +1420,13 @@ const VOCI={
  mancaO:["Il pannello è quello sfocato!","Mancato! Vent'anni fa era più grande?"],
  fineO:["Dai che alle dieci si dorme!","Forza, che poi c'è la tisana!"],
  persaO:["Avete perso, ma nessuno si è fatto male. A questa età vale doppio.","Hai perso, però le scarpe te le sei allacciate senza aiuto."],
+// ai play-off di Gerenzano il pubblico pensa allo scudetto e al pranzo: 4 volte su 10 esce una di queste
+ siG:["Segna, che la pasta è già scolata!","Uno scudetto! E dove lo cuciamo?"],
+ presaG:["Presa! Rimettete su l'acqua!"],
+ fuoriG:["Fuori! Quasi nella teglia!"],
+ paloG:["SBOOONG! È pronto in tavola?"],
+ mancaG:["È la fame. Succede a tutti."],
+ fineG:["Forza, che le lasagne non aspettano!"],
 // in spiaggia parla il bagnino
  cinesinoB:["Presa! Qualcuno ha pure applaudito!","Visto, signora? È uno sport!","Presa! Sembrava quasi difficile!","Bella! Ma niente palla in acqua!"],
  zonaB:["Lì è vietato. Come i tuffi!","Punto regalato! Vuoi anche il fiocco?"],
@@ -1438,7 +1445,7 @@ const DI_CHIARA={
  persa:["Chiara ha portato il tchoukball in Italia. Stasera valuta se riportarlo indietro."]},
  NON_LO_DIREBBE=/regole le sa|porta dov|Come si scrive|dice gol|basket|regolamento/;
 for(const k of["si","presa","fuori","palo","fine","persa","zona","manca"]){VOCI[k+"S"]=VOCI[k].filter(v=>!/Svizzera|Zia Erika|pallamano|nipote/.test(v)).map(v=>v.replace("non giocava a calcio","non era in spiaggia").replace("Il calcio, il basket… resta sempre il ping pong.","Volevi solo prendere il sole. Eri ancora in tempo."));VOCI[k+"C"]=[...VOCI[k+"S"],...DI_CHIARA[k]||[]]}
-function caso(k){ if(L.mario&&VOCI[k+"M"])k+="M";else if(L.fabrizio&&VOCI[k+"F"])k+="F";else if(L.over&&VOCI[k+"O"])k+="O";else if(L.passa&&VOCI[k+"B"])k+="B";else if(li>=DURO&&VOCI[k+"S"])k+=L.chiara?"C":"S";
+function caso(k){ if(L.mario&&VOCI[k+"M"])k+="M";else if(L.fabrizio&&VOCI[k+"F"])k+="F";else if(L.over&&VOCI[k+"O"])k+="O";else if(L.passa&&VOCI[k+"B"])k+="B";else if(L.pranzo&&VOCI[k+"G"]&&Math.random()<.4)k+="G";else if(li>=DURO&&VOCI[k+"S"])k+=L.chiara?"C":"S";
  // pesca senza ripetere finché non sono uscite tutte
  if(!sacco[k]||!sacco[k].length){sacco[k]=[...VOCI[k]];for(let i=sacco[k].length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sacco[k][i],sacco[k][j]]=[sacco[k][j],sacco[k][i]]}}
  return sacco[k].pop();
