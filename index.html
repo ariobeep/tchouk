@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.215"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.216"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -175,7 +175,7 @@ const DURO=20,num=i=>i%DURO+1,DURI={
  24:{n:"Winy Christmas",posto:"Palestra del Liceo Scientifico \"Vercelli\"\nAsti",amb:"asti",maglia:"natale",natale:1,fabrizio:1,arbitro:false,pub:6,f:"Avete vinto il Winy Christmas! Il premio è una cassa di vino. A casa arriva solo la cassa.",d:"Torneo amatoriale di Natale ad Asti. Si chiama Winy Christmas, e non è un errore di battitura. In campo difendono in due, con la lucidità che resta. In tribuna c'è Fabrizio: barba, occhiali e vestito da Babbo Natale.",chi:["amica","tu","fabrizio"],t:7,lato:1,latoAngolo:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.4},
  25:{n:"Serie A, giornata 2",palla:"verde",posto:"Palazzetto dello sport \"Giulio Visconti\"\nCaronno Pertusella",amb:"caronno",panda:1,maglia:"varese",arbitro:true,pub:6,f:"Avete vinto! In casa o in trasferta, non l'ha capito neanche chi segnava i punti. Adesso si va a giocare l'EWC in Austria: quella è trasferta di sicuro.",d:"Seconda giornata. Incontri il Varese Tchoukball, ma a Caronno Pertusella. Inizi a giocare di più, e a capire sempre meno chi è in casa e chi è fuori. In campo difendono in due, e corrono.",chi:["amica","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,2.7,.35],[.8,3.7,.35]],vel:1.6},
  26:{n:"EWC",posto:"Lions Dome\nTraiskirchen",termica:1,amb:"lions",maglia:"spalla",arbitro:true,pub:12,f:"Avete vinto in Austria! Di Vienna hai visto solo l'uscita dell'autostrada. Si torna a casa: ci sono i play-off.",d:"Coppa europea in Austria, al Lions Dome. In campo difendono in tre, e c'è uno che gioca con la termica lunga anche in spiaggia, forte ma un po' strano.",chi:["amica","tu","amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.15},
- 27:{n:"Serie A, play-off",pranzo:1,palla:"verde",posto:"Palazzetto dello sport\nGerenzano",amb:"gerenzano",maglia:"sole",arbitro:true,pub:12,f:"Campioni d'Italia! Il pranzo si è freddato, ma non se ne accorge nessuno. Qualcuno propone già un torneo d'estate, di sera, sull'erba finta.",d:"Play-off, e se va bene anche la finale. Chi perde la guarda, e in panchina pensano già al pranzo. In campo difendono in tre.",chi:["amico","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.25},
+ 27:{n:"Serie A, play-off",premia:["chiara","tu","mister"],pranzo:1,palla:"verde",posto:"Palazzetto dello sport\nGerenzano",amb:"gerenzano",maglia:"sole",arbitro:true,pub:12,f:"Campioni d'Italia! Chiara ti consegna lo scudetto: «Ho portato il tchoukball in Italia, adesso porto pure questo». Il pranzo si è freddato. Qualcuno propone già un torneo d'estate, di sera, sull'erba finta.",d:"Play-off, e se va bene anche la finale. Chi perde la guarda, e in panchina pensano già al pranzo. In campo difendono in tre.",chi:["amico","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.25},
  28:{n:"Torneo sotto le Stelle",posto:"Centro sportivo comunale\nLimbiate",amb:"limbiate",maglia:"892",arbitro:false,pub:12,f:"Avete vinto sotto le stelle! In premio salamella, patatine e cento punture di zanzara. Mentre aspetti di lavarti, squilla il telefono: è la nazionale.",d:"Eccolo, il torneo d'estate. Le stelle sono in cielo: in campo ci siete voi. Difendono in tre: li hai già visti, ma non ricordi dove.",chi:["amica","tu","chiara"],t:5,lato:1,latoAngolo:1,dif:[[-.8,4.2,.45],[0,2,.65],[.8,4.2,.45]],vel:1.05},
  29:{n:"Mondiali",naz:2,chris:1,posto:"Kaohsiung",amb:"kaohsiung",chiara:1,oliva:2,maglia:"kaoh",arbitro:true,pub:18,f:"E pensare che volevi solo prendere il sole. A Kaohsiung ti chiedono l'autografo, ti chiamano \"the Devil\" ma comunque i tuoi parenti non hanno ancora capito che sport fai. Chiara dice solo: «Finalmente».",d:"Mondiali a Kaohsiung: Italia con Chinese Taipei, in casa dei più forti. Il palazzetto è pieno, e sono venuti tutti apposta per il tchoukball. In campo difendono in tre, e a ogni tiro si scambiano di posto. In tribuna c'è Chris, che ha da ridire su tutto.",chi:["mister","amica","tu","chris"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.45],[0,2.2,.65],[.7,4.6,.45]],vel:1.15,scambio:1}
 };
@@ -2468,9 +2468,14 @@ const ARANCIO="#ee8a3a",AZZURRO="#1f55d0", // da Ginevra in poi (naz) si gioca c
  mister:{n:"L'allenatore",p:"#e2ab84",c:"#8d8d92",m:"#4f8f88",t:"custode"},amica:{n:"",p:"#c98d63",c:"#3a2417",m:ARANCIO,t:"",num:4},tu:{n:"Tu",p:"#f0c3a0",c:"#8d5a2b",m:ARANCIO,t:"",num:12},
  amico:{n:"",p:"#8a5a3c",c:"#17110e",m:ARANCIO,t:"giornale",num:7},chiara:{n:"Chiara",p:CHIARA.p,c:CHIARA.c,m:CHIARA.m,t:"chiara"},zia:{n:"Zia Erika",p:"#f3c9a6",c:"#ecc355",m:"#c9709a",t:"zia"},arbitro:{n:"L'arbitro",p:"#e0a87f",c:"#7a7a80",m:"#f4c93c",t:""},bagnino:{n:"Il bagnino",...BAGNINO},giacomo:{n:"Giacomo",p:"#e9b48c",c:"#3a2417",m:ARANCIO,t:"rasato",num:15},fabrizio:{n:"Fabrizio",p:FABRIZIO.p,c:FABRIZIO.c,m:FABRIZIO.m,t:"fabrizio"},delain:{n:"Delain",...DELAIN},chris:{n:"Chris",p:CHRIS.p,c:CHRIS.c,m:CHRIS.m,t:"chris"},mario:{n:"Mario",p:MARIO.p,c:MARIO.c,m:MARIO.m,t:"mario"},custode:{n:"Il custode",p:"#e2ab84",c:"#8d8d92",m:"#93a58a",t:"custode"}};
 function pallina(x,y,r){const q=newBall(),k=P(0,0,0)[2];q.x=q.y=q.z=0;cx.save();cx.translate(x,y);cx.scale(r/BR/k,r/BR/k);cx.translate(-W/2,-HOR-CY*k);palla(q);cx.restore()}
-function vignetta(chi,festa,naz){ // disegno per le schermate della storia
+function scudetto(x,y,k){ // lo scudetto tricolore: lo consegna Chiara dopo i play-off
+ cx.save();cx.translate(x,y);cx.scale(k,k);cx.lineJoin="round";const f=()=>{cx.beginPath();cx.moveTo(-15,-17);cx.quadraticCurveTo(0,-13,15,-17);cx.lineTo(15,2);cx.quadraticCurveTo(14,14,0,20);cx.quadraticCurveTo(-14,14,-15,2);cx.closePath()};
+ cx.save();f();cx.clip();["#2f9e58","#fffdf6","#d0342c"].forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(-15+i*10,-20,10.3,42)});cx.restore();
+ f();cx.strokeStyle="#23283a";cx.lineWidth=1.8;cx.stroke();cx.restore();
+}
+function vignetta(chi,festa,naz,premio){ // disegno per le schermate della storia
  const c=el("canvas","scena"),vero=cx,t0=tifo,v0=voce,n=chi.length+(festa?1:0),passo=Math.min(festa?66:78,310/n);c.width=652;c.height=festa?250:230;
- c.setAttribute("role","img");c.setAttribute("aria-label",(festa?"Con la coppa: ":"")+chi.map(k=>SQUADRA[k].n||"la squadra").join(", "));cx=c.getContext("2d");
+ c.setAttribute("role","img");c.setAttribute("aria-label",(festa?"Con la coppa: ":premio?"Con lo scudetto: ":"")+chi.map(k=>SQUADRA[k].n||"la squadra").join(", "));cx=c.getContext("2d");
  try{cx.scale(2,2);tifo=festa?1:0;voce=null;const terra=festa?121:95;
   cx.fillStyle="#8fb8e055";cx.beginPath();cx.ellipse(163,terra-1,Math.min(158,n*passo*.5+12),7,0,0,7);cx.fill();
   let i=0;for(const k of chi){
@@ -2490,7 +2495,7 @@ function vignetta(chi,festa,naz){ // disegno per le schermate della storia
    if(k==="tu"&&!festa)pallina(x+17,terra-9,9);
    if(k==="custode"||k==="mario"){dischetto(x+31,terra-1,.62,TINTE[2],2);dischetto(x+31,terra-6,.62,TINTE[1],2);dischetto(x+31,terra-11,.62,TINTE[0],2)}
    if(!festa){cx.textAlign="center";cx.fillStyle="#4a4f5e";cx.font='800 12.5px '+TESTO;cx.fillText(s.n,x,terra+16)}
-  }}finally{cx=vero;tifo=t0;voce=v0}
+  }if(premio)scudetto(124,terra-34,1.05)}finally{cx=vero;tifo=t0;voce=v0}
 }
 const STORIE={
  sport:{t:"Tchouk che?",chi:["mister","tu"],d:["Il calcio non fa per te. Il basket nemmeno: l'ha detto anche il canestro. Così hai deciso di provare con il tchoukball.","L'allenatore ti chiede se hai esperienza. Dici di no. «Perfetto, neanche noi»."]},
@@ -2682,7 +2687,7 @@ function fineLivello(){
  if(pts>=L.t){
   sblocca(li);segnaRecord();
   if(L.over||ultimo(li))campione();
-  else{mode="intro";schermo();testata("Livello superato!");el("p","posto",L.n);vignetta(L.chi,false,L.naz);el("p","",L.f);el("p","compito",punti(tot-totInizio)+(nuovoRecord?": nuovo record!":""));el("p","",conto()+" Totale: "+tot+".");btn("Prossimo livello",()=>intro(li+1),true).focus()}
+  else{mode="intro";schermo();testata("Livello superato!");el("p","posto",L.n);vignetta(L.premia||L.chi,false,L.naz,!!L.premia);el("p","",L.f);el("p","compito",punti(tot-totInizio)+(nuovoRecord?": nuovo record!":""));el("p","",conto()+" Totale: "+tot+".");btn("Prossimo livello",()=>intro(li+1),true).focus()}
  }else fine();
 }
 function fine(){
