@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.212"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.213"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2536,7 +2536,7 @@ function strada(t,sotto,f,tipo){
  }finally{cx=vero}
  d.append(n,q);b.append(c,d);return b;
 }
-const FRASI={sport:"6 livelli per perdere\nla dignità nel tchoukball di oggi.",serio:"10 livelli con squadre\nche esistono solo nei racconti."};
+const FRASI={sport:"6 livelli per perdere\ni weekend nel tchoukball di oggi.",serio:"10 livelli con squadre\nche esistono solo nei racconti."};
 function menu(){
  mode="menu";sw=null;penT=0;$("hPen").style.opacity=0;$("hud").hidden=true;L=livello(0);combo=0;sfida="";ripresa=null;schiera();balls=[];ready=null;schermo();
  el("h1","","TCHOUK");el("p","sotto","Ma si beve in questo sport?");el("p","","Tira la palla al pannello: se rimbalza e nessuno la prende, è punto. Si inizia facile, poi si arriva ai veri campioni.");
