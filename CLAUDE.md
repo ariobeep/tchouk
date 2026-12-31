@@ -84,9 +84,9 @@
   e negli ultimi dieci secondi.
   Al terzo punto chi ha la sciarpa dice «Questo è proprio forte, facciamolo allenare da noi prima
   che finisca la stagione».
-- Chris: persona asiatica, pelle olivastra, occhiali, capelli neri, un po' polemica: ha da ridire su arbitro,
+- Chris: occhiali, capelli neri. In tribuna ha da ridire su tutto: arbitro,
   pannello, righe e biglietto. Nel disegno e in tribuna ai Mondiali, solo in "Sul serio"; metà delle battute sono sue.
-- Delain: fisico come Chris, un po' più giovane e robusto, senza occhiali. Ai Mondiali di "Per sport", nel disegno
+- Delain: capelli neri, senza occhiali. Ai Mondiali di "Per sport", nel disegno
   e in tribuna. Parla solo in maiuscolo e dice solo tre frasi: TIMEOUT / IN DIFESA BISOGNA USARE I PIEDI /
   STAI GIÀ SUPERTAGLIANDO TROPPO!
 - Chiara: bionda con i capelli lisci, ha portato il tchoukball
