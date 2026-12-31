@@ -1,0 +1,7 @@
+// Chiara: le sue frasi escono solo dove c'è, le dice sempre lei e stanno nel fumetto. Uso: node prove/chiara.js cartella
+const {chromium}=require('playwright'),T=process.argv[2];(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+T+'/prova.html');await p.waitForTimeout(600);
+console.log(await p.evaluate(()=>{window.requestAnimationFrame=()=>0;const sue=['si','presa','zona','fuori','palo','manca','fine'].flatMap(k=>DI_CHIARA[k]),out=[];
+for(const i of[...Array(6).keys(),...Array(10).keys()].map((x,n)=>n<6?x:20+x).concat(40)){intro(i);mode='play';const v=new Set();let altri=0,vuote=0;for(const k of['si','presa','zona','fuori','palo','manca','fine'])for(let n=0;n<80;n++){voce=null;muta=0;urla(k,1);if(!voce)continue;if(!voce.s)vuote++;if(sue.includes(voce.s)){v.add(voce.s);if(voce.i!==0)altri++}}
+if(v.size||L.chiara||vuote)out.push(L.n+': sue '+v.size+'/'+sue.length+' dette da altri '+altri+' vuote '+vuote)}
+cx.font='800 16px '+TESTO;out.push('più larga '+Math.round(Math.max(...sue.map(s=>cx.measureText(s).width)))+' su 312');return out.join('\n')}));
+await p.evaluate(()=>{intro(22);$("over").hidden=true;mode='play';tries=5;ready=newBall();voce={s:DI_CHIARA.fuori[0],t:.5,i:0};disegna()});await p.screenshot({path:T+'/chiara.png'});await b.close()})()

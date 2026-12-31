@@ -90,7 +90,7 @@
   e in tribuna. Parla solo in maiuscolo e dice solo tre frasi: TIMEOUT / IN DIFESA BISOGNA USARE I PIEDI /
   STAI GIÀ SUPERTAGLIANDO TROPPO!
 - Chiara: bionda con i capelli lisci, ha portato il tchoukball
-  in Italia. Solo in "Sul serio", con battute leggere e poche.
+  in Italia. Solo in "Sul serio", con battute leggere e poche (`DI_CHIARA`): escono solo al precampionato e ai Mondiali, e le dice sempre lei.
 
 ## Da fare
 - La condivisione è spenta: si riaccende con CONDIVIDI = true.
