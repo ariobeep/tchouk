@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),T=process.argv[2];(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+T+'/sito.html');await p.waitForTimeout(500);
+await p.evaluate(()=>{runCompleta=true;tot=500;tries=5;intro(29);runCompleta=true;mode='play';tot=600;pts=L.t;fineLivello()});await p.waitForTimeout(400);await p.screenshot({path:T+'/ts0.png'});await p.click('text=Non salvare');
+const t0=Date.now();const a=[3500,7500,13000];for(let i=0;i<3;i++){await p.waitForTimeout(Math.max(0,a[i]-(Date.now()-t0)));await p.screenshot({path:T+'/ts'+(i+1)+'.png'})}
+await p.waitForSelector('text=E adesso?',{timeout:20000});console.log('fine dopo',(Date.now()-t0)/1000);await p.waitForTimeout(200);await p.screenshot({path:T+'/ts4.png'});await b.close()})()

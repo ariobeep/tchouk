@@ -137,3 +137,24 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Record per livello: nella pagina "Livelli" in blu "Il tuo record", solo sul telefono ("tchouk-livelli"), solo a livello superato, in carriera o no. Non nella Dimostrazione (punti sempre uguali). Niente classifica online per livello.
 - Over 40: 6 tiri e difesa lenta (vel 1.25). È fuori classifica ed è voluto che sia più facile dei Mondiali.
 - Crediti: dal menu e, vinta la carriera di "Sul serio", come titoli di coda (`titoliDiCoda`) tra il salvataggio e la scelta: scorrono 17 secondi, "Avanti" li salta. Un nome in `CREDITI` compare in tutti e due i posti. In fondo il collegamento a tchoukball.it e la frase `FINE_CREDITI`.
+
+## Decisioni già prese (non riproporre)
+- No a: avviso "Gira il telefono", gioco senza rete, "Ti hanno superato", nota sulla privacy, pulsante per i contatti, classifica online per livello,
+  maglietta "Are you good at tchoukball", frase a 20 punti e pedalò a Rimini, IA in rosso nei crediti, raccolta di partite e tempo di gioco.
+- Si dice "con", mai "contro"; "L'allenatore", mai "il mister"; "in campo", mai "di là".
+- Le frasi date dall'autore si usano parola per parola. I testi nuovi si fanno vedere prima.
+- Il leone in Austria resta. L'ordine dei livelli di "Sul serio" resta. Un livello perso si può riprovare senza limiti, tenendo i punti.
+- Se una descrizione dei capelli non nomina la fascia, la fascia non c'è.
+- "Tosca Bagno 64" è l'unico nome di ditta voluto sulle maglie.
+- La firma in prima pagina, "Gioco pensato e realizzato da AI(Ario)", resta diversa dai crediti.
+
+## Idee ancora aperte
+- Dopo il salvataggio: "Sei al 5° posto, a 12 punti da...".
+- Foglio con il QR per la palestra; pubblico con i colori della squadra.
+- Punteggio massimo più basso in classifica.gs (serve ripubblicare lo script).
+- Prove su telefoni veri, soprattutto iPhone e suoni.
+- Se diventasse un gioco ufficiale: rivedere le frasi sugli arbitri, sull'alcol e sulla nazionale, e chiedere il permesso alle persone e per maglie e loghi.
+
+## Prove e immagini
+La cartella `prove/` ha i controlli automatici e gli script delle immagini: leggere `prove/LEGGIMI.md`.
+Non serve al gioco. È pubblica come il resto: niente nomi, foto, email o password.

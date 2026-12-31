@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),T=process.argv[2];(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+T+'/rec.html');await p.waitForTimeout(500);
+const vinci=(i,t)=>p.evaluate(([i,t])=>{runCompleta=false;tot=0;tries=5;intro(i);mode='play';time=t;for(let k=0;k<L.t;k++)esito(newBall(),'si',1,3);fineLivello();return JSON.stringify(recordLivelli())},[i,t]);
+for(const [i,t] of[[0,20],[1,12],[2,9],[20,30],[21,17],[22,4],[23,11],[24,22]])await vinci(i,t);
+console.log(await vinci(1,5));await p.waitForTimeout(200);console.log('peggio:',await p.evaluate(()=>document.querySelector('#card .compito').textContent));
+console.log(await vinci(1,31));await p.waitForTimeout(300);await p.screenshot({path:T+'/r3.png'});console.log('scorre',await p.evaluate(()=>{const o=document.getElementById('over');return o.scrollHeight-o.clientHeight}));
+await p.evaluate(()=>{const v=VERSIONE;console.log(v)});for(const [k,m] of[[1,'sport'],[2,'serio']]){await p.evaluate(m=>schermoLivelli(MODI[m]),m);await p.waitForTimeout(300);console.log('scorre',await p.evaluate(()=>{const o=document.getElementById('over');return o.scrollHeight-o.clientHeight}));await p.screenshot({path:T+'/r'+k+'.png'})}
+await p.reload();await p.waitForTimeout(400);console.log('dopo riapertura',await p.evaluate(()=>JSON.stringify(recordLivelli())));await b.close()})()

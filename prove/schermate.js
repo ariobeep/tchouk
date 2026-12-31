@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),[,,T,W,H]=process.argv;(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:+W,height:+H}}),err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()==='error'&&err.push(m.text()));await p.goto('file://'+process.argv[2]+'/prova.html');await p.waitForTimeout(400);
+const r=await p.evaluate(()=>{window.requestAnimationFrame=()=>0;frame=()=>0;suona=()=>0;const out=[],sc=()=>{const o=$('over');return Math.max(0,o.scrollHeight-o.clientHeight)};
+for(const i of[0,1,2,3,4,5,20,21,22,23,24,25,26,27,28,29,6]){const righe=[];runCompleta=false;tot=0;intro(i);const a=sc();$('over').hidden=true;mode='play';ready=newBall();let n=0,mal=0,ev=0;
+ for(let k=0;k<3600&&mode==='play';k++){tick(1/60);if(ready&&mode==='play'&&k%40===0){tira((Math.random()*2-1)*.5,1.3*2**((Math.random()*2-1)*1.3),120+Math.random()*140);n++}if(k===600&&IMPREVISTI[L.amb])evento={k:L.amb,t:0};if(k%30===0||evento)disegna();if(evento)ev++;
+  for(const q of[...balls,...dif])if(![q.x,q.z].every(Number.isFinite))mal++;if(!Number.isFinite(tot)||time<0||time>60)mal++}
+ const nome=L.n;let f='-';if(i!==6){pts=L.t;runCompleta=true;fineLivello();f=sc();runCompleta=false;intro(i);pts=0;tot=0;mode='play';fine();f+='/'+sc()}out.push(i+' '+nome+' tiri '+n+' evento '+(ev?'ok':'NO')+' anomalie '+mal+' scorre '+a+'/'+f)}
+return out.join('\n')});console.log(W+'x'+H+'\n'+r+'\nerrori '+JSON.stringify(err));await b.close()})()
