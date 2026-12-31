@@ -13,7 +13,7 @@ s('Il custode','Al primo allenamento c\'è solo lui: per il resto usa le frasi d
 s('Chi ha la sciarpa','In tribuna',faccia(G[1]),[['A Rovello Porro, al terzo punto',['Questo è proprio forte, facciamolo allenare da noi prima che finisca la stagione']],['Imprevisti',[imp('benrath')+' (Düsseldorf)',imp('brembate')+' (Brembate Sopra)',imp('caronno')+' (Caronno Pertusella)']]]);
 s('Chi legge il giornale','In tribuna',faccia(G[4]),[['Imprevisti',[imp('arve')+' (Ginevra)',imp('limbiate')+' (Limbiate)']]]);
 s('Il bimbo','In tribuna a Kaohsiung',faccia(G[2]),[['Imprevisto',[imp('kaohsiung')]]]);
-s('Delain','Mondiali di Per sport, sempre in maiuscolo',faccia(DELAIN),[['Punto',V.siD],['Presa e tutti gli errori',V.presaD],['Ultimi secondi',V.fineD]]);
+s('Delain','Mondiali di Per sport, sempre in maiuscolo',faccia(DELAIN),[['Punto',V.siD],['Presa e tutti gli errori',V.presaD],['Pannello mancato',V.mancaD],['Ultimi secondi',V.fineD]]);
 s('Il bagnino','Pesaro',faccia(BAGNINO),[['Presa, che qui è punto',V.cinesinoB],['Zona vietata',V.zonaB],['Fuori',V.fuoriB],['Bordo del pannello',V.paloB],['Pannello mancato',V.mancaB],['Imprevisto',[imp('lido')]]]);
 s('Mario','Oratorio di Ferrara',faccia(MARIO),[['Cinesino colpito',V.cinesinoM],['Cinesini mancati',V.vuotoM],['Fuori',V.fuoriM],['Bordo del pannello',V.paloM],['Pannello mancato',V.mancaM],['Imprevisto',[imp('oratorio')]]]);
 s('Chiara','Sul serio',faccia(CHIARA),[['Punto',DI_CHIARA.si],['Presa',DI_CHIARA.presa],['Zona vietata',DI_CHIARA.zona],['Fuori',DI_CHIARA.fuori],['Bordo del pannello',DI_CHIARA.palo],['Pannello mancato',DI_CHIARA.manca],['Ultimi secondi',DI_CHIARA.fine],['Imprevisto a Traiskirchen: il leone',[imp('lions')]]]);

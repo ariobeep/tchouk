@@ -88,8 +88,8 @@
 - Chris: occhiali, capelli neri. In tribuna ha da ridire su tutto: arbitro,
   pannello, righe e biglietto. Nel disegno e in tribuna ai Mondiali, solo in "Sul serio"; metà delle battute sono sue.
 - Delain: capelli neri, senza occhiali. Ai Mondiali di "Per sport", nel disegno
-  e in tribuna. Parla solo in maiuscolo e dice solo tre frasi: TIMEOUT / IN DIFESA BISOGNA USARE I PIEDI /
-  STAI GIÀ SUPERTAGLIANDO TROPPO!
+  e in tribuna. Parla solo in maiuscolo e dice solo sei frasi: TIMEOUT / IN DIFESA BISOGNA USARE I PIEDI /
+  STAI GIÀ SUPERTAGLIANDO TROPPO! / VEDI? HANNO USATO I PIEDI (presa) / IL PANNELLO NON HA SUPERTAGLIATO! (mancato) / HO FINITO I TIMEOUT! (ultimi secondi)
 - Chiara: bionda con i capelli lisci, ha portato il tchoukball
   in Italia. Solo in "Sul serio", con battute leggere e poche (`DI_CHIARA`): escono solo al precampionato e ai Mondiali, e le dice sempre lei.
 
