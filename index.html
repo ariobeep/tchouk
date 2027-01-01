@@ -1207,7 +1207,7 @@ const FOLLA=[["#f0c3a0","#8d5a2b","#d9695a",""],["#8a5a3c","#17110e","#efc765","
 const MAGLIE_TIFO={uva:"#fdfcf7",saronno:"#fdfcf7",varese:"#d3203a",stelle:"#14151b",blu:"#2b3fa0",sole:"#f7e233",fiamme:"#5f2c86",oro:"#1f2fb0",notte:"#181e3c",saetta:"#d01f2c",cassano:"#fdfcf7"},SQUADRE=[["#f0c3a0","#8d5a2b","uva",""],["#8a5a3c","#17110e","saronno",""],["#f3c9a6","#d9a441","varese","lisci"],["#e2ab84","#3a2417","stelle",""],["#f0c3a0","#b9793a","blu","lisci"],["#c98d63","#241a16","uva","lisci"],["#f3c9a6","#b9bcc2","saronno",""],["#6e452c","#14100e","varese",""],["#f0c3a0","#a5512c","stelle","lisci"],["#e2ab84","#241a16","blu",""]]
  .map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]})),
  // a Rovello i posti sono sei, da sinistra a destra (il pannello sta tra il terzo e il quarto)
- SQUADRE_ROVELLO=[["#f0c3a0","#a5512c","cassano","lisci"],["#c98d63","#241a16","saetta","lisci"],["#f3c9a6","#d9a441","notte","lisci"],["#f0c3a0","#3a2417","fiamme",""],["#e2ab84","#241a16","oro",""],["#f3c9a6","#b9bcc2","saronno",""]].map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]}));
+ SQUADRE_ROVELLO=[["#f0c3a0","#3a2417","cassano",""],["#c98d63","#241a16","saetta","lisci"],["#f3c9a6","#d9a441","notte",""],["#f0c3a0","#a5512c","fiamme","lisci"],["#e2ab84","#241a16","oro",""],["#f3c9a6","#b9793a","saronno","lisci"]].map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]}));
 const dietro=()=>L.squadre?L.maglia==="stelle"?SQUADRE_ROVELLO:SQUADRE:FOLLA;
 function magliaFiamme(l){ // viola, con i fulmini bianchi e neri, le fiamme rosa su fondo blu e l'11 (dalla foto, senza la farmacia)
  cx.fillStyle="#6a3192";cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
