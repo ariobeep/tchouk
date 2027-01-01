@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.225"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.226"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1018,11 +1018,12 @@ const CHRIS={x:332,p:"#bd9461",c:"#17161b",m:"#7d5aa6",t:"chris"}, // ai Mondial
 const THERMOS={x:140,p:"#f6cfb0",c:"#b8482a",m:"#3f6fb5",t:"thermos"},OMBRELLO={x:284,p:"#ecbd98",c:"#8d8d92",m:"#5f8a55",t:"ombrello"},PORTICINE={x:140,p:"#f0c3a0",c:"#e0b04a",m:"#d0403a",t:"porticine"};
 // le loro frasi: una volta a partita al massimo, e solo in questi momenti; per il resto lasciano parlare zia Erika e Mario
 const DI_PASSAGGIO=[{t:"thermos",i:1,k:["presa","fuori"],s:"Fa più caldo fuori."},{t:"ombrello",i:4,k:["fine"],s:"Io aspetto che smetta."},{t:"porticine",i:1,k:["vuoto","cinesino"],s:"Ma le porticine quando tornano?"},
- {t:"calcetto",i:4,sempre:1,k:["cinesino","vuoto","zona","fuori","palo","manca"],s:"Nel riscaldamento facciamo calcetto eh"}],DETTE={};
+ {t:"calcetto",i:4,sempre:1,k:["cinesino","vuoto","zona","fuori","palo","manca"],s:"Nel riscaldamento facciamo calcetto eh"},
+ {t:"intervista",i:4,sempre:1,k:["si","presa","vuoto","zona","fuori","palo","manca"],s:"Nel tchoukball si fanno",poi:["amicizie di diverso tipo"]}],DETTE={};
 function diPassaggio(k){
  const q=DI_PASSAGGIO.find(q=>presenti().includes(q.i)&&gente(q.i).t===q.t&&q.k.includes(k)&&!DETTE[q.t]);
  if(!q||(q.sempre?tries<2:Math.random()>(k==="fine"?.5:.3)))return null; // "sempre": esce di sicuro, appena sparisce "Swipe verso il pannello"
- DETTE[q.t]=1;return{s:q.s,t:0,i:q.i}
+ DETTE[q.t]=1;return{s:q.s,t:0,i:q.i,poi:q.poi||0}
 }
 const TAMBURINI={4:{x:284,p:"#e2ab84",c:"#8a4b22",m:"#3f7fc0",t:"tamburo",tam:"#d0342c"},5:{x:332,p:"#c98d63",c:"#241a16",m:"#4f9a68",t:"tamburo",tam:"#f0b429"}}; // in Serie A ("Per sport"): due persone con il tamburo
 // il ritmo: una battuta ogni tanto, sempre dopo un punto e negli ultimi dieci secondi. 1 e 2 dicono quale mano batte
@@ -1042,7 +1043,7 @@ const MARIO={x:234,p:"#e9b48c",c:"#3a2417",m:"#5b8fc9",t:"mario"},FABRIZIO={x:23
 function persona(s,i,l=1.3,seduto=false){
   const t=calm?0:clock;
   const babbo=s.t==="fabrizio"; // vestito da Babbo Natale
-  const legge=s.t==="lettore",riprende=s.t==="telecamera",su=tifo>0&&!legge&&!riprende?tifo:0,giu=tifo<0&&!legge&&!riprende?-tifo:0,parla=voce&&voce.i===i||s.t==="intervista"&&!su&&!giu&&!calm&&t%7<4.5,k=s.t==="bimbo"?.8:s.t==="porticine"?.9:1;
+  const legge=s.t==="lettore",riprende=s.t==="telecamera",preso=riprende||s.t==="intervista"&&voce&&voce.i===i,su=tifo>0&&!legge&&!preso?tifo:0,giu=tifo<0&&!legge&&!preso?-tifo:0,parla=voce&&voce.i===i||s.t==="intervista"&&!su&&!giu&&!calm&&t%7<4.5,k=s.t==="bimbo"?.8:s.t==="porticine"?.9:1;
   cx.save();cx.translate(s.x,580);cx.scale(k,k);cx.lineCap="round";cx.lineJoin="round";
   const testa=-44+giu*4+Math.sin(t*1.6+i)*.8;
   // Rimini, la canotta turchese: ogni 12 secondi, per 2 e mezzo, fa le corna con gli indici ai lati della testa; e a ogni punto, al posto delle braccia alzate
@@ -2458,7 +2459,7 @@ function disegna(){
  cx.setTransform(S*dpr,0,0,S*dpr,OX*dpr,OY*dpr);
  const base=P(0,0,FONDO)[1]-26;
  imprevistoDietro(base);tribuna(base);const ci=presenti(),t0=tifo;
- GENTE.forEach((_,i)=>{if(!ci.includes(i))return;const p=gente(i),fermo=p.t==="custode"||p.t==="mario"||p.t==="lettore"||p.t==="thermos"||p.t==="porticine";const X=(L.segreto?[0,28,0,0,72,116]:maglieDavanti()?[39,75,110,319,364,408]:L.arbitro?[20,57,92,296,340,388]:[30,76,120,296,340,388])[i],su=maglieDavanti()?21:0,k=su?.86:.92,o=ola(X);tifo=o>.15?Math.max(t0,o):t0;const salta=calm||tifo<=0||fermo||p.t==="stampelle"||p.t==="telecamera"?0:Math.abs(Math.sin(clock*11+i*1.3))*tifo*9;brillo(()=>{cx.save();cx.translate(X-p.x*k,base-su-580*k-salta);cx.scale(k,k);persona(p,i,1.3,fermo);cx.restore()},X,base-20-su,70,8,.36)});tifo=t0;if(maglieDavanti())primaFila(base);imprevistoDavanti(base);
+ GENTE.forEach((_,i)=>{if(!ci.includes(i))return;const p=gente(i),fermo=p.t==="custode"||p.t==="mario"||p.t==="lettore"||p.t==="thermos"||p.t==="porticine";const X=(L.segreto?[0,28,0,0,72,116]:maglieDavanti()?[39,75,110,319,364,408]:L.arbitro?[20,57,92,296,340,388]:[30,76,120,296,340,388])[i],su=maglieDavanti()?21:0,k=su?.86:.92,o=ola(X);tifo=o>.15?Math.max(t0,o):t0;const salta=calm||tifo<=0||fermo||p.t==="stampelle"||p.t==="telecamera"||p.t==="intervista"&&voce&&voce.i===i?0:Math.abs(Math.sin(clock*11+i*1.3))*tifo*9;brillo(()=>{cx.save();cx.translate(X-p.x*k,base-su-580*k-salta);cx.scale(k,k);persona(p,i,1.3,fermo);cx.restore()},X,base-20-su,70,8,.36)});tifo=t0;if(maglieDavanti())primaFila(base);imprevistoDavanti(base);
  pioveDietro();avviso();
  for(const s of segni){ // segno di dove è caduta: verde punto, rosso no
   const p=P(s.x,0,s.z),r=(.12+Math.min(1,s.t*4)*.26)*p[2];cx.globalAlpha=1-s.t/1.4;cx.strokeStyle=s.k==="si"?C.lime:"#b3241b";cx.lineCap="round";for(const [d,w] of[[0,4],[2.4,1.6]]){cx.lineWidth=w;cx.beginPath();cx.ellipse(p[0]+d*.5,p[1],r+d,r*.42+d*.6,.03*d,.3+d*.2,6.4+d*.2);cx.stroke()}cx.lineWidth=4;
