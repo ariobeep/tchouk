@@ -138,6 +138,9 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Record per livello: nella pagina "Livelli" in blu "Il tuo record", solo sul telefono ("tchouk-livelli"), solo a livello superato, in carriera o no. Non nella Dimostrazione (punti sempre uguali). Niente classifica online per livello.
 - Over 40: 6 tiri e difesa lenta (vel 1.25). È fuori classifica ed è voluto che sia più facile dei Mondiali.
 - Crediti: dal menu e, vinta la carriera di "Sul serio", come titoli di coda (`titoliDiCoda`) tra il salvataggio e la scelta: scorrono 17 secondi, "Avanti" li salta. Un nome in `CREDITI` compare in tutti e due i posti. In fondo il collegamento a tchoukball.it e la frase `FINE_CREDITI`.
+- Lendinara, pubblico: con Zia Erika ci sono una persona con i capelli rossi lisci, il thermos e la coperta a quadri (seduta, «Fa più caldo fuori.») e una con i capelli grigi corti, gli occhiali, l'impermeabile verde e l'ombrello chiuso («Io aspetto che smetta.», solo negli ultimi secondi: la mattina c'era il sole).
+- Oratorio, pubblico: accanto a Mario una persona con i capelli bianchi raccolti, gli occhiali, il cardigan viola e la borsetta («Ma la tombola?»).
+- Queste tre frasi (`DI_PASSAGGIO`) escono al massimo una volta a partita; il resto lo dicono Zia Erika e Mario. Al primo allenamento resta solo il custode: niente pubblico in più.
 
 ## Decisioni già prese (non riproporre)
 - No a: avviso "Gira il telefono", gioco senza rete, "Ti hanno superato", nota sulla privacy, pulsante per i contatti, classifica online per livello,
