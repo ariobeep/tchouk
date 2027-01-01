@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.226"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.227"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1019,7 +1019,7 @@ const THERMOS={x:140,p:"#f6cfb0",c:"#b8482a",m:"#3f6fb5",t:"thermos"},OMBRELLO={
 // le loro frasi: una volta a partita al massimo, e solo in questi momenti; per il resto lasciano parlare zia Erika e Mario
 const DI_PASSAGGIO=[{t:"thermos",i:1,k:["presa","fuori"],s:"Fa più caldo fuori."},{t:"ombrello",i:4,k:["fine"],s:"Io aspetto che smetta."},{t:"porticine",i:1,k:["vuoto","cinesino"],s:"Ma le porticine quando tornano?"},
  {t:"calcetto",i:4,sempre:1,k:["cinesino","vuoto","zona","fuori","palo","manca"],s:"Nel riscaldamento facciamo calcetto eh"},
- {t:"intervista",i:4,sempre:1,k:["si","presa","vuoto","zona","fuori","palo","manca"],s:"Nel tchoukball si fanno",poi:["amicizie di diverso tipo"]}],DETTE={};
+ {t:"intervista",i:4,sempre:1,k:["si","presa","vuoto","zona","fuori","palo","manca"],s:"Nel tchoukball si fanno amicizie",poi:["di diverso tipo"]}],DETTE={};
 function diPassaggio(k){
  const q=DI_PASSAGGIO.find(q=>presenti().includes(q.i)&&gente(q.i).t===q.t&&q.k.includes(k)&&!DETTE[q.t]);
  if(!q||(q.sempre?tries<2:Math.random()>(k==="fine"?.5:.3)))return null; // "sempre": esce di sicuro, appena sparisce "Swipe verso il pannello"
