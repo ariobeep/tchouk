@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.224"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.225"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2077,9 +2077,8 @@ function magliaStelle(l){
  cx.restore();
 }
 // Saronno: bianca, con il blu lungo le spalle e sui fianchi, il cubo con la palla infuocata
-function magliaCasa(l){ // la stessa, vista davanti (dalla foto, senza marca): collo a V blu, stemma di lato e il 10
- magliaSaronno(l,7);cx.save();cx.strokeStyle=COBALTO;cx.lineWidth=3.2;cx.lineJoin="miter";cx.beginPath();cx.moveTo(-8,-79.5);cx.lineTo(0,-71);cx.lineTo(8,-79.5);cx.stroke();
- cx.fillStyle=COBALTO;cx.font="800 17px "+TESTO;cx.textAlign="center";cx.textBaseline="alphabetic";cx.fillText("10",-1,-41.5);cx.restore();
+function magliaCasa(l){ // la stessa, vista davanti (dalla foto, senza marca e senza numero): collo a V blu e stemma di lato
+ magliaSaronno(l,7);cx.save();cx.strokeStyle=COBALTO;cx.lineWidth=3.2;cx.lineJoin="miter";cx.beginPath();cx.moveTo(-8,-79.5);cx.lineTo(0,-71);cx.lineTo(8,-79.5);cx.stroke();cx.restore();
 }
 function magliaSaronno(l,x=-.5){
  cx.fillStyle="#fdfcf7";cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
