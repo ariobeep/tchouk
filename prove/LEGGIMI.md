@@ -11,7 +11,7 @@ Servono Node e Playwright con Chromium. Le prove usano sempre una copia scollega
 
 ## Solo per la parte toccata
 Uso: `node prove/NOME.js $Q`
-- `chiara`, `crediti`, `titoli-di-coda`, `salvataggio`, `record`, `frasi`, `difensori`, `over40`
+- `conteggio` (partite e aperture), `chiara`, `crediti`, `titoli-di-coda`, `salvataggio`, `record`, `frasi`, `difensori`, `over40`
 - `pioggia`: Rimini. Per gli avvisi: `node prove/avvisi-rimini.js $Q prova.html`
 
 ## Difficoltà

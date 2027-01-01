@@ -1,6 +1,7 @@
 // Classifica di TCHOUK ("Per sport", "Sul serio" e Rimini). Incolla tutto in Estensioni > Apps Script del tuo foglio Google.
 const SCHEDE = { carriera: "Classifica", serio: "Sul serio", rimini: "Rimini" }; // le schede si creano da sole
 const QUANTI = 20;
+const CONTEGGI = ["aperture", "carriera", "serio", "rimini"]; // le colonne della scheda "Partite", dopo il giorno
 const AGGIUNTE = "Parole vietate"; // scheda dove puoi aggiungere altre parole, una per riga
 // Nomi non ammessi, scritti senza accenti e senza lettere doppie
 const DENTRO = ["stronz", "merd", "coglion", "fancul", "putan", "froci", "richion", "culaton", "bastard", "pompin", "cazon", "cazat", "porcodio", "diocane", "dioporco", "porcamadon", "madonaput", "hitler", "musolini", "fuck", "bitch", "ashole"]; // anche in mezzo a una parola
@@ -16,6 +17,7 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
     const d = JSON.parse(e.postData.contents);
+    if (d.conta) return rispondi({ ok: segna(String(d.conta)) });
     const nome = String(d.nome || "").replace(/[^\p{L}\p{N} _.!-]/gu, "").replace(/^[-\s.]+/, "").trim().slice(0, 14);
     const punti = Number(d.punti), livello = Number(d.livello);
     const gara = quale(d.gara), rimini = gara === "rimini"; // qui non c'è il livello
@@ -50,6 +52,29 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Scheda "Partite": una riga al giorno con i totali, senza nomi né codici
+function segna(cosa) {
+  const c = CONTEGGI.indexOf(cosa);
+  if (c < 0) return false;
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let f = ss.getSheetByName("Partite");
+  if (!f) {
+    f = ss.insertSheet("Partite");
+    f.appendRow(["Giorno", "Aperture", "Per sport", "Sul serio", "Rimini", "Partite in tutto"]);
+  }
+  const oggi = Utilities.formatDate(new Date(), "Europe/Rome", "yyyy-MM-dd");
+  const righe = f.getDataRange().getValues();
+  let r = righe.length - 1;
+  while (r > 0 && String(righe[r][0]) !== oggi) r--;
+  const v = r > 0 ? righe[r].slice(1, 5).map(Number) : [0, 0, 0, 0];
+  v[c]++;
+  const n = r > 0 ? r + 1 : righe.length + 1;
+  f.getRange(n, 1).setNumberFormat("@"); // il giorno resta testo, così si ritrova
+  f.getRange(n, 1, 1, 6).setValues([[oggi].concat(v, v[1] + v[2] + v[3])]);
+  SpreadsheetApp.flush();
+  return true;
 }
 
 function quale(g) {

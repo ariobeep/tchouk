@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.218"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.219"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1527,7 +1527,7 @@ function analizzaSwipe(p,minDy=30){
 function tira(ratio,v,dyLen=180){
  if(!ready||mode!=="play")return;
  if(L.segreto){ratio+=barcolla()+(Math.random()-.5)*.07*sbornia;tiriMare++}
- const b=ready;ready=null;tries++;
+ const b=ready;ready=null;tries++;if(!contata){contata=true;conta(L.segreto?"rimini":modo().gara)}
  const p=Math.max(-1.6,Math.min(1.6,Math.log2(v/VREF)));
  // altezza variabile sul pannello: tiri lunghi/forti più tesi e bassi, tiri corti/dolci più alti a campanile
  const dyNorm=Math.max(-1,Math.min(1,(dyLen-180)/130));
@@ -2441,6 +2441,10 @@ let overAperto=PROVA||!!mem.get("tchouk-over",0);const apriOver=()=>{audio();run
 const sblocca=i=>{if(i===OVER)return;if(i>=DURO&&ultimo(i)&&!overAperto){overAperto=true;mem.set("tchouk-over",1)}const m=modo(i),n=Math.min(m.liv.length,num(i)+1);if(n>m.aperti){m.aperti=n;mem.set(m.max,n)}}; // superato i, si apre il successivo
 const online=()=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(URL_CLASSIFICA.trim());
 const GARA=g=>g==="mare"?"rimini":MODI[g].gara;
+// nel foglio, scheda "Partite": quante aperture e quante partite al giorno, senza nomi né codici. Una partita conta al primo tiro
+let contata=false;
+function conta(cosa){if(online())try{fetch(URL_CLASSIFICA.trim(),{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({conta:cosa})}).catch(()=>{})}catch(_){}}
+conta("aperture");
 async function chiama(dati,g){
  const c=new AbortController(),to=setTimeout(()=>c.abort(),20000);
  try{const u=URL_CLASSIFICA.trim();
@@ -2614,7 +2618,7 @@ function intro(i){
  difese=0;
  if(L.segreto){chiRegna();el("p","","Classifica a parte");el("h2","lungo",L.n);el("p","posto",L.posto);vignetta(L.chi);el("p","",L.d);el("p","","Trascina la palla di lato per scegliere da dove tirare.");el("p","","Dopo 5 difese di fila la partita finisce. Per smettere prima, premi pausa.")}
  else{el("p","",titolo(i)+(runCompleta?"":" · Fuori classifica"));el("h2","",L.n);if(L.posto)el("p","posto",L.posto);vignetta(L.chi,false,L.naz);el("p","",L.d);el("p","compito",(L.passa?"Falla prendere "+L.t+" volte":L.coni.length?"Colpisci "+L.t+" cinesini":"Segna "+L.t+" tiri")+" in 60 secondi");if(L.passa)el("p","","Ogni tiro preso vale 5 punti. Il tempo che avanza non conta.");else if(L.coni.length)el("p","","Ogni tiro segnato vale 5 punti, ogni secondo che avanza ne vale 1.")}
- btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
+ btn(L.segreto?"Ci provo":"Inizia",()=>{$("over").hidden=true;mode="play";contata=false;lastSec=0;gesto={k:"",t:9};aggiornaControlli();if(L.arbitro)suona("fischio",.8);ready=newBall();ready.nata=clock;last=performance.now();acc=0;preparaImprevisto()},true).focus();
 }
 function apriMare(){audio();runCompleta=false;ripresa=null;tot=0;tries=recordMare?5:0;intro(MARE)}
 function fineMare(){ // prima "Tutti in acqua!" con i punti e il nome, poi solo la scelta

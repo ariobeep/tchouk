@@ -40,7 +40,7 @@
   i punteggi vecchi non sarebbero più confrontabili. L'anteprima di prova invece tiene i punteggi solo sul dispositivo.
 - Se cambia classifica.gs va ricopiato in Apps Script e ripubblicato: Gestisci deployment, matita, Nuova versione
   (così l'indirizzo resta lo stesso).
-- Non si raccolgono tempo di gioco e numero di partite: nel foglio solo nome, punti, livello, data e codice.
+- Nel foglio: nome, punti, livello, data e codice; più la scheda "Partite" (`conta` nel gioco, `segna` nello script) con i totali al giorno di aperture e partite, senza nomi né codici. Una partita conta al primo tiro. Il tempo di gioco non si raccoglie.
 
 ## Testi
 - Corti e ironici, da sport minore.
@@ -141,7 +141,7 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 
 ## Decisioni già prese (non riproporre)
 - No a: avviso "Gira il telefono", gioco senza rete, "Ti hanno superato", nota sulla privacy, pulsante per i contatti, classifica online per livello,
-  maglietta "Are you good at tchoukball", frase a 20 punti e pedalò a Rimini, IA in rosso nei crediti, raccolta di partite e tempo di gioco.
+  maglietta "Are you good at tchoukball", frase a 20 punti e pedalò a Rimini, IA in rosso nei crediti, raccolta del tempo di gioco.
 - Si dice "con", mai "contro"; "L'allenatore", mai "il mister"; "in campo", mai "di là".
 - Le frasi date dall'autore si usano parola per parola. I testi nuovi si fanno vedere prima.
 - Il leone in Austria resta. L'ordine dei livelli di "Sul serio" resta. Un livello perso si può riprovare senza limiti, tenendo i punti.
