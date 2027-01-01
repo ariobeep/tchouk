@@ -1121,7 +1121,7 @@ function persona(s,i,l=1.3,seduto=false){
   const corte=s.italia||s.sq||s.t==="porticine"||s.t==="ricambi"||s.t==="panda"||s.mare&&s.t!=="bagnino"&&s.t!=="camicia"; // maniche corte: con la nazionale e in spiaggia
   cx.strokeStyle=s.t==="bagnino"||s.t==="camicia"||corte?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(s.t==="lettore"){ex=d*15.4;ey=-15;mx=d*8.6;my=-13}else if(su&&s.t!=="tamburo"&&s.t!=="camicia"){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15&&s.t!=="tamburo"){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="ricambi"||s.t==="panda"||s.t==="camicia"||s.t==="ombrello"){ex=d*(17.4+3.6*corna);ey=-15-14*corna;mx=d*(17.6-4.4*corna);my=-3+(testa+.5)*corna}else if(s.t==="giornale"){mx=d*13;my=-20}else if(s.t==="tamburo"){const c=calm?1:Math.min(1,tam.colpo[d>0?1:0]*7);ex=d*17;ey=-17;mx=d*12;my=-16-7*Math.sin(Math.PI*Math.min(1,c))-(c<1?0:3)}else if(s.t==="thermos"){ex=d*17;ey=-17;mx=d*9;my=-14}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
    if(seduto&&d>0&&su<=0&&guarda()){ex=18;ey=-19;mx=5;my=-27}
-   cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(corte){cx.save();cx.strokeStyle=s.m;cx.lineWidth=7.6;cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(d*11+(ex-d*11)*.8,-27+(ey+27)*.8);chinaStroke(cx,l);if(s.italia===2){const n=Math.hypot(ex-d*11,ey+27),ux=(ex-d*11)/n,uy=(ey+27)/n,B=u=>[d*11+(ex-d*11)*u,-27+(ey+27)*u],a=B(.02),b=B(.42),f=B(.98);cx.strokeStyle="#fdfcf7";cx.lineCap="butt";cx.lineWidth=2.4;seg(cx,a,b);cx.lineWidth=1.3;seg(cx,[f[0]-uy*3.4,f[1]+ux*3.4],[f[0]+uy*3.4,f[1]-ux*3.4])}cx.restore()}if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
+   cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(corte){cx.save();cx.strokeStyle=s.m;cx.lineWidth=7.6;cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(d*11+(ex-d*11)*.8,-27+(ey+27)*.8);chinaStroke(cx,l);if(s.sq==="fiamme"){const B=u=>[d*11+(ex-d*11)*u,-27+(ey+27)*u];cx.strokeStyle="#d6468f";cx.lineWidth=7;cx.lineCap="butt";seg(cx,B(.58),B(.86));cx.strokeStyle="#ff8fb4";seg(cx,B(.76),B(.9))}if(s.italia===2){const n=Math.hypot(ex-d*11,ey+27),ux=(ex-d*11)/n,uy=(ey+27)/n,B=u=>[d*11+(ex-d*11)*u,-27+(ey+27)*u],a=B(.02),b=B(.42),f=B(.98);cx.strokeStyle="#fdfcf7";cx.lineCap="butt";cx.lineWidth=2.4;seg(cx,a,b);cx.lineWidth=1.3;seg(cx,[f[0]-uy*3.4,f[1]+ux*3.4],[f[0]+uy*3.4,f[1]-ux*3.4])}cx.restore()}if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
   if(s.largo){cx.restore();for(const m of mano)m[0]*=s.largo}
   // testa
   if(s.t==="zia"){ // chioma bionda e mossa, dietro al viso e giù fino alle spalle
@@ -1204,12 +1204,25 @@ if(seduto&&su<=0&&guarda()){cx.fillStyle="#fffdf6";cx.beginPath();cx.arc(10,-25,
 // tribuna alle spalle delle panche: figure già disegnate una volta, in tre umori
 const FOLLA=[["#f0c3a0","#8d5a2b","#d9695a",""],["#8a5a3c","#17110e","#efc765","sciarpa"],["#e2ab84","#3a2417","#6f9fd4",""],["#f3c9a6","#d9a441","#93a58a","nonna"],["#c98d63","#241a16","#a58ac9","sciarpa"],["#f0c3a0","#b9793a","#6fb0a5",""],["#6e452c","#14100e","#dd8a5f",""]].map(([p,c,m,t])=>({x:0,p,c,m,t}));
 // in Serie A a Rovello e ai play-off di Gerenzano, dietro, c'è chi è venuto con la maglia della propria squadra (senza numero): Lendinara, Saronno, Brembate, Caronno e Rovello, o Gerenzano quando in campo c'è Rovello
-const MAGLIE_TIFO={uva:"#fdfcf7",saronno:"#fdfcf7",varese:"#d3203a",stelle:"#14151b",blu:"#2b3fa0",sole:"#f7e233"},SQUADRE=[["#f0c3a0","#8d5a2b","uva",""],["#8a5a3c","#17110e","saronno",""],["#f3c9a6","#d9a441","varese","lisci"],["#e2ab84","#3a2417","stelle",""],["#f0c3a0","#b9793a","blu","lisci"],["#c98d63","#241a16","uva","lisci"],["#f3c9a6","#b9bcc2","saronno",""],["#6e452c","#14100e","varese",""],["#f0c3a0","#a5512c","stelle","lisci"],["#e2ab84","#241a16","blu",""]]
+const MAGLIE_TIFO={uva:"#fdfcf7",saronno:"#fdfcf7",varese:"#d3203a",stelle:"#14151b",blu:"#2b3fa0",sole:"#f7e233",fiamme:"#5f2c86"},SQUADRE=[["#f0c3a0","#8d5a2b","uva",""],["#8a5a3c","#17110e","saronno",""],["#f3c9a6","#d9a441","varese","lisci"],["#e2ab84","#3a2417","stelle",""],["#f0c3a0","#b9793a","blu","lisci"],["#c98d63","#241a16","uva","lisci"],["#f3c9a6","#b9bcc2","saronno",""],["#6e452c","#14100e","varese",""],["#f0c3a0","#a5512c","stelle","lisci"],["#e2ab84","#241a16","blu",""]]
  .map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]})),
- SQUADRE_ROVELLO=SQUADRE.map(p=>p.sq==="stelle"?{...p,sq:"sole",m:MAGLIE_TIFO.sole}:p);
+ // a Rovello i posti sono sei, da sinistra a destra (il pannello sta tra il terzo e il quarto)
+ SQUADRE_ROVELLO=[["#f0c3a0","#a5512c","sole","lisci"],["#c98d63","#241a16","uva","lisci"],["#f3c9a6","#d9a441","varese","lisci"],["#f0c3a0","#3a2417","fiamme",""],["#e2ab84","#241a16","blu",""],["#f3c9a6","#b9bcc2","saronno",""]].map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]}));
 const dietro=()=>L.squadre?L.maglia==="stelle"?SQUADRE_ROVELLO:SQUADRE:FOLLA;
+function magliaFiamme(l){ // viola, con i fulmini bianchi e neri, le fiamme rosa su fondo blu e l'11 (dalla foto, senza la farmacia)
+ cx.fillStyle="#6a3192";cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
+ cx.save();cx.beginPath();cx.roundRect(-19.2,-79.2,38.4,44.4,13.4);cx.clip();cx.lineJoin="miter";cx.lineCap="butt";
+ cx.fillStyle="#2f2f8f";cx.beginPath();cx.moveTo(-21,-44);cx.quadraticCurveTo(-13,-45,-10,-53);cx.quadraticCurveTo(-6,-63,2,-61);cx.quadraticCurveTo(10,-64,12,-54);cx.quadraticCurveTo(15,-46,21,-47);cx.lineTo(21,-33);cx.lineTo(-21,-33);cx.closePath();cx.fill();
+ for(const [c,k] of[["#d6468f",1.35],["#ff8fb4",.75]]){cx.fillStyle=c;cx.beginPath();cx.moveTo(-21,-33);for(const [x,y] of[[-18,-43],[-15,-37],[-12,-48],[-8.5,-38],[-5,-45],[-2,-37.5],[2,-44],[5,-38],[9,-50],[12,-38.5],[15.5,-46],[18,-38],[21,-43]])cx.quadraticCurveTo(x-2.6,-33+(y+33)*k*.55,x,-33+(y+33)*k);cx.lineTo(21,-33);cx.closePath();cx.fill()}
+ const fulmine=(c,w,x,y,h)=>{cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.6,y+h*.46);cx.lineTo(x-1.3,y+h*.4);cx.lineTo(x+1.8,y+h*.62);cx.lineTo(x+.5,y+h*.56);cx.lineTo(x+1.2,y+h);cx.stroke()};
+ fulmine("#1d1a22",2.2,-17,-70,38);fulmine("#1d1a22",2.2,15.6,-70,38);
+ fulmine("#fdf6e6",1.9,-11,-81,23);fulmine("#fdf6e6",1.9,9.6,-81,23);fulmine("#fdf6e6",1.9,-9.6,-57,25);fulmine("#fdf6e6",1.9,9.8,-57,25);
+ ["#e2332e","#f5cf2e","#2f6fd0","#e2332e","#f5cf2e","#2f6fd0"].forEach((c,q)=>{cx.strokeStyle=c;cx.lineWidth=1.7;cx.beginPath();cx.arc(0,-69.5,3.3,q*1.047,q*1.047+1.05);cx.stroke()}); // lo stemma tondo, senza scritte
+ cx.fillStyle="#fdf6e6";for(const x of[-4.6,1.6]){poly(cx,[[x-1.4,-60.5],[x+3.4,-60.5],[x+3.4,-46],[x+.4,-46],[x+.4,-57.6],[x-1.4,-57.6]]);cx.fill()}
+ cx.restore();cx.fillStyle="#1d1a22";poly(cx,[[-5.5,-80.5],[5.5,-80.5],[0,-75]]);cx.fill();
+}
 function magliaTifo(sq,l){ // la stessa maglia di chi gioca, sul busto di chi guarda
- cx.save();cx.translate(0,27.8);cx.scale(.65,.76);({uva:magliaUva,saronno:magliaSaronno,varese:magliaVarese,stelle:magliaStelle,blu:magliaBlu,sole:magliaSole})[sq](l*1.4);cx.restore();
+ cx.save();cx.translate(0,27.8);cx.scale(.65,.76);({uva:magliaUva,saronno:magliaSaronno,varese:magliaVarese,stelle:magliaStelle,blu:magliaBlu,sole:magliaSole,fiamme:magliaFiamme})[sq](l*1.4);cx.restore();
 }
 let sagome=null,sagomeDi=null;
 function faiFolla(){
@@ -1226,7 +1239,7 @@ function tribuna(base){
   for(const v of[-1,1])for(let i=0;;i++){
    if(!r&&!piena)break;if(!r&&i<3)continue; // la prima fila sono i sei di sempre
    const x=v<0?120-i*45-(r%2)*22:300+i*45+(r%2)*22;if(x<x0||x>x1)break;
-   const n=(i*3+r*2+(v>0?4:0))%sagomeDi.length,h=calm||tifo<=0?0:Math.abs(Math.sin(clock*11+i*1.7+r))*tifo*8+ola(x)*12,c=(ola(x)>.3?sagome[1]:u)[n];cx.drawImage(c,x-27.5,y-98*.86-h,55,c.height/(S*dpr));
+   const n=sagomeDi===SQUADRE_ROVELLO?v<0?(8-i)%3:3+i%3:(i*3+r*2+(v>0?4:0))%sagomeDi.length,h=calm||tifo<=0?0:Math.abs(Math.sin(clock*11+i*1.7+r))*tifo*8+ola(x)*12,c=(ola(x)>.3?sagome[1]:u)[n];cx.drawImage(c,x-27.5,y-98*.86-h,55,c.height/(S*dpr));
   }
  }
 }

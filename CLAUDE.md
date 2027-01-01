@@ -142,6 +142,7 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Oratorio, pubblico: sulla panchina a sinistra (Mario è a destra) un ragazzo che aspetta di giocare a porticine: capelli biondi spettinati, maglietta rossa con la riga bianca, pallone da calcio sulle ginocchia («Ma le porticine quando tornano?»).
 - Queste tre frasi (`DI_PASSAGGIO`) escono al massimo una volta a partita; il resto lo dicono Zia Erika e Mario. Al primo allenamento resta solo il custode: niente pubblico in più.
 - Serie A a Rovello e play-off a Gerenzano (`squadre:1`): nelle file dietro il pubblico ha le maglie delle altre squadre italiane del gioco, senza numero (`SQUADRE`): Lendinara, Saronno, Brembate, Caronno, più Gerenzano a Rovello e Rovello a Gerenzano. Mai la maglia di chi è in campo.
+  Le maglie definitive le dà l'autore, una alla volta, prima Rovello (`SQUADRE_ROVELLO`: sei posti da sinistra a destra). Fatte: quarto posto, viola con i fulmini, le fiamme rosa e l'11 (`fiamme`, dalla foto, senza la farmacia). Le altre sono provvisorie.
 
 ## Decisioni già prese (non riproporre)
 - No a: avviso "Gira il telefono", gioco senza rete, "Ti hanno superato", nota sulla privacy, pulsante per i contatti, classifica online per livello,
