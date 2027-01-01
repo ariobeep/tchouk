@@ -1204,10 +1204,10 @@ if(seduto&&su<=0&&guarda()){cx.fillStyle="#fffdf6";cx.beginPath();cx.arc(10,-25,
 // tribuna alle spalle delle panche: figure già disegnate una volta, in tre umori
 const FOLLA=[["#f0c3a0","#8d5a2b","#d9695a",""],["#8a5a3c","#17110e","#efc765","sciarpa"],["#e2ab84","#3a2417","#6f9fd4",""],["#f3c9a6","#d9a441","#93a58a","nonna"],["#c98d63","#241a16","#a58ac9","sciarpa"],["#f0c3a0","#b9793a","#6fb0a5",""],["#6e452c","#14100e","#dd8a5f",""]].map(([p,c,m,t])=>({x:0,p,c,m,t}));
 // in Serie A a Rovello e ai play-off di Gerenzano, dietro, c'è chi è venuto con la maglia della propria squadra (senza numero): Lendinara, Saronno, Brembate, Caronno e Rovello, o Gerenzano quando in campo c'è Rovello
-const MAGLIE_TIFO={uva:"#fdfcf7",saronno:"#fdfcf7",varese:"#d3203a",stelle:"#14151b",blu:"#2b3fa0",sole:"#f7e233",fiamme:"#5f2c86",oro:"#1f2fb0",notte:"#181e3c"},SQUADRE=[["#f0c3a0","#8d5a2b","uva",""],["#8a5a3c","#17110e","saronno",""],["#f3c9a6","#d9a441","varese","lisci"],["#e2ab84","#3a2417","stelle",""],["#f0c3a0","#b9793a","blu","lisci"],["#c98d63","#241a16","uva","lisci"],["#f3c9a6","#b9bcc2","saronno",""],["#6e452c","#14100e","varese",""],["#f0c3a0","#a5512c","stelle","lisci"],["#e2ab84","#241a16","blu",""]]
+const MAGLIE_TIFO={uva:"#fdfcf7",saronno:"#fdfcf7",varese:"#d3203a",stelle:"#14151b",blu:"#2b3fa0",sole:"#f7e233",fiamme:"#5f2c86",oro:"#1f2fb0",notte:"#181e3c",saetta:"#d01f2c"},SQUADRE=[["#f0c3a0","#8d5a2b","uva",""],["#8a5a3c","#17110e","saronno",""],["#f3c9a6","#d9a441","varese","lisci"],["#e2ab84","#3a2417","stelle",""],["#f0c3a0","#b9793a","blu","lisci"],["#c98d63","#241a16","uva","lisci"],["#f3c9a6","#b9bcc2","saronno",""],["#6e452c","#14100e","varese",""],["#f0c3a0","#a5512c","stelle","lisci"],["#e2ab84","#241a16","blu",""]]
  .map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]})),
  // a Rovello i posti sono sei, da sinistra a destra (il pannello sta tra il terzo e il quarto)
- SQUADRE_ROVELLO=[["#f0c3a0","#a5512c","sole","lisci"],["#c98d63","#241a16","uva","lisci"],["#f3c9a6","#d9a441","notte","lisci"],["#f0c3a0","#3a2417","fiamme",""],["#e2ab84","#241a16","oro",""],["#f3c9a6","#b9bcc2","saronno",""]].map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]}));
+ SQUADRE_ROVELLO=[["#f0c3a0","#a5512c","sole","lisci"],["#c98d63","#241a16","saetta","lisci"],["#f3c9a6","#d9a441","notte","lisci"],["#f0c3a0","#3a2417","fiamme",""],["#e2ab84","#241a16","oro",""],["#f3c9a6","#b9bcc2","saronno",""]].map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]}));
 const dietro=()=>L.squadre?L.maglia==="stelle"?SQUADRE_ROVELLO:SQUADRE:FOLLA;
 function magliaFiamme(l){ // viola, con i fulmini bianchi e neri, le fiamme rosa su fondo blu e l'11 (dalla foto, senza la farmacia)
  cx.fillStyle="#6a3192";cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
@@ -1237,8 +1237,13 @@ function magliaNotte(l){ // blu notte, collo bianco, stemma tondo dorato e stris
  cx.restore();cx.strokeStyle="#e0a437";cx.lineWidth=1.3;cx.beginPath();cx.arc(0,-62,5,0,7);cx.stroke();cx.fillStyle="#e0a437";cx.beginPath();cx.arc(0,-62,2.5,0,7);cx.fill();
  cx.strokeStyle="#fdfcf7";cx.lineWidth=2.6;cx.beginPath();cx.ellipse(0,-80,8.4,7,0,.05,Math.PI-.05);cx.stroke();
 }
+function magliaSaetta(l){ // rossa, con il cerchio bianco e la W a saetta, solo il contorno (dalla foto, senza l'etichetta sulla spalla)
+ cx.fillStyle="#d01f2c";cx.beginPath();cx.roundRect(-20,-80,40,46,14);chinaFill(cx,l);
+ cx.save();cx.translate(0,-57.5);cx.scale(1,.86);cx.lineJoin="miter";cx.strokeStyle="#fdf3ee";cx.lineWidth=1.7;cx.beginPath();cx.arc(0,0,13.6,0,7);cx.stroke();
+ cx.fillStyle="#d01f2c";cx.lineWidth=1.6;poly(cx,[[-12.5,-8],[-5.5,-10],[-5.8,1],[.2,-10.5],[3.4,-10.5],[2.6,1.5],[7.5,-9.5],[12.5,-9],[1.2,14],[-.6,1.8],[-7.6,13.5],[-8.8,-4.6]]);cx.fill();cx.stroke();cx.restore();
+}
 function magliaTifo(sq,l){ // la stessa maglia di chi gioca, sul busto di chi guarda
- cx.save();cx.translate(0,27.8);cx.scale(.65,.76);({uva:magliaUva,saronno:magliaSaronno,varese:magliaVarese,stelle:magliaStelle,blu:magliaBlu,sole:magliaSole,fiamme:magliaFiamme,oro:magliaOro,notte:magliaNotte})[sq](l*1.4);cx.restore();
+ cx.save();cx.translate(0,27.8);cx.scale(.65,.76);({uva:magliaUva,saronno:magliaSaronno,varese:magliaVarese,stelle:magliaStelle,blu:magliaBlu,sole:magliaSole,fiamme:magliaFiamme,oro:magliaOro,notte:magliaNotte,saetta:magliaSaetta})[sq](l*1.4);cx.restore();
 }
 let sagome=null,sagomeDi=null;
 function faiFolla(){
