@@ -35,7 +35,7 @@
 - Le schermate prima e dopo il livello hanno lo stesso ordine
   e lo stesso stile.
 - Luoghi: nel titolo la gara, sotto il posto e poi la città.
-- Tre classifiche separate: Per sport, Sul serio, Rimini.
+- Tre classifiche separate: Per sport, Sul serio, Rimini. Si vedono i primi 50 (`QUANTI` in classifica.gs) e l'elenco si apre sulla riga di chi gioca.
 - La classifica online è attiva (URL_CLASSIFICA). Prima di cambiare la difficoltà di un livello, avvisare:
   i punteggi vecchi non sarebbero più confrontabili. L'anteprima di prova invece tiene i punteggi solo sul dispositivo.
 - Se cambia classifica.gs va ricopiato in Apps Script e ripubblicato: Gestisci deployment, matita, Nuova versione

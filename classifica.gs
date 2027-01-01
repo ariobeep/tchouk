@@ -1,6 +1,6 @@
 // Classifica di TCHOUK ("Per sport", "Sul serio" e Rimini). Incolla tutto in Estensioni > Apps Script del tuo foglio Google.
 const SCHEDE = { carriera: "Classifica", serio: "Sul serio", rimini: "Rimini" }; // le schede si creano da sole
-const QUANTI = 20;
+const QUANTI = 50; // quanti nomi si vedono
 const AGGIUNTE = "Parole vietate"; // scheda dove puoi aggiungere altre parole, una per riga
 // Nomi non ammessi, scritti senza accenti e senza lettere doppie
 const DENTRO = ["stronz", "merd", "coglion", "fancul", "putan", "froci", "richion", "culaton", "bastard", "pompin", "cazon", "cazat", "porcodio", "diocane", "dioporco", "porcamadon", "madonaput", "hitler", "musolini", "fuck", "bitch", "ashole"]; // anche in mezzo a una parola

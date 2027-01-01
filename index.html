@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.230"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.231"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2603,7 +2603,7 @@ async function salva(d,g){
  if(online())return chiama({...d,codice,gara:GARA(g)},g);
  const top=TOP[g],i=top.findIndex(r=>r.nome.toLowerCase()===d.nome.toLowerCase()),v={nome:d.nome,punti:d.punti,...(g==="mare"?{}:{livello:d.livello})};
  if(i<0)top.push(v);else if(d.punti>top[i].punti)top[i]=v;
- TOP[g]=top.sort((a,b)=>b.punti-a.punti).slice(0,20);mem.set(g==="mare"?"tchouk-mare-top":MODI[g].top,TOP[g]);return TOP[g];
+ TOP[g]=top.sort((a,b)=>b.punti-a.punti).slice(0,50);mem.set(g==="mare"?"tchouk-mare-top":MODI[g].top,TOP[g]);return TOP[g];
 }
 
 /* ---------- Schermate ---------- */
@@ -2907,6 +2907,7 @@ async function classifica(top,g=li===MARE?"mare":modo().k){
  top.forEach((r,i)=>{const e=document.createElement("li");if(nome&&String(r.nome).toLowerCase()===nome.toLowerCase())e.className="me";
   for(const [c,t] of[["",i+1],["nm",r.nome],["lv",mare?"":"Liv. "+r.livello],["",r.punti]]){const s=document.createElement("span");s.className=c;s.textContent=t;e.append(s)}ol.append(e)});
  const o=$("over"),troppo=o.scrollHeight-o.clientHeight;if(troppo>0&&top.length>3)ol.style.maxHeight=Math.max(125,ol.clientHeight-troppo)+"px"; // l'elenco scorre, i pulsanti restano in vista
+ const io=ol.querySelector(".me");if(io)ol.scrollTop+=io.getBoundingClientRect().top-ol.getBoundingClientRect().top-(ol.clientHeight-io.offsetHeight)/2; // e si apre sulla propria riga
 }
 addEventListener("resize",resize);resize();menu();
 if(document.fonts)Promise.all(['20px "Caveat Brush"','13px "Alfa Slab One"','600 20px "Nunito"','800 20px "Nunito"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{fondali={}}); // arrivati i caratteri, le scritte sugli sfondi si ridisegnano
