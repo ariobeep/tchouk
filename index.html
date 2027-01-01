@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.221"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.222"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1032,7 +1032,7 @@ function tamburella(dt){
  const finale=time<=10;if((tam.t-=dt)>0)return;tam.t=finale?.15:.19;tam.passo=(tam.passo+1)%8;if(!tam.passo)tam.su=finale||tifo>.2||tam.giro++%5<2;
  const m=RITMO[tam.passo];if(tam.su&&m){tam.colpo[m-1]=0;suona("tamburo",tam.passo?.3:.45)}
 }
-const CALCETTO={x:284,p:"#ecbd98",c:"#17120f",m:"#3f9a6a",t:"calcetto"}; // al primo allenamento, accanto al custode: in pantaloncini, pronto per il riscaldamento
+const CALCETTO={x:284,p:"#ecbd98",c:"#17120f",m:"#2f6fd0",t:"calcetto"}; // al primo allenamento, accanto al custode: in pantaloncini, pronto per il riscaldamento
 const STAMPELLE={x:332,p:"#ecbd98",c:"#5a3a20",m:"#e08a3c",t:"stampelle"}; // a Limbiate: gamba ingessata e due stampelle, che alza quando si esulta
 const MARIO={x:234,p:"#e9b48c",c:"#3a2417",m:"#5b8fc9",t:"mario"},FABRIZIO={x:234,p:"#ecbd98",c:"#1b1a1f",m:"#d0342c",t:"fabrizio"},CHIARA={x:92,p:"#f0c6a4",c:"#f0cd68",m:"#2f7fd0",t:"chiara"}, // in "Sul serio" prende il posto di zia Erika: il tchoukball in Italia arriva da qui
  BAGNINO={x:234,p:"#c98d63",c:"#3a2417",m:"#d8402c",t:"bagnino",mare:"#d8402c"},gente=i=>L.segreto?BAGNANTI[i]:L.passa&&i===3?BAGNINO:L.mario&&i===3?MARIO:L.mario&&i===1?PORTICINE:L.pub===1&&i===1?THERMOS:L.pub===1&&i===4?OMBRELLO:L.fabrizio&&i===3?FABRIZIO:L.tamburi&&i===2?LETTORE:L.tamburi&&i>3?TAMBURINI[i]:L.chiave&&i===4?CHIAVE:L.panda&&i===4?PANDA:L.amb==="grassi"&&i===4?CALCETTO:L.amb==="limbiate"&&i===5?STAMPELLE:L.chris&&i===5?CHRIS:L.delain&&i===5?DELAIN:i===0&&li>=DURO?CHIARA:L.over?DOPO[i]:GENTE[i],
