@@ -161,7 +161,7 @@ const DURATA=60;
 const LIVELLI=[
  {n:"Primo allenamento",amb:"grassi",posto:"Palestra del Liceo Scientifico Statale\n\"G.B. Grassi\", Saronno",pub:0,f:"L'allenatore è colpito: «Domenica giochi». Poi scopri che siete in 7, contando lui.",d:"L'allenatore ti fa provare a tirare. In palestra ci siete tu, il custode e cinque cinesini. Ne colpisci uno e lui, per dispetto, lo sposta.",chi:["tu", "custode"],t:5,coni:[[0,3.1],[-.75,2.2],[.75,2.2],[-.75,4],[.75,4]],dif:[],vel:1.1},
  {n:"Serie B",palla:"verde",posto:"Palazzetto dello sport comunale\nLendinara",amb:"lendinara",maglia:"uva",pub:1,f:"Avete vinto! Fuori adesso piove, è buio e la domenica è quasi finita. Zia Erika chiede quando comincia la partita.",d:"Domenica mattina, fuori c'è il sole. Tu sei in palestra, per il tuo esordio. In tribuna ci sono tre persone, compresa zia Erika: è svizzera, sta a Forlì e crede sia pallamano. In campo uno solo sa difendere: evitalo.",chi:["tu", "zia"],t:8,dif:[[0,3.2,.5]],vel:1},
- {n:"Serie A",tamburi:1,palla:"verde",posto:"Palasport \"Roberto Banfi\"\nPalamadonna, Rovello Porro",amb:"banfi",maglia:"stelle",pub:3,f:"Campioni d'Italia! In tribuna c'è qualcuno: metà tifa, metà aspetta di capire se l'anno prossimo giocherà in un'altra squadra.",d:"Serie A! Lo dici in ufficio e ti chiedono quanto guadagni. In realtà paghi tu. C'è perfino un arbitro, e sembra sapere le regole.",chi:["tu", "arbitro"],t:7,lato:1,dif:[[0,3.1,.4]],vel:1.4},
+ {n:"Serie A",tamburi:1,squadre:1,palla:"verde",posto:"Palasport \"Roberto Banfi\"\nPalamadonna, Rovello Porro",amb:"banfi",maglia:"stelle",pub:12,f:"Campioni d'Italia! In tribuna c'è qualcuno: metà tifa, metà aspetta di capire se l'anno prossimo giocherà in un'altra squadra.",d:"Serie A! Lo dici in ufficio e ti chiedono quanto guadagni. In realtà paghi tu. C'è perfino un arbitro, e sembra sapere le regole.",chi:["tu", "arbitro"],t:7,lato:1,dif:[[0,3.1,.4]],vel:1.4},
  {n:"EWC",posto:"Schlossgymnasium Benrath\nDüsseldorf",amb:"benrath",maglia:"draghi",pub:6,f:"Avete vinto in Europa! In ufficio ti chiedono: «Cosa hai visitato?». Palestre. Poi chiama la nazionale: ti vogliono! Ci sono due infortunati.",d:"Si va in Europa! Dieci ore di pulmino e un solo autogrill. In campo sanno difendere in due.",chi:["amica", "tu", "amico"],t:6,lato:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.1},
  {n:"Torneo di Ginevra",naz:1,palla:"rossa",posto:"Centre sportif de la Queue-d'Arve\nGinevra",amb:"arve",maglia:"svizzera",pub:12,f:"Avete vinto a Ginevra! Zia Erika vi porta a vedere il lago. Dopo un'ora siete ancora nel parcheggio.",d:"Sei in nazionale! A Ginevra hanno inventato il tchoukball, e un panino costa come la trasferta. Zia Erika fa da guida: si è persa due volte. In campo sanno difendere in tre.",chi:["tu", "zia", "amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:.9},
  {n:"Mondiali",naz:1,oliva:1,delain:1,palla:"mondo",posto:"Giuseppe Bondi Arena\nFerrara",amb:"bondi",pub:18,maglia:"taipei",f:"Il calcio non faceva per te. Il basket nemmeno. Adesso avete vinto i Mondiali, e in ufficio ti chiedono: «Di cosa?».",d:"Finale mondiale: Italia con Chinese Taipei. E pensare che volevi solo provare. In campo sanno difendere tutti, e a ogni tiro si scambiano di posto. In tribuna c'è Delain, che parla solo in maiuscolo.",chi:["mister","amica","tu","delain"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.4],[0,2.2,.6],[.7,4.6,.4]],vel:.85,scambio:1}
@@ -175,7 +175,7 @@ const DURO=20,num=i=>i%DURO+1,DURI={
  24:{n:"Winy Christmas",posto:"Palestra del Liceo Scientifico \"Vercelli\"\nAsti",amb:"asti",maglia:"natale",natale:1,fabrizio:1,arbitro:false,pub:6,f:"Avete vinto il Winy Christmas! Il premio è una cassa di vino. A casa arriva solo la cassa.",d:"Torneo amatoriale di Natale ad Asti. Si chiama Winy Christmas, e non è un errore di battitura. In campo difendono in due, con la lucidità che resta. In tribuna c'è Fabrizio: barba, occhiali e vestito da Babbo Natale.",chi:["amica","tu","fabrizio"],t:7,lato:1,latoAngolo:1,dif:[[-.8,2.7,.3],[.8,3.6,.3]],vel:1.4},
  25:{n:"Serie A, giornata 2",palla:"verde",posto:"Palazzetto dello sport \"Giulio Visconti\"\nCaronno Pertusella",amb:"caronno",panda:1,maglia:"varese",arbitro:true,pub:6,f:"Avete vinto! In casa o in trasferta, non l'ha capito neanche chi segnava i punti. Adesso si va a giocare l'EWC in Austria: quella è trasferta di sicuro.",d:"Seconda giornata. Incontri il Varese Tchoukball, ma a Caronno Pertusella. Inizi a giocare di più, e a capire sempre meno chi è in casa e chi è fuori. In campo difendono in due, e corrono.",chi:["amica","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,2.7,.35],[.8,3.7,.35]],vel:1.6},
  26:{n:"EWC",posto:"Lions Dome\nTraiskirchen",termica:1,amb:"lions",maglia:"spalla",arbitro:true,pub:12,f:"Avete vinto in Austria! Di Vienna hai visto solo l'uscita dell'autostrada. Si torna a casa: ci sono i play-off.",d:"Coppa europea in Austria, al Lions Dome. In campo difendono in tre, e c'è uno che gioca con la termica lunga anche in spiaggia, forte ma un po' strano.",chi:["amica","tu","amico"],t:6,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.15},
- 27:{n:"Serie A, play-off",premia:["chiara","tu","mister"],pranzo:1,palla:"verde",posto:"Palazzetto dello sport\nGerenzano",amb:"gerenzano",maglia:"sole",arbitro:true,pub:12,f:"Campioni d'Italia! Chiara ti consegna lo scudetto: «Ho portato il tchoukball in Italia, adesso porto pure questo». Il pranzo si è freddato. Qualcuno propone già un torneo d'estate, di sera, sull'erba finta.",d:"Play-off, e se va bene anche la finale. Chi perde la guarda, e in panchina pensano già al pranzo. In campo difendono in tre.",chi:["amico","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.25},
+ 27:{n:"Serie A, play-off",premia:["chiara","tu","mister"],pranzo:1,squadre:1,palla:"verde",posto:"Palazzetto dello sport\nGerenzano",amb:"gerenzano",maglia:"sole",arbitro:true,pub:18,f:"Campioni d'Italia! Chiara ti consegna lo scudetto: «Ho portato il tchoukball in Italia, adesso porto pure questo». Il pranzo si è freddato. Qualcuno propone già un torneo d'estate, di sera, sull'erba finta.",d:"Play-off, e se va bene anche la finale. Chi perde la guarda, e in panchina pensano già al pranzo. In campo difendono in tre.",chi:["amico","tu","mister"],t:7,lato:1,latoAngolo:1,dif:[[-.8,4.2,.4],[0,2,.6],[.8,4.2,.4]],vel:1.25},
  28:{n:"Torneo sotto le Stelle",posto:"Centro sportivo comunale\nLimbiate",amb:"limbiate",maglia:"892",arbitro:false,pub:12,f:"Avete vinto sotto le stelle! In premio salamella, patatine e cento punture di zanzara. Mentre aspetti di lavarti, squilla il telefono: è la nazionale.",d:"Eccolo, il torneo d'estate. Le stelle sono in cielo: in campo ci siete voi. Difendono in tre: li hai già visti, ma non ricordi dove.",chi:["amica","tu","chiara"],t:5,lato:1,latoAngolo:1,dif:[[-.8,4.2,.45],[0,2,.65],[.8,4.2,.45]],vel:1.05},
  29:{n:"Mondiali",naz:2,chris:1,posto:"Kaohsiung",amb:"kaohsiung",chiara:1,oliva:2,maglia:"kaoh",arbitro:true,pub:18,f:"E pensare che volevi solo prendere il sole. A Kaohsiung ti chiedono l'autografo, ti chiamano \"the Devil\" ma comunque i tuoi parenti non hanno ancora capito che sport fai. Chiara dice solo: «Finalmente».",d:"Mondiali a Kaohsiung: Italia con Chinese Taipei, in casa dei più forti. Il palazzetto è pieno, e sono venuti tutti apposta per il tchoukball. In campo difendono in tre, e a ogni tiro si scambiano di posto. In tribuna c'è Chris, che ha da ridire su tutto.",chi:["mister","amica","tu","chris"],t:6,lato:1,latoAngolo:1,dif:[[-.7,4.6,.45],[0,2.2,.65],[.7,4.6,.45]],vel:1.15,scambio:1}
 };
@@ -1054,6 +1054,7 @@ function persona(s,i,l=1.3,seduto=false){
    for(const d of[-1,1]){cx.strokeStyle=babbo?"#b52a24":"#5a6b8c";cx.lineWidth=7.5;cx.beginPath();cx.moveTo(d*11,2);cx.lineTo(d*11,20/k);chinaStroke(cx,l);cx.fillStyle=babbo?"#24232a":"#efe9dd";cx.beginPath();cx.ellipse(d*12,24/k,6,3.2,0,0,7);chinaFill(cx,l);cx.fillStyle=babbo?"#c8332b":"#6b7da0";cx.beginPath();cx.ellipse(d*9.5,-2,7.5,6.5,d*.25,0,7);chinaFill(cx,l)}};
   // busto
   cx.fillStyle=s.m;cx.beginPath();cx.roundRect(-13,-33,26,35,10);chinaFill(cx,l);cx.fillStyle="#ffffff40";cx.beginPath();cx.ellipse(-6,-19,4,10,.15,0,7);cx.fill();cx.strokeStyle="#20242f80";cx.lineWidth=1;for(let h=0;h<4;h++)seg(cx,[5+h*1.6,-3-h],[9+h*.8,-15-h*2]);
+  if(s.sq)magliaTifo(s.sq,l);
   if(s.t==="mario"){cx.fillStyle="#fdfcf7";poly(cx,[[-7,-33],[0,-25],[-9,-26]]);chinaFill(cx,1);poly(cx,[[7,-33],[0,-25],[9,-26]]);chinaFill(cx,1);cx.strokeStyle="#d8402c";cx.lineWidth=2;seg(cx,[7,-20],[7,-13])}
   if(s.t==="camicia"){ // a Rimini: canotta turchese "l'ultima cena, Forlì NoStop, Tosca Bagno 64", con la tavolata e il gallo
    cx.save();cx.beginPath();cx.roundRect(-12.4,-32.4,24.8,33.8,9.4);cx.clip();
@@ -1117,7 +1118,7 @@ function persona(s,i,l=1.3,seduto=false){
    cx.save();cx.translate(0,-7.5);cx.fillStyle="#fdfcf7";cx.beginPath();cx.arc(0,0,8.6,0,7);chinaFill(cx,l);cx.clip();cx.fillStyle="#24262d";cx.strokeStyle="#24262d";cx.lineWidth=.9;
    for(let q=-1;q<5;q++){const a=q*Math.PI*.4-Math.PI/2,x=q<0?0:Math.cos(a)*8,y=q<0?0:Math.sin(a)*8;cx.beginPath();for(let w=0;w<5;w++){const u=w*Math.PI*.4-Math.PI/2+(q<0?0:Math.PI);cx.lineTo(x+Math.cos(u)*2.900,y+Math.sin(u)*2.900)}cx.closePath();cx.fill();if(q>=0)seg(cx,[Math.cos(a)*2.9,Math.sin(a)*2.9],[x,y])}cx.restore()}
   // braccia
-  const corte=s.italia||s.t==="porticine"||s.t==="ricambi"||s.t==="panda"||s.mare&&s.t!=="bagnino"&&s.t!=="camicia"; // maniche corte: con la nazionale e in spiaggia
+  const corte=s.italia||s.sq||s.t==="porticine"||s.t==="ricambi"||s.t==="panda"||s.mare&&s.t!=="bagnino"&&s.t!=="camicia"; // maniche corte: con la nazionale e in spiaggia
   cx.strokeStyle=s.t==="bagnino"||s.t==="camicia"||corte?s.p:s.m;cx.lineWidth=6.5;const mano=[];for(const d of[-1,1]){let ex=d*15,ey=-16,mx=d*9,my=-7;if(s.t==="lettore"){ex=d*15.4;ey=-15;mx=d*8.6;my=-13}else if(su&&s.t!=="tamburo"&&s.t!=="camicia"){ex=d*18;ey=-38;mx=d*(17+Math.sin(t*13+i)*3);my=-60}else if(giu>.15&&s.t!=="tamburo"){ex=d*19;ey=-38;mx=d*8;my=testa-4}else if(s.t==="ricambi"||s.t==="panda"||s.t==="camicia"||s.t==="ombrello"){ex=d*(17.4+3.6*corna);ey=-15-14*corna;mx=d*(17.6-4.4*corna);my=-3+(testa+.5)*corna}else if(s.t==="giornale"){mx=d*13;my=-20}else if(s.t==="tamburo"){const c=calm?1:Math.min(1,tam.colpo[d>0?1:0]*7);ex=d*17;ey=-17;mx=d*12;my=-16-7*Math.sin(Math.PI*Math.min(1,c))-(c<1?0:3)}else if(s.t==="thermos"){ex=d*17;ey=-17;mx=d*9;my=-14}else if(seduto){ex=d*17;ey=-15;mx=d*11;my=-6}
    if(seduto&&d>0&&su<=0&&guarda()){ex=18;ey=-19;mx=5;my=-27}
    cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(ex,ey);cx.lineTo(mx,my);chinaStroke(cx,l);if(corte){cx.save();cx.strokeStyle=s.m;cx.lineWidth=7.6;cx.beginPath();cx.moveTo(d*11,-27);cx.lineTo(d*11+(ex-d*11)*.8,-27+(ey+27)*.8);chinaStroke(cx,l);if(s.italia===2){const n=Math.hypot(ex-d*11,ey+27),ux=(ex-d*11)/n,uy=(ey+27)/n,B=u=>[d*11+(ex-d*11)*u,-27+(ey+27)*u],a=B(.02),b=B(.42),f=B(.98);cx.strokeStyle="#fdfcf7";cx.lineCap="butt";cx.lineWidth=2.4;seg(cx,a,b);cx.lineWidth=1.3;seg(cx,[f[0]-uy*3.4,f[1]+ux*3.4],[f[0]+uy*3.4,f[1]-ux*3.4])}cx.restore()}if(babbo){const n=Math.hypot(ex-mx,ey-my)||1,ux=(ex-mx)/n,uy=(ey-my)/n;cx.save();cx.strokeStyle="#fdfcf7";cx.lineWidth=8;cx.lineCap="butt";cx.beginPath();cx.moveTo(mx+ux*2,my+uy*2);cx.lineTo(mx+ux*5.5,my+uy*5.5);chinaStroke(cx,1);cx.restore()}mano.push([mx,my])}
@@ -1128,7 +1129,7 @@ function persona(s,i,l=1.3,seduto=false){
    for(const d of[1,-1]){const v=(x,y)=>[d*x,testa+y],q=(a,b,c,e)=>cx.quadraticCurveTo(...v(a,b),...v(c,e));
     if(d>0){q(12,-15,12.5,-6);q(16.5,-3,13.5,2);q(17.5,6,14,10.5);q(16.5,16,10,17);q(6,17,5,12)}else{cx.lineTo(...v(5,12));q(6,17,10,17);q(16.5,16,14,10.5);q(17.5,6,13.5,2);q(16.5,-3,12.5,-6);q(12,-15,0,-14)}}
    cx.closePath();chinaFill(cx,l)}
-  if(s.t==="chiara"||s.t==="thermos"){ // capelli lisci, fino alle spalle
+  if(s.t==="chiara"||s.t==="thermos"||s.t==="lisci"){ // capelli lisci, fino alle spalle
    cx.fillStyle=s.c;cx.beginPath();cx.moveTo(0,testa-13.5);for(const d of[1,-1]){if(d>0){cx.bezierCurveTo(14,testa-13,13,testa,14,testa+15);cx.quadraticCurveTo(9,testa+18,5,testa+13)}else{cx.lineTo(-5,testa+13);cx.quadraticCurveTo(-9,testa+18,-14,testa+15);cx.bezierCurveTo(-13,testa,-14,testa-13,0,testa-13.5)}}cx.closePath();chinaFill(cx,l)}
   cx.fillStyle=s.p;cx.beginPath();cx.rect(s.largo?-4.8:-3.5,-36,s.largo?9.6:7,7);chinaFill(cx,l);cx.beginPath();cx.ellipse(0,testa,9.5,10.5,0,0,7);chinaFill(cx,l);
   cx.fillStyle=s.c;cx.beginPath();
@@ -1139,7 +1140,7 @@ function persona(s,i,l=1.3,seduto=false){
   }else if(s.t==="chiara"){cx.arc(0,testa-2,10.8,Math.PI*.98,.02);cx.quadraticCurveTo(8,testa-5,3,testa-9);cx.quadraticCurveTo(-3,testa-4,-10.6,testa-1);chinaFill(cx,l);
    cx.fillStyle="#fdfcf7";poly(cx,[[-6,-33],[6,-33],[0,-27]]);chinaFill(cx,1); // tuta azzurra con il fischietto
    cx.strokeStyle="#c5382f";cx.lineWidth=1.4;seg(cx,[-5,-32],[0,-21]);seg(cx,[5,-32],[0,-21]);cx.fillStyle="#f3cf4a";cx.beginPath();cx.arc(0,-19,2.7,0,7);chinaFill(cx,1);
-  }else if(s.t==="thermos"){cx.arc(0,testa-2,10.8,Math.PI*.98,.02);cx.quadraticCurveTo(8,testa-5,-2,testa-9);cx.quadraticCurveTo(-6,testa-4,-10.6,testa-1);chinaFill(cx,l);
+  }else if(s.t==="thermos"||s.t==="lisci"){cx.arc(0,testa-2,10.8,Math.PI*.98,.02);cx.quadraticCurveTo(8,testa-5,-2,testa-9);cx.quadraticCurveTo(-6,testa-4,-10.6,testa-1);chinaFill(cx,l);
   }else if(s.t==="porticine"){ // biondi e spettinati
    cx.moveTo(-10.3,testa+2);cx.quadraticCurveTo(-13,testa-5,-11,testa-9.5);cx.lineTo(-13,testa-12);cx.lineTo(-8.6,testa-12.6);cx.lineTo(-8.4,testa-16);cx.lineTo(-4,testa-14.6);cx.lineTo(-1,testa-18);cx.lineTo(2,testa-14.800);cx.lineTo(6.6,testa-16.4);cx.lineTo(7.6,testa-12.6);cx.lineTo(12.2,testa-11.4);cx.lineTo(11,testa-8);cx.quadraticCurveTo(12.6,testa-4,10.3,testa+2);
    cx.lineTo(8.6,testa-4.6);cx.lineTo(5.4,testa-3.2);cx.lineTo(3,testa-6);cx.lineTo(-.6,testa-3);cx.lineTo(-3.4,testa-6);cx.lineTo(-7,testa-3);cx.lineTo(-8.8,testa-4.8);cx.closePath();chinaFill(cx,l);
@@ -1202,14 +1203,22 @@ if(seduto&&su<=0&&guarda()){cx.fillStyle="#fffdf6";cx.beginPath();cx.arc(10,-25,
 }
 // tribuna alle spalle delle panche: figure già disegnate una volta, in tre umori
 const FOLLA=[["#f0c3a0","#8d5a2b","#d9695a",""],["#8a5a3c","#17110e","#efc765","sciarpa"],["#e2ab84","#3a2417","#6f9fd4",""],["#f3c9a6","#d9a441","#93a58a","nonna"],["#c98d63","#241a16","#a58ac9","sciarpa"],["#f0c3a0","#b9793a","#6fb0a5",""],["#6e452c","#14100e","#dd8a5f",""]].map(([p,c,m,t])=>({x:0,p,c,m,t}));
-let sagome=null;
+// in Serie A a Rovello e ai play-off di Gerenzano, dietro, c'è chi è venuto con la maglia della propria squadra (senza numero): Lendinara, Saronno, Brembate, Caronno e Rovello, o Gerenzano quando in campo c'è Rovello
+const MAGLIE_TIFO={uva:"#fdfcf7",saronno:"#fdfcf7",varese:"#d3203a",stelle:"#14151b",blu:"#2b3fa0",sole:"#f7e233"},SQUADRE=[["#f0c3a0","#8d5a2b","uva",""],["#8a5a3c","#17110e","saronno",""],["#f3c9a6","#d9a441","varese","lisci"],["#e2ab84","#3a2417","stelle",""],["#f0c3a0","#b9793a","blu","lisci"],["#c98d63","#241a16","uva","lisci"],["#f3c9a6","#b9bcc2","saronno",""],["#6e452c","#14100e","varese",""],["#f0c3a0","#a5512c","stelle","lisci"],["#e2ab84","#241a16","blu",""]]
+ .map(([p,c,sq,t])=>({x:0,p,c,sq,t,m:MAGLIE_TIFO[sq]})),
+ SQUADRE_ROVELLO=SQUADRE.map(p=>p.sq==="stelle"?{...p,sq:"sole",m:MAGLIE_TIFO.sole}:p);
+const dietro=()=>L.squadre?L.maglia==="stelle"?SQUADRE_ROVELLO:SQUADRE:FOLLA;
+function magliaTifo(sq,l){ // la stessa maglia di chi gioca, sul busto di chi guarda
+ cx.save();cx.translate(0,27.8);cx.scale(.65,.76);({uva:magliaUva,saronno:magliaSaronno,varese:magliaVarese,stelle:magliaStelle,blu:magliaBlu,sole:magliaSole})[sq](l*1.4);cx.restore();
+}
+let sagome=null,sagomeDi=null;
 function faiFolla(){
- const q=S*dpr*.86,vero=cx,t0=tifo,v0=voce;voce=null;
- try{sagome=[0,.5,-.8].map(u=>FOLLA.map((s,i)=>{const c=document.createElement("canvas");c.width=Math.ceil(64*q);c.height=Math.ceil(104*q);cx=c.getContext("2d");cx.setTransform(q,0,0,q,32*q,-506*q);tifo=u;persona(s,i,1.3);return c}))}
+ sagomeDi=dietro();const q=S*dpr*.86,vero=cx,t0=tifo,v0=voce;voce=null;
+ try{sagome=[0,.5,-.8].map(u=>sagomeDi.map((s,i)=>{const c=document.createElement("canvas");c.width=Math.ceil(64*q);c.height=Math.ceil(104*q);cx=c.getContext("2d");cx.setTransform(q,0,0,q,32*q,-506*q);tifo=u;persona(s,i,1.3);return c}))}
  finally{cx=vero;tifo=t0;voce=v0}
 }
 function tribuna(base){
- const file=Math.max(0,Math.ceil((L.pub-6)/6));if(!file)return;if(!sagome)faiFolla();
+ const file=Math.max(0,Math.ceil((L.pub-6)/6));if(!file)return;if(!sagome||sagomeDi!==dietro())faiFolla();
  const piena=file>1,x0=piena?-OX/S-30:-20,x1=piena?W+OX/S+30:W+20,u=sagome[tifo>.05?1:tifo<-.15?2:0];
  for(let r=file;r>=0;r--){
   const y=base+22-r*22;
@@ -1217,7 +1226,7 @@ function tribuna(base){
   for(const v of[-1,1])for(let i=0;;i++){
    if(!r&&!piena)break;if(!r&&i<3)continue; // la prima fila sono i sei di sempre
    const x=v<0?120-i*45-(r%2)*22:300+i*45+(r%2)*22;if(x<x0||x>x1)break;
-   const n=(i*3+r*2+(v>0?4:0))%FOLLA.length,h=calm||tifo<=0?0:Math.abs(Math.sin(clock*11+i*1.7+r))*tifo*8+ola(x)*12,c=(ola(x)>.3?sagome[1]:u)[n];cx.drawImage(c,x-27.5,y-98*.86-h,55,c.height/(S*dpr));
+   const n=(i*3+r*2+(v>0?4:0))%sagomeDi.length,h=calm||tifo<=0?0:Math.abs(Math.sin(clock*11+i*1.7+r))*tifo*8+ola(x)*12,c=(ola(x)>.3?sagome[1]:u)[n];cx.drawImage(c,x-27.5,y-98*.86-h,55,c.height/(S*dpr));
   }
  }
 }

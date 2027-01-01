@@ -141,6 +141,7 @@ mandando il link. Il gioco resta tutto in index.html e funziona anche senza ques
 - Lendinara, pubblico: con Zia Erika ci sono una persona con i capelli rossi lisci, il thermos e la coperta a quadri (seduta, «Fa più caldo fuori.») e una con i capelli grigi corti, gli occhiali, l'impermeabile verde e l'ombrello chiuso («Io aspetto che smetta.», solo negli ultimi secondi: la mattina c'era il sole).
 - Oratorio, pubblico: sulla panchina a sinistra (Mario è a destra) un ragazzo che aspetta di giocare a porticine: capelli biondi spettinati, maglietta rossa con la riga bianca, pallone da calcio sulle ginocchia («Ma le porticine quando tornano?»).
 - Queste tre frasi (`DI_PASSAGGIO`) escono al massimo una volta a partita; il resto lo dicono Zia Erika e Mario. Al primo allenamento resta solo il custode: niente pubblico in più.
+- Serie A a Rovello e play-off a Gerenzano (`squadre:1`): nelle file dietro il pubblico ha le maglie delle altre squadre italiane del gioco, senza numero (`SQUADRE`): Lendinara, Saronno, Brembate, Caronno, più Gerenzano a Rovello e Rovello a Gerenzano. Mai la maglia di chi è in campo.
 
 ## Decisioni già prese (non riproporre)
 - No a: avviso "Gira il telefono", gioco senza rete, "Ti hanno superato", nota sulla privacy, pulsante per i contatti, classifica online per livello,
