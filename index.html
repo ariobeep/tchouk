@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.227"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.228"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1035,7 +1035,7 @@ function tamburella(dt){
 }
 const CALCETTO={x:284,p:"#ecbd98",c:"#17120f",m:"#2f6fd0",t:"calcetto"}; // al primo allenamento, accanto al custode: in pantaloncini, pronto per il riscaldamento
 // al precampionato di Saronno: chi si fa intervistare, con la maglia della squadra di casa, e chi riprende con la telecamera in spalla (non dicono le frasi del pubblico)
-const INTERVISTA={4:{x:284,p:"#ecbd98",c:"#3a2417",m:"#fdfcf7",t:"intervista",sq:"casa"},5:{x:332,p:"#c98d63",c:"#241a16",m:"#5c6470",t:"telecamera"}};
+const INTERVISTA={4:{x:284,p:"#ecbd98",c:"#35241d",m:"#fdfcf7",t:"intervista",sq:"casa"},5:{x:332,p:"#c98d63",c:"#241a16",m:"#5c6470",t:"telecamera"}};
 const STAMPELLE={x:332,p:"#ecbd98",c:"#5a3a20",m:"#e08a3c",t:"stampelle"}; // a Limbiate: gamba ingessata e due stampelle, che alza quando si esulta
 const MARIO={x:234,p:"#e9b48c",c:"#3a2417",m:"#5b8fc9",t:"mario"},FABRIZIO={x:234,p:"#ecbd98",c:"#1b1a1f",m:"#d0342c",t:"fabrizio"},CHIARA={x:92,p:"#f0c6a4",c:"#f0cd68",m:"#2f7fd0",t:"chiara"}, // in "Sul serio" prende il posto di zia Erika: il tchoukball in Italia arriva da qui
  BAGNINO={x:234,p:"#c98d63",c:"#3a2417",m:"#d8402c",t:"bagnino",mare:"#d8402c"},gente=i=>L.segreto?BAGNANTI[i]:L.passa&&i===3?BAGNINO:L.mario&&i===3?MARIO:L.mario&&i===1?PORTICINE:L.pub===1&&i===1?THERMOS:L.pub===1&&i===4?OMBRELLO:L.fabrizio&&i===3?FABRIZIO:L.tamburi&&i===2?LETTORE:L.tamburi&&i>3?TAMBURINI[i]:L.chiave&&i===4?CHIAVE:L.panda&&i===4?PANDA:L.amb==="grassi"&&i===4?CALCETTO:L.amb==="dozio"&&i>3?INTERVISTA[i]:L.amb==="limbiate"&&i===5?STAMPELLE:L.chris&&i===5?CHRIS:L.delain&&i===5?DELAIN:i===0&&li>=DURO?CHIARA:L.over?DOPO[i]:GENTE[i],
@@ -1164,6 +1164,10 @@ function persona(s,i,l=1.3,seduto=false){
    cx.moveTo(-10.4,testa+2);cx.quadraticCurveTo(-13.2,testa-4,-11.6,testa-8.4);cx.lineTo(-12.4,testa-10.4);cx.quadraticCurveTo(-10,testa-12.6,-8,testa-13.4);cx.lineTo(-7.8,testa-15.6);cx.quadraticCurveTo(-5.2,testa-15.4,-3.8,testa-15.4);cx.lineTo(-2.6,testa-18.4);cx.quadraticCurveTo(-1.4,testa-16.6,.4,testa-16);cx.lineTo(3,testa-17.2);cx.lineTo(4.2,testa-15);cx.quadraticCurveTo(7,testa-15,8,testa-13);cx.lineTo(10.4,testa-12.4);cx.quadraticCurveTo(11.6,testa-9.4,11.8,testa-7);cx.quadraticCurveTo(12.8,testa-3,10.4,testa+2);
    cx.quadraticCurveTo(10,testa-3,8.6,testa-5);cx.lineTo(6.4,testa-3.4);cx.lineTo(4.4,testa-6);cx.lineTo(1.4,testa-3.6);cx.lineTo(-.6,testa-6.2);cx.lineTo(-3.6,testa-3.6);cx.lineTo(-5.4,testa-6);cx.lineTo(-8.2,testa-3.8);cx.quadraticCurveTo(-9.8,testa-2,-10.4,testa+2);cx.closePath();chinaFill(cx,l);
    cx.strokeStyle="#6a4a39";cx.lineWidth=.9;for(const [a,b,c,e,g,h] of[[-8.6,-7.6,-7.4,-11,-4.6,-12.6],[-2.6,-8,-2.4,-11.6,-.6,-13.8],[2.6,-7.8,3.8,-11,3.4,-13],[7.6,-7,8.4,-9.4,7.4,-11.2]]){cx.beginPath();cx.moveTo(a,testa+b);cx.quadraticCurveTo(c,testa+e,g,testa+h);cx.stroke()}
+  }else if(s.t==="intervista"){ // castano scuro, mossi, folti e spettinati, con i ciuffi in su (dalla foto)
+   const q=(a,b,c,e)=>cx.quadraticCurveTo(a,testa+b,c,testa+e);cx.moveTo(-10,testa+2.5);q(-14,1.5,-12.6,-2);q(-15.4,-4.4,-12.8,-7);q(-14.6,-10.6,-10.8,-11.4);q(-10.6,-15,-6.8,-14.2);q(-6.6,-18.4,-3.6,-17.6);q(-3.4,-15.8,-1.8,-15.6);q(.6,-18,3,-16);q(4.6,-16.4,4.8,-19.6);q(7.8,-17.4,7,-14.2);q(11,-14.4,11,-10.6);q(14.8,-9.4,13,-6);q(15.4,-3.2,12.6,-1.2);q(13.6,1.6,10,2.5);
+   q(10.4,-2,8.4,-4.4);q(6.6,-2.6,5.2,-5.2);q(3.6,-2,1.2,-3.8);q(.2,-5.6,-1,-5.4);q(-2.6,-2.2,-5,-4.4);q(-6.6,-3,-8,-4.6);q(-10.2,-2,-10,2.5);cx.closePath();chinaFill(cx,l);
+   cx.strokeStyle="#6b4b3b";cx.lineWidth=1;for(const [a,b,c,e,g,h] of[[-9.6,-4.6,-11.4,-7.4,-8.6,-9.4],[-5.6,-7,-7.6,-10.4,-4,-13],[-.8,-8,-2.2,-11.4,1,-13],[4,-7.4,2.8,-10.8,5.8,-13.4],[8.6,-5.400,7.4,-8.4,9.6,-10.4]]){cx.beginPath();cx.moveTo(a,testa+b);q(c,e,g,h);cx.stroke()}
   }else if(s.t==="rasato"){cx.ellipse(0,testa,8.9,9.9,0,Math.PI*1.08,-.25);cx.quadraticCurveTo(0,testa-6.5,-8.6,testa-2.4);cx.fillStyle="#3a241738";cx.fill() // solo l'ombra dei capelli
   }else{cx.arc(0,testa-2,10.4,Math.PI*1.02,-.06);cx.quadraticCurveTo(0,testa-6,-10,testa-2);chinaFill(cx,l)}
   if(s.t==="nonna"){cx.beginPath();cx.arc(0,testa-13,5.5,0,7);chinaFill(cx,l)}
