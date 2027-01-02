@@ -40,7 +40,7 @@
   i punteggi vecchi non sarebbero più confrontabili. L'anteprima di prova invece tiene i punteggi solo sul dispositivo.
 - Se cambia classifica.gs va ricopiato in Apps Script e ripubblicato: Gestisci deployment, matita, Nuova versione
   (così l'indirizzo resta lo stesso).
-- Nel foglio: nome, punti, livello, data e codice; più due schede di soli totali, senza nomi né codici: "Partite" (`conta` nel gioco, `segna` nello script: aperture, carriere iniziate e partite a Rimini, al giorno) e "Livelli" (`segnaLivello`: quante volte ogni livello è stato giocato e superato). Si conta al primo tiro. Se cambiano nomi o ordine dei livelli, cambiarli anche in classifica.gs. Il tempo di gioco non si raccoglie.
+- Nel foglio: nome, punti, livello, data e codice; più due schede di soli totali, senza nomi né codici: "Partite" (`conta` nel gioco, `segna` nello script: aperture, carriere iniziate e partite a Rimini, al giorno) e "Livelli" (`segnaLivello`: tentativi, superato, perso e interrotto finché quel telefono non supera il livello la prima volta, "tchouk-superati"; dopo conta solo "Rifatto"). `SCRIPT` in classifica.gs va alzato a ogni modifica: la risposta dell'indirizzo dice quale script è attivo. Si conta al primo tiro. Se cambiano nomi o ordine dei livelli, cambiarli anche in classifica.gs. Il tempo di gioco non si raccoglie.
 
 ## Testi
 - Corti e ironici, da sport minore.

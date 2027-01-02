@@ -1,5 +1,6 @@
 // Classifica di TCHOUK ("Per sport", "Sul serio" e Rimini). Incolla tutto in Estensioni > Apps Script del tuo foglio Google.
 const SCHEDE = { carriera: "Classifica", serio: "Sul serio", rimini: "Rimini" }; // le schede si creano da sole
+const SCRIPT = 4; // alzarlo a ogni modifica di questo file: aprendo l'indirizzo si vede quale script è attivo
 const QUANTI = 50; // quanti nomi si vedono
 const CONTEGGI = ["aperture", "carriera", "serio", "rimini"]; // le colonne della scheda "Partite", dopo il giorno
 const TITOLI = ["Giorno", "Aperture", "Carriere Per sport", "Carriere Sul serio", "Rimini", "In tutto"];
@@ -15,7 +16,7 @@ const INTERE = ["cazo", "cazi", "culo", "culi", "figa", "fica", "minchia", "minc
 
 function doGet(e) {
   const gara = quale(e && e.parameter && e.parameter.gara);
-  return rispondi({ ok: true, gara: gara, top: migliori(foglio(gara)) });
+  return rispondi({ ok: true, script: SCRIPT, gara: gara, top: migliori(foglio(gara)) });
 }
 
 function doPost(e) {
@@ -23,7 +24,7 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
     const d = JSON.parse(e.postData.contents);
-    if (d.conta === "giocato" || d.conta === "superato") return rispondi({ ok: segnaLivello(d.livello, d.conta) });
+    if (ESITI.hasOwnProperty(d.conta)) return rispondi({ ok: segnaLivello(d.livello, d.conta) });
     if (d.conta) return rispondi({ ok: segna(String(d.conta)) });
     const nome = String(d.nome || "").replace(/[^\p{L}\p{N} _.!-]/gu, "").replace(/^[-\s.]+/, "").trim().slice(0, 14);
     const punti = Number(d.punti), livello = Number(d.livello);
@@ -61,22 +62,30 @@ function doPost(e) {
   }
 }
 
-// Scheda "Livelli": quante volte ogni livello è stato giocato e superato, senza nomi né codici
+// Scheda "Livelli": com'è andato ogni livello, senza nomi né codici. Tentativi, superato e perso contano solo finché
+// su quel telefono il livello non è mai stato superato: dopo, ogni volta conta solo come "rifatto"
+const COLONNE = ["Carriera", "Livello", "Tentativi", "Superato", "Perso", "Interrotto", "Riuscita", "Rifatto"];
+const ESITI = { tentativo: 2, vinto: 3, perso: 4, rifatto: 7 }; // in quale colonna si conta
 function segnaLivello(n, cosa) {
   const l = Number.isInteger(n) && LIVELLI[n];
   if (!l) return false;
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let f = ss.getSheetByName("Livelli");
-  if (!f) {
-    f = ss.insertSheet("Livelli");
+  const f = ss.getSheetByName("Livelli") || ss.insertSheet("Livelli");
+  let righe = f.getDataRange().getValues();
+  if (righe[0][2] !== COLONNE[2]) { // scheda nuova, o con le colonne di prima: si riparte da zero
     const ordine = [0, 1, 2, 3, 4, 5, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 40];
-    f.getRange(1, 1, ordine.length + 1, 5).setValues([["Carriera", "Livello", "Giocato", "Superato", "Riuscita"]].concat(ordine.map(i => [LIVELLI[i][0], LIVELLI[i][1], 0, 0, ""])));
+    righe = [COLONNE].concat(ordine.map(i => [LIVELLI[i][0], LIVELLI[i][1], 0, 0, 0, 0, "", 0]));
+    f.getRange(1, 1, righe.length, 8).setValues(righe);
   }
-  const righe = f.getDataRange().getValues();
   let r = righe.findIndex((q, i) => i > 0 && q[0] === l[0] && q[1] === l[1]);
   if (r < 0) r = righe.length;
-  const q = righe[r] || [], g = (Number(q[2]) || 0) + (cosa === "giocato" ? 1 : 0), s = (Number(q[3]) || 0) + (cosa === "superato" ? 1 : 0);
-  f.getRange(r + 1, 1, 1, 5).setValues([[l[0], l[1], g, s, g ? Math.round(s / g * 100) + "%" : ""]]);
+  const q = (righe[r] || []).slice(0, 8);
+  for (let i = 2; i < 8; i++) q[i] = Number(q[i]) || 0;
+  q[0] = l[0]; q[1] = l[1];
+  q[ESITI[cosa]]++;
+  q[5] = Math.max(0, q[2] - q[3] - q[4]); // interrotto: né superato né perso
+  q[6] = q[3] + q[4] ? Math.round(q[3] / (q[3] + q[4]) * 100) + "%" : "";
+  f.getRange(r + 1, 1, 1, 8).setValues([q]);
   SpreadsheetApp.flush();
   return true;
 }
