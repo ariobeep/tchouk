@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.232"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.233"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1932,6 +1932,7 @@ function pallaIron(r,dove,z){
 const PALLE={rossa:pallaRossa,verde:pallaVerde,mondo:pallaMondo,iron:pallaIron}; // le altre partite usano quella blu a fiori gialli
 function palla(b){
  const [x,y,k]=P(b.x,b.y,b.z),r=BR*k,[u,v,w]=b.o;
+ if(k<=0)return; // è passata dietro chi guarda
  cx.save();cx.translate(x,y);
  if(b.sq>.01){const q=b.sq*b.sf;cx.rotate(b.sa);cx.scale(1-q,1+q*.5);cx.rotate(-b.sa)} // si schiaccia nell'urto
  cx.fillStyle=INK;cx.beginPath();cx.arc(0,0,r+1.2,0,7);cx.fill();cx.fillStyle="#3a479c";cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();cx.clip();
@@ -1948,7 +1949,7 @@ const creaLuce=(()=>{const c=document.createElement("canvas"),n=128,q=n/2;c.widt
  let s=g.createRadialGradient(q*.7,q*.55,q*.1,q*.9,q*.85,q*1.2);s.addColorStop(0,"#ffffff55");s.addColorStop(.4,"#ffffff00");s.addColorStop(.75,"#1b234038");s.addColorStop(1,"#0c1024a8");g.fillStyle=s;g.fillRect(0,0,n,n);
  g.fillStyle="#ffffff80";g.beginPath();g.ellipse(q*.62,q*.46,q*.19,q*.1,-.6,0,7);g.fill();return c});let LUCE=creaLuce();
 function ombra(p,rx,ry,a){ // velatura con qualche tratto di matita
- if(a<=0)return;const X=rx*p[2],Y=ry*p[2];cx.save();cx.globalAlpha=a*.75;cx.fillStyle="#5d5f7e";cx.beginPath();cx.ellipse(p[0],p[1],X,Y,0,0,7);cx.fill();cx.globalAlpha=a;cx.strokeStyle=INK;cx.lineWidth=.9;cx.beginPath();
+ if(a<=0||p[2]<=0)return;const X=rx*p[2],Y=ry*p[2];cx.save();cx.globalAlpha=a*.75;cx.fillStyle="#5d5f7e";cx.beginPath();cx.ellipse(p[0],p[1],X,Y,0,0,7);cx.fill();cx.globalAlpha=a;cx.strokeStyle=INK;cx.lineWidth=.9;cx.beginPath();
  for(let i=-2;i<=3;i++){const u=i/3.4,h=Y*Math.sqrt(1-u*u);cx.moveTo(p[0]+u*X-h*.6,p[1]+h*.8);cx.lineTo(p[0]+u*X+h*.6,p[1]-h*.8)}cx.stroke();cx.restore();
 }
 function scritta(s,x,y,z,c){cx.textAlign="center";cx.font='400 '+z+'px '+LOGO;cx.lineWidth=6;cx.lineJoin="round";cx.strokeStyle="#fffdf6";cx.strokeText(s,x,y);cx.fillStyle=c;cx.fillText(s,x,y)}
