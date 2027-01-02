@@ -16,7 +16,7 @@ const URL_CLASSIFICA = "https://script.google.com/macros/s/AKfycbyswO0bGqohNDhh7
 // ▼▼▼ E QUI L'INDIRIZZO DELLA PAGINA DOVE SI GIOCA (per ora puoi lasciarlo vuoto: serve solo al pulsante "Fallo sapere a tutti", adesso spento) ▼▼▼
 const URL_GIOCO = "";
 // ▲▲▲ Non serve cambiare altro ▲▲▲
-const VERSIONE = "2.233"; // si legge in fondo a "Come si gioca"
+const VERSIONE = "2.234"; // si legge in fondo a "Come si gioca"
 const CONDIVIDI = false; // true: a fine partita torna il pulsante "Fallo sapere a tutti"
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -1660,7 +1660,7 @@ function analizzaSwipe(p,minDy=30){
 function tira(ratio,v,dyLen=180){
  if(!ready||mode!=="play")return;
  if(L.segreto){ratio+=barcolla()+(Math.random()-.5)*.07*sbornia;tiriMare++}
- const b=ready;ready=null;tries++;if(!contata){contata=true;conta(L.segreto?"rimini":modo().gara)}
+ const b=ready;ready=null;tries++;if(!contata){contata=true;if(L.segreto)conta("rimini");else{if(nuovaCarriera)conta(modo().gara);nuovaCarriera=false;conta("giocato",li)}}
  const p=Math.max(-1.6,Math.min(1.6,Math.log2(v/VREF)));
  // altezza variabile sul pannello: tiri lunghi/forti più tesi e bassi, tiri corti/dolci più alti a campanile
  const dyNorm=Math.max(-1,Math.min(1,(dyLen-180)/130));
@@ -2591,9 +2591,9 @@ let overAperto=PROVA||!!mem.get("tchouk-over",0);const apriOver=()=>{audio();run
 const sblocca=i=>{if(i===OVER)return;if(i>=DURO&&ultimo(i)&&!overAperto){overAperto=true;mem.set("tchouk-over",1)}const m=modo(i),n=Math.min(m.liv.length,num(i)+1);if(n>m.aperti){m.aperti=n;mem.set(m.max,n)}}; // superato i, si apre il successivo
 const online=()=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(URL_CLASSIFICA.trim());
 const GARA=g=>g==="mare"?"rimini":MODI[g].gara;
-// nel foglio, scheda "Partite": quante aperture e quante partite al giorno, senza nomi né codici. Una partita conta al primo tiro
-let contata=false;
-function conta(cosa){if(online())try{fetch(URL_CLASSIFICA.trim(),{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({conta:cosa})}).catch(()=>{})}catch(_){}}
+// nel foglio, senza nomi né codici: scheda "Partite" (aperture, carriere iniziate e partite a Rimini, al giorno) e scheda "Livelli" (giocati e superati). Si conta al primo tiro
+let contata=false,nuovaCarriera=false;
+function conta(cosa,livello){if(online())try{fetch(URL_CLASSIFICA.trim(),{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({conta:cosa,livello})}).catch(()=>{})}catch(_){}}
 conta("aperture");
 async function chiama(dati,g){
  const c=new AbortController(),to=setTimeout(()=>c.abort(),20000);
@@ -2839,7 +2839,7 @@ const conto=()=>L.passa?"Tutti con i tiri.":(tot-totInizio-bonus)+" con i tiri"+
 function fineLivello(){
  balls=[];if(L.segreto){fineMare();return}
  if(pts>=L.t){
-  sblocca(li);segnaRecord();
+  sblocca(li);segnaRecord();conta("superato",li);
   if(L.over||ultimo(li))campione();
   else{mode="intro";schermo();testata("Livello superato!");el("p","posto",L.n);vignetta(L.premia||L.chi,false,L.naz,!!L.premia);el("p","",L.f);el("p","compito",punti(tot-totInizio)+(nuovoRecord?": nuovo record!":""));el("p","",conto()+" Totale: "+tot+".");btn("Prossimo livello",()=>intro(li+1),true).focus()}
  }else fine();
@@ -2855,7 +2855,7 @@ const carriera=(m=modo())=>{tries=0;storia(m)};
 // la carriera si salva all'inizio di ogni livello, dal secondo in poi: chi chiude il gioco riparte da lì con i suoi punti
 const salvata=(m=modo())=>{const q=mem.get(m.salva,null);return q&&Number.isInteger(q.li)&&q.li>m.da&&q.li<m.da+m.liv.length&&Number.isInteger(q.tot)&&q.tot>=0?q:null};
 const riprendiCarriera=(m=modo())=>{const q=salvata(m);if(!q)return carriera(m);runCompleta=true;ripresa=null;tot=q.tot;tries=5;intro(q.li)};
-const daCapo=(m=modo())=>{runCompleta=true;ripresa=null;tot=0;intro(m.da)};
+const daCapo=(m=modo())=>{nuovaCarriera=runCompleta=true;ripresa=null;tot=0;intro(m.da)};
 const SPENTA="Questa classifica non è ancora attiva: va aggiornato lo script nel foglio Google.";
 function modulo(mare,dopo){ // salvataggio in classifica (solo per partite iniziate da Livello 1, oppure i punti di Rimini)
  const g=mare?"mare":modo().k,dati={nome:"",punti:mare?pts:tot,livello:mare?0:num(li)};

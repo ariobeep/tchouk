@@ -2,6 +2,12 @@
 const SCHEDE = { carriera: "Classifica", serio: "Sul serio", rimini: "Rimini" }; // le schede si creano da sole
 const QUANTI = 50; // quanti nomi si vedono
 const CONTEGGI = ["aperture", "carriera", "serio", "rimini"]; // le colonne della scheda "Partite", dopo il giorno
+const TITOLI = ["Giorno", "Aperture", "Carriere Per sport", "Carriere Sul serio", "Rimini", "In tutto"];
+const PER_SPORT = ["Primo allenamento", "Serie B", "Serie A", "EWC", "Torneo di Ginevra", "Mondiali"];
+const SUL_SERIO = ["Dimostrazione di tchoukball", "Oratorio", "Torneo precampionato", "Serie A, giornata 1", "Winy Christmas", "Serie A, giornata 2", "EWC", "Serie A, play-off", "Torneo sotto le Stelle", "Mondiali"];
+const LIVELLI = { 40: ["Livello segreto", "Europei Over 40"] }; // il numero interno del gioco: 0-5, 20-29 e 40
+PER_SPORT.forEach((n, i) => LIVELLI[i] = ["Per sport", (i + 1) + ". " + n]);
+SUL_SERIO.forEach((n, i) => LIVELLI[20 + i] = ["Sul serio", (i + 1) + ". " + n]);
 const AGGIUNTE = "Parole vietate"; // scheda dove puoi aggiungere altre parole, una per riga
 // Nomi non ammessi, scritti senza accenti e senza lettere doppie
 const DENTRO = ["stronz", "merd", "coglion", "fancul", "putan", "froci", "richion", "culaton", "bastard", "pompin", "cazon", "cazat", "porcodio", "diocane", "dioporco", "porcamadon", "madonaput", "hitler", "musolini", "fuck", "bitch", "ashole"]; // anche in mezzo a una parola
@@ -17,6 +23,7 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
     const d = JSON.parse(e.postData.contents);
+    if (d.conta === "giocato" || d.conta === "superato") return rispondi({ ok: segnaLivello(d.livello, d.conta) });
     if (d.conta) return rispondi({ ok: segna(String(d.conta)) });
     const nome = String(d.nome || "").replace(/[^\p{L}\p{N} _.!-]/gu, "").replace(/^[-\s.]+/, "").trim().slice(0, 14);
     const punti = Number(d.punti), livello = Number(d.livello);
@@ -54,7 +61,27 @@ function doPost(e) {
   }
 }
 
-// Scheda "Partite": una riga al giorno con i totali, senza nomi né codici
+// Scheda "Livelli": quante volte ogni livello è stato giocato e superato, senza nomi né codici
+function segnaLivello(n, cosa) {
+  const l = Number.isInteger(n) && LIVELLI[n];
+  if (!l) return false;
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let f = ss.getSheetByName("Livelli");
+  if (!f) {
+    f = ss.insertSheet("Livelli");
+    const ordine = [0, 1, 2, 3, 4, 5, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 40];
+    f.getRange(1, 1, ordine.length + 1, 5).setValues([["Carriera", "Livello", "Giocato", "Superato", "Riuscita"]].concat(ordine.map(i => [LIVELLI[i][0], LIVELLI[i][1], 0, 0, ""])));
+  }
+  const righe = f.getDataRange().getValues();
+  let r = righe.findIndex((q, i) => i > 0 && q[0] === l[0] && q[1] === l[1]);
+  if (r < 0) r = righe.length;
+  const q = righe[r] || [], g = (Number(q[2]) || 0) + (cosa === "giocato" ? 1 : 0), s = (Number(q[3]) || 0) + (cosa === "superato" ? 1 : 0);
+  f.getRange(r + 1, 1, 1, 5).setValues([[l[0], l[1], g, s, g ? Math.round(s / g * 100) + "%" : ""]]);
+  SpreadsheetApp.flush();
+  return true;
+}
+
+// Scheda "Partite": una riga al giorno con aperture, carriere iniziate e partite a Rimini, senza nomi né codici
 function segna(cosa) {
   const c = CONTEGGI.indexOf(cosa);
   if (c < 0) return false;
@@ -62,10 +89,11 @@ function segna(cosa) {
   let f = ss.getSheetByName("Partite");
   if (!f) {
     f = ss.insertSheet("Partite");
-    f.appendRow(["Giorno", "Aperture", "Per sport", "Sul serio", "Rimini", "Partite in tutto"]);
+    f.appendRow(TITOLI);
   }
   const oggi = Utilities.formatDate(new Date(), "Europe/Rome", "yyyy-MM-dd");
   const righe = f.getDataRange().getValues();
+  if (righe[0][2] !== TITOLI[2]) f.getRange(1, 1, 1, 6).setValues([TITOLI]); // i titoli di prima contavano i livelli
   let r = righe.length - 1;
   while (r > 0 && String(righe[r][0]) !== oggi) r--;
   const v = r > 0 ? righe[r].slice(1, 5).map(Number) : [0, 0, 0, 0];

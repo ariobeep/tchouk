@@ -40,7 +40,7 @@
   i punteggi vecchi non sarebbero più confrontabili. L'anteprima di prova invece tiene i punteggi solo sul dispositivo.
 - Se cambia classifica.gs va ricopiato in Apps Script e ripubblicato: Gestisci deployment, matita, Nuova versione
   (così l'indirizzo resta lo stesso).
-- Nel foglio: nome, punti, livello, data e codice; più la scheda "Partite" (`conta` nel gioco, `segna` nello script) con i totali al giorno di aperture e partite, senza nomi né codici. Una partita conta al primo tiro. Il tempo di gioco non si raccoglie.
+- Nel foglio: nome, punti, livello, data e codice; più due schede di soli totali, senza nomi né codici: "Partite" (`conta` nel gioco, `segna` nello script: aperture, carriere iniziate e partite a Rimini, al giorno) e "Livelli" (`segnaLivello`: quante volte ogni livello è stato giocato e superato). Si conta al primo tiro. Se cambiano nomi o ordine dei livelli, cambiarli anche in classifica.gs. Il tempo di gioco non si raccoglie.
 
 ## Testi
 - Corti e ironici, da sport minore.
