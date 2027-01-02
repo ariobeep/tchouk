@@ -1,6 +1,6 @@
 // Classifica di TCHOUK ("Per sport", "Sul serio" e Rimini). Incolla tutto in Estensioni > Apps Script del tuo foglio Google.
 const SCHEDE = { carriera: "Classifica", serio: "Sul serio", rimini: "Rimini" }; // le schede si creano da sole
-const QUANTI = 20;
+const QUANTI = 50; // quanti nomi si vedono
 const CONTEGGI = ["aperture", "carriera", "serio", "rimini"]; // le colonne della scheda "Partite", dopo il giorno
 const AGGIUNTE = "Parole vietate"; // scheda dove puoi aggiungere altre parole, una per riga
 // Nomi non ammessi, scritti senza accenti e senza lettere doppie
